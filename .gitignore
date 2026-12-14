@@ -11,3 +11,6 @@ data/sample_1000.json
 !data/.gitkeep
 publish/dist/
 .DS_Store
+
+# WorkBuddy 预览面板缓存
+*.miora
