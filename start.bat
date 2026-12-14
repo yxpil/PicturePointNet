@@ -48,21 +48,23 @@ echo   --- arithmetic -----------------------------------------------------
 echo    [5]  Train arithmetic         generates ~23k problems, ~26s CPU
 echo    [6]  Evaluate arithmetic      lookup / operators / learned, 3 splits
 echo    [7]  Operator self-test       picture arithmetic vs Python integers
+echo    [8]  Skip training test       leave-one-op-out + few-shot curve
+echo    [9]  Penalty training test    wrong-answer penalty + RGB penalty map
 echo.
 echo   --- see the pictures -----------------------------------------------
-echo    [8]  Weight + gradient images W1 as 96x72 pictures
-echo    [9]  MoE + freezing picture   3 panels, frozen bytes identical
-echo    [10] Rebuild all pictures     weights, math, chat matrix, MoE
-echo    [11] Open textures folder     experiments\textures
+echo    [10] Weight + gradient images W1 as 96x72 pictures
+echo    [11] MoE + freezing picture   3 panels, frozen bytes identical
+echo    [12] Rebuild all pictures     weights, math, chat, MoE, skip, penalty
+echo    [13] Open textures folder     experiments\textures
 echo.
 echo   --- hardware -------------------------------------------------------
-echo    [12] NPU benchmark            Intel AI Boost via OpenVINO
-echo    [13] GPU benchmark            old APIs (DML/OpenCL) + cuBLAS
+echo    [14] NPU benchmark            Intel AI Boost via OpenVINO
+echo    [15] GPU benchmark            old APIs (DML/OpenCL) + cuBLAS
 echo.
 echo   --- misc -----------------------------------------------------------
-echo    [14] Rebuild chat dataset     35 intents in data\daily_chat.json
-echo    [15] Sync to ModelScope        upload changed files (needs token)
-echo    [16] Open online pages         ModelScope + GitHub
+echo    [16] Rebuild chat dataset     35 intents in data\daily_chat.json
+echo    [17] Sync to ModelScope       upload changed files (needs token)
+echo    [18] Open online pages        ModelScope + GitHub
 echo    [0]  Exit
 echo.
 set "CHOICE="
@@ -75,15 +77,17 @@ if "%CHOICE%"=="4"  goto qa_hybrid
 if "%CHOICE%"=="5"  goto math_train
 if "%CHOICE%"=="6"  goto math_eval
 if "%CHOICE%"=="7"  goto ops_selftest
-if "%CHOICE%"=="8"  goto viz_weights
-if "%CHOICE%"=="9"  goto viz_moe
-if "%CHOICE%"=="10" goto viz_all
-if "%CHOICE%"=="11" goto open_textures
-if "%CHOICE%"=="12" goto bench_npu
-if "%CHOICE%"=="13" goto bench_gpu
-if "%CHOICE%"=="14" goto build_chat
-if "%CHOICE%"=="15" goto sync_hub
-if "%CHOICE%"=="16" goto open_pages
+if "%CHOICE%"=="8"  goto eval_skip
+if "%CHOICE%"=="9"  goto eval_penalty
+if "%CHOICE%"=="10" goto viz_weights
+if "%CHOICE%"=="11" goto viz_moe
+if "%CHOICE%"=="12" goto viz_all
+if "%CHOICE%"=="13" goto open_textures
+if "%CHOICE%"=="14" goto bench_npu
+if "%CHOICE%"=="15" goto bench_gpu
+if "%CHOICE%"=="16" goto build_chat
+if "%CHOICE%"=="17" goto sync_hub
+if "%CHOICE%"=="18" goto open_pages
 if "%CHOICE%"=="0"  goto done
 goto menu
 
@@ -169,6 +173,38 @@ echo.
 pause
 goto menu
 
+:eval_skip
+cls
+echo.
+echo   Skipping training:
+echo     A) train on three ops, test the skipped one (leave-one-op-out)
+echo     B) few-shot curve: 1%% .. 100%% of the training samples
+echo   Takes about one minute on CPU.
+echo.
+%PY% scripts\eval_skip.py
+echo.
+echo   Drawing experiments\textures\skip_inspire.png
+%PY% scripts\make_skip_visual.py
+echo.
+pause
+goto menu
+
+:eval_penalty
+cls
+echo.
+echo   Wrong-answer penalty training:
+echo     wrong on any digit -> loss weight x2 next epoch
+echo     baseline vs penalty on all four ops, plus strength sweep
+echo   Takes about two minutes on CPU.
+echo.
+%PY% scripts\eval_penalty.py
+echo.
+echo   Drawing experiments\textures\penalty_rgb.png
+%PY% scripts\make_penalty_visual.py
+echo.
+pause
+goto menu
+
 
 rem ===================== pictures =====================
 
@@ -199,14 +235,18 @@ goto menu
 :viz_all
 cls
 echo.
-echo   [1/4] weights and gradients
+echo   [1/6] weights and gradients
 %PY% scripts\make_training_visual.py
-echo   [2/4] arithmetic pictures
+echo   [2/6] arithmetic pictures
 %PY% scripts\make_math_visual.py
-echo   [3/4] chat confusion matrix
+echo   [3/6] chat confusion matrix
 %PY% scripts\make_chat_visual.py
-echo   [4/4] MoE and freezing
+echo   [4/6] MoE and freezing
 %PY% scripts\make_moe_visual.py
+echo   [5/6] skip / few-shot
+%PY% scripts\make_skip_visual.py
+echo   [6/6] RGB penalty map
+%PY% scripts\make_penalty_visual.py
 echo.
 echo   All images refreshed in experiments\textures
 start "" "%~dp0experiments\textures"

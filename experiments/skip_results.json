@@ -1,0 +1,274 @@
+{
+  "config": {
+    "hidden": 128,
+    "epochs": 40,
+    "batch": 128,
+    "lr": 0.003,
+    "seed": 0,
+    "n_per_op": 4000
+  },
+  "leave_one_op_out": {
+    "add": {
+      "digit": {
+        "train_exact": 0.712,
+        "exact": {
+          "add": 0.009,
+          "sub": 0.9634,
+          "mul": 0.0755,
+          "div": 0.5721
+        },
+        "seconds": 6.62,
+        "params": 39538,
+        "target_heldout": 0.009,
+        "seen_ops_heldout_mean": 0.537,
+        "full_train_target_heldout": 1.0
+      },
+      "pairwise": {
+        "train_exact": 0.9102,
+        "exact": {
+          "add": 0.009,
+          "sub": 0.9436,
+          "mul": 0.106,
+          "div": 0.5273
+        },
+        "seconds": 6.39,
+        "params": 61426,
+        "target_heldout": 0.009,
+        "seen_ops_heldout_mean": 0.5256,
+        "full_train_target_heldout": 1.0
+      }
+    },
+    "sub": {
+      "digit": {
+        "train_exact": 0.6902,
+        "exact": {
+          "sub": 0.0119,
+          "add": 0.8335,
+          "mul": 0.0655,
+          "div": 0.583
+        },
+        "seconds": 5.91,
+        "params": 39538,
+        "target_heldout": 0.0119,
+        "seen_ops_heldout_mean": 0.494,
+        "full_train_target_heldout": 1.0
+      },
+      "pairwise": {
+        "train_exact": 0.9087,
+        "exact": {
+          "sub": 0.0119,
+          "add": 0.965,
+          "mul": 0.1045,
+          "div": 0.5079
+        },
+        "seconds": 6.65,
+        "params": 61426,
+        "target_heldout": 0.0119,
+        "seen_ops_heldout_mean": 0.5258,
+        "full_train_target_heldout": 1.0
+      }
+    },
+    "mul": {
+      "digit": {
+        "train_exact": 0.9893,
+        "exact": {
+          "mul": 0.0035,
+          "add": 0.9035,
+          "sub": 0.9772,
+          "div": 0.5903
+        },
+        "seconds": 6.42,
+        "params": 39538,
+        "target_heldout": 0.0035,
+        "seen_ops_heldout_mean": 0.8237,
+        "full_train_target_heldout": 0.1445
+      },
+      "pairwise": {
+        "train_exact": 1.0,
+        "exact": {
+          "mul": 0.0055,
+          "add": 0.99,
+          "sub": 0.9941,
+          "div": 0.6364
+        },
+        "seconds": 7.15,
+        "params": 61426,
+        "target_heldout": 0.0055,
+        "seen_ops_heldout_mean": 0.8735,
+        "full_train_target_heldout": 0.337
+      }
+    },
+    "div": {
+      "digit": {
+        "train_exact": 0.7557,
+        "exact": {
+          "div": 0.0048,
+          "add": 0.897,
+          "sub": 0.9455,
+          "mul": 0.088
+        },
+        "seconds": 6.54,
+        "params": 39538,
+        "target_heldout": 0.0048,
+        "seen_ops_heldout_mean": 0.6435,
+        "full_train_target_heldout": 0.6412
+      },
+      "pairwise": {
+        "train_exact": 0.9592,
+        "exact": {
+          "div": 0.0158,
+          "add": 0.9835,
+          "sub": 0.9614,
+          "mul": 0.1
+        },
+        "seconds": 6.86,
+        "params": 61426,
+        "target_heldout": 0.0158,
+        "seen_ops_heldout_mean": 0.6816,
+        "full_train_target_heldout": 0.6182
+      }
+    }
+  },
+  "few_shot": {
+    "add": [
+      {
+        "train_exact": 1.0,
+        "exact": {
+          "add": 0.086
+        },
+        "seconds": 0.06,
+        "params": 61426,
+        "frac": 0.01,
+        "n": 80,
+        "test_exact": 0.086
+      },
+      {
+        "train_exact": 1.0,
+        "exact": {
+          "add": 0.462
+        },
+        "seconds": 0.19,
+        "params": 61426,
+        "frac": 0.05,
+        "n": 400,
+        "test_exact": 0.462
+      },
+      {
+        "train_exact": 1.0,
+        "exact": {
+          "add": 0.737
+        },
+        "seconds": 0.5,
+        "params": 61426,
+        "frac": 0.1,
+        "n": 800,
+        "test_exact": 0.737
+      },
+      {
+        "train_exact": 1.0,
+        "exact": {
+          "add": 1.0
+        },
+        "seconds": 1.09,
+        "params": 61426,
+        "frac": 0.25,
+        "n": 2000,
+        "test_exact": 1.0
+      },
+      {
+        "train_exact": 1.0,
+        "exact": {
+          "add": 1.0
+        },
+        "seconds": 2.23,
+        "params": 61426,
+        "frac": 0.5,
+        "n": 4000,
+        "test_exact": 1.0
+      },
+      {
+        "train_exact": 1.0,
+        "exact": {
+          "add": 1.0
+        },
+        "seconds": 4.74,
+        "params": 61426,
+        "frac": 1.0,
+        "n": 8000,
+        "test_exact": 1.0
+      }
+    ],
+    "mul": [
+      {
+        "train_exact": 1.0,
+        "exact": {
+          "mul": 0.0045
+        },
+        "seconds": 0.06,
+        "params": 61426,
+        "frac": 0.01,
+        "n": 80,
+        "test_exact": 0.0045
+      },
+      {
+        "train_exact": 0.86,
+        "exact": {
+          "mul": 0.0275
+        },
+        "seconds": 0.21,
+        "params": 61426,
+        "frac": 0.05,
+        "n": 400,
+        "test_exact": 0.0275
+      },
+      {
+        "train_exact": 0.9125,
+        "exact": {
+          "mul": 0.0285
+        },
+        "seconds": 0.43,
+        "params": 61426,
+        "frac": 0.1,
+        "n": 800,
+        "test_exact": 0.0285
+      },
+      {
+        "train_exact": 0.824,
+        "exact": {
+          "mul": 0.0605
+        },
+        "seconds": 1.13,
+        "params": 61426,
+        "frac": 0.25,
+        "n": 2000,
+        "test_exact": 0.0605
+      },
+      {
+        "train_exact": 0.755,
+        "exact": {
+          "mul": 0.1175
+        },
+        "seconds": 1.99,
+        "params": 61426,
+        "frac": 0.5,
+        "n": 4000,
+        "test_exact": 0.1175
+      },
+      {
+        "train_exact": 0.8323,
+        "exact": {
+          "mul": 0.337
+        },
+        "seconds": 4.34,
+        "params": 61426,
+        "frac": 1.0,
+        "n": 8000,
+        "test_exact": 0.337
+      }
+    ]
+  },
+  "conclusion": {
+    "leave_one_op_out": "训练中从未出现的运算符，heldout 整题正确率≈0——模型不会从加减自动启发乘除。核验：三个见过的运算 heldout 正常，所以不是训练坏了，是『没给过的规则学不出来』。",
+    "few_shot": "训练样本从 100% 砍到极少时 heldout 怎么掉，看 few_shot 曲线；掉崖的位置就是『启发』需要的最少样本量。"
+  }
+}

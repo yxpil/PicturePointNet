@@ -7,7 +7,7 @@
 - **魔搭社区**：[Yxpilow/PicturePointNet](https://modelscope.cn/models/Yxpilow/PicturePointNet)
 - **GitHub**：[yxpil/PicturePointNet](https://github.com/yxpil/PicturePointNet)
 
-> 当前版本 **v0.4.0**：纹理问答 + 日常对话（35 意图）+ 图像算子精确算术（外推 100%）+ 门控 MoE + 冻结可视化，更新日志见文末。
+> 当前版本 **v0.5.0**：纹理问答 + 日常对话（35 意图）+ 图像算子精确算术（外推 100%）+ 门控 MoE + 冻结可视化 + 跳过训练/算错惩罚实验，更新日志见文末。
 
 ## 核心映射
 
@@ -153,6 +153,49 @@ python scripts/chat.py --no-route "1+2=？"       # 关掉门控，复现"被答
 
 复现：`python scripts/build_math.py && python scripts/eval_math.py`（约 26 秒，纯 CPU）。
 
+### 跳过一些训练：能「自主启发」没教过的运算吗？
+
+两个实验都写在 `scripts/eval_skip.py`（数据 `experiments/skip_results.json`）。
+
+**A. leave-one-op-out（跳过一种运算）**：只用另外三种运算的训练集（每运算取 4000 条平衡），测试被跳过运算的 heldout（成对特征 pairwise 口径）。
+
+| 跳过的运算 | 全量训练 heldout（对照） | 跳过该运算后 heldout | 见过的三种运算 heldout 均值 |
+|---|---|---|---|
+| 加法 + | 100% | 0.9% | 52.6% |
+| 减法 − | 100% | 1.2% | 52.6% |
+| 乘法 × | 33.7% | 0.5% | 87.4% |
+| 除法 ÷ | 61.8% | 1.6% | 68.2% |
+
+被跳过的运算 heldout 只有 **0.4%–1.6%**（≈随机），而同一模型在见过的三种运算上 heldout 仍有 52%–87%：**训练本身没坏，是没教过的规则学不出来**——加减不会自动长出乘除。
+
+**B. few-shot 曲线（跳过大部分样本）**：只用 1%–100% 的训练题（成对特征，40 epochs）：
+
+| 训练样本量 | 80 | 400 | 800 | 2000 | 4000 | 8000 |
+|---|---|---|---|---|---|---|
+| 加法 heldout | 8.6% | 46.2% | 73.7% | **100%** | 100% | 100% |
+| 乘法 heldout | 0.4% | 2.8% | 2.9% | 6.0% | 11.7% | 33.7% |
+
+加法有阈值：800 题 73.7%，2000 题已到顶；乘法给满 8000 题也停在 33.7%。**自主启发 = 编码已覆盖的关系 + 足够样本**：样本量能帮"本来就表示得出"的关系落地，表示不出来的关系加多少样本也白搭。
+
+![跳过训练能否自主启发](experiments/textures/skip_inspire.png)
+
+### 把「算错」画进 RGB：惩罚纹理与算错惩罚训练
+
+**惩罚纹理 `ppn/penalty.py`** 把结果层也画成图：R=模型预测的数位（红）、G=真值数位（绿）、B=误差幅度 `|pred−truth|/9`（蓝）、A=有效位掩码。红绿重合变黄 = 答对；错位时红绿分离，一眼看到错在哪一位，蓝色多亮 = 错得多远。
+
+**算错惩罚训练**（`MathNet.fit(penalty=1.0)`，`scripts/eval_penalty.py`）：每轮末整题算错的样本 loss 权重 ×2（上限 8；算对的 ×0.9 回落并归一），seed 与其余超参和 baseline 完全一致。
+
+| 运算（pairwise） | baseline | 错题惩罚 | Δ |
+|---|---|---|---|
+| 加法 + | 100% | 100% | 0 |
+| 减法 − | 100% | 100% | 0 |
+| 除法 ÷ | 61.8% | 61.2% | −0.6pt |
+| 乘法 × | 33.7% | 24.8% | **−8.9pt** |
+
+诚实结论：**惩罚是力度再分配，不是能力加成**。加减不变、除法几乎不变，乘法反而降 8.9pt——难例主导后模型去背错题，把本来能用的表示拉偏了。强度扫描（×1.1 / ×1.25 / ×1.5 / ×2.0 → 27.4% / 27.5% / 24.3% / 24.8%）与 80 epochs 复测（baseline 41.4% vs 惩罚 36.5%）方向一致。RGB 惩罚纹理的价值在**诊断**（错在哪一位、错多少，肉眼可见、可解释）；要救乘法仍需回到 `math_ops` 把算法本身画成算子链。
+
+![RGB 惩罚纹理与算错惩罚](experiments/textures/penalty_rgb.png)
+
 ## 门控与 MoE：为什么 `1+2=？` 会被答成安慰
 
 真实复现（`python scripts/chat.py --no-route "1+2=？"`）：
@@ -242,8 +285,9 @@ ppn/
   qa_statistical.py 纯统计问答（零训练）
   qa_hybrid.py      混合问答（纹理读出层，手写反向传播）
   daily_chat.py     日常对话意图聚合（零参数）
-  math_texture.py   位对齐纹理编码 + MathNet（学习式算术）
+  math_texture.py   位对齐纹理编码 + MathNet（学习式算术；支持算错惩罚）
   math_ops.py       图像算子精确算术（外积图 + 对角折叠 + 进位卷积 + 长除）
+  penalty.py        RGB 惩罚纹理（R=预测 / G=真值 / B=误差幅度）
   router.py         门控路由 = 一个小 MoE（ops / mathnet / chat）
 scripts/
   prepare_data.py     数据整理
@@ -253,11 +297,13 @@ scripts/
   build_daily_chat.py 生成对话数据集（35 意图）
   build_math.py       批量生成算术题并训练
   eval_math.py        三档 × 三方法评测（查表/算子/学习）
-  make_*_visual.py    权重/梯度/算术/混淆矩阵/MoE 冻结可视化
+  eval_skip.py        跳过训练：leave-one-op-out + few-shot 曲线
+  eval_penalty.py     算错惩罚训练：四则对照 + 强度扫描
+  make_*_visual.py    权重/梯度/算术/混淆矩阵/MoE/跳过/惩罚可视化
   bench_npu*.py       NPU 基准（单发/批量）
   bench_gpu*.py       新老 GPU API 基准
   sync_modelscope.py  幂等同步到魔搭（只传改动文件）
-start.bat              纯英文菜单启动器（12+ 项，双击即用）
+start.bat              纯英文菜单启动器（18 项，双击即用）
 publish/            ModelScope / GitHub 发布材料
 ```
 
@@ -270,6 +316,8 @@ python scripts/build_daily_chat.py    # 日常对话数据集（35 意图）
 python scripts/chat.py "1+2=？" "我失恋了"  # 门控分派
 python scripts/build_math.py          # 算术训练（约 26s，纯 CPU）
 python scripts/eval_math.py           # 三档 × 三方法评测
+python scripts/eval_skip.py           # 跳过训练能否自主启发（约 1 分钟）
+python scripts/eval_penalty.py        # 算错惩罚训练 + 强度扫描（约 2 分钟）
 python -m ppn.math_ops                # 算子式算术自检（0 失败）
 python scripts/make_training_visual.py # 权重/梯度图片
 python scripts/make_moe_visual.py     # 门控 + 冻结 + 可训练对比图
@@ -282,6 +330,11 @@ Windows 用户直接双击 `start.bat`，菜单里所有实验都能一键跑。
 已发布到 [GitHub](https://github.com/yxpil/PicturePointNet) 与 [魔搭社区](https://modelscope.cn/models/Yxpilow/PicturePointNet)，发布脚本见 `scripts/publish_modelscope.py`、`scripts/upload_now.py`。
 
 ## 更新日志
+
+### v0.5.0 — 2026-12-15
+- **跳过训练实验 `scripts/eval_skip.py`**：leave-one-op-out 让被跳过运算 heldout 只有 0.4%–1.6%（见过的运算仍 52%–87%）；few-shot 曲线加法 80 题 8.6% → 800 题 73.7% → 2000 题 100%，乘法 8000 题仍 33.7%。结论：**自主启发 = 编码覆盖的关系 + 足够样本**。
+- **RGB 惩罚纹理 `ppn/penalty.py`**：R=预测、G=真值、B=误差幅度，红绿错位/蓝色误差肉眼可见；`MathNet` 新增算错惩罚训练（错题权重 ×2），四则对照与强度扫描给出诚实负结果——惩罚只是力度再分配，乘法 heldout 反降 8.9pt。
+- 新图 `experiments/textures/skip_inspire.png`、`penalty_rgb.png`；数据 `experiments/skip_results.json`、`penalty_results.json`；`start.bat` 扩到 18 项（新增跳过训练/惩罚训练）。
 
 ### v0.4.0 — 2026-12-15
 - **门控路由 `ppn/router.py`**：修掉"`1+2=？` 被答成情绪安慰"——算式交给 ops 专家，闲聊交给 chat 专家，弃答规则由数据定（覆盖率 91.8%，应答内准确 52.9% → 57.3%）。分派召回/直通均为 1.0。

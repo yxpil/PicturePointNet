@@ -199,6 +199,8 @@ class MathNet:
         self._t = 0
         self.loss_history: list[float] = []
         self.acc_history: list[float] = []
+        self.weight_history: list[np.ndarray] = []   # 算错惩罚：逐样本 loss 权重
+        self.err_history: list[float] = []           # 每轮整题算错率（训练集）
 
     # ---------------- 前向 ----------------
     def _forward(self, x: np.ndarray, cache: bool = False):
@@ -224,16 +226,27 @@ class MathNet:
 
     def fit(self, X: np.ndarray, Y: np.ndarray, epochs: int = 30, batch: int = 128,
             lr: float = 3e-3, val: tuple[np.ndarray, np.ndarray] | None = None,
-            verbose: bool = True) -> "MathNet":
-        """X: (N,64) 特征；Y: (N,OUT_DIGITS) 每位的真值（-1 表示该样本溢出，跳过）。"""
+            verbose: bool = True, sample_weight: np.ndarray | None = None,
+            penalty: float = 0.0, penalty_cap: float = 8.0,
+            penalty_decay: float = 0.9) -> "MathNet":
+        """X: (N,64) 特征；Y: (N,OUT_DIGITS) 每位的真值（-1 表示该样本溢出，跳过）。
+
+        penalty > 0 启用「算错惩罚」：每轮结束后把整题算错的样本的 loss 权重
+        乘 (1+penalty)，算对的乘 penalty_decay 回落，上限 penalty_cap。
+        惩罚不是另加一个损失项，而是**压到重写这张图的力度上**——
+        错题在下一轮的反向传播里权重更大，梯度更用力地改权重图。
+        """
         rng = np.random.default_rng(1234)
         n = len(X)
+        w = np.ones(n, np.float32) if sample_weight is None else \
+            np.asarray(sample_weight, np.float32).copy()
         for ep in range(epochs):
             order = rng.permutation(n)
-            tot_loss, correct, seen = 0.0, 0, 0
+            tot_loss, wsum, correct, seen = 0.0, 0.0, 0, 0
             for s in range(0, n, batch):
                 idx = order[s:s + batch]
                 xb, yb = X[idx], Y[idx]
+                wb = w[idx][:, None]                          # (B,1) 样本权重
                 logits = self._forward(xb, cache=True)
                 x, z1, h1, z2, h2, lg = self._cache
                 probs = self._softmax(lg)
@@ -244,14 +257,16 @@ class MathNet:
                 np.put_along_axis(onehot, safe[..., None], 1.0, axis=-1)
                 # 未定义位（溢出）不参与损失
                 per = -np.log(np.take_along_axis(probs, safe[..., None], axis=-1)[..., 0] + 1e-9)
-                tot_loss += float((per * mask).sum())
+                denom = max(float((mask * wb).sum()), 1e-9)
+                tot_loss += float((per * mask * wb).sum())
+                wsum += denom
                 seen += int(mask.sum())
                 pred = probs.argmax(axis=-1)
                 correct += int(((pred == safe) & (mask > 0)).sum())
 
-                # 逐位 softmax 的反向：(p - y) / (B*D)
-                dl = (probs - onehot) * mask[..., None]
-                dl /= max(float(mask.sum()), 1.0)
+                # 逐位 softmax 的反向：(p - y) / (B*D)，按样本权重加权
+                dl = (probs - onehot) * mask[..., None] * wb[..., None]
+                dl /= denom
                 dl = dl.reshape(len(idx), -1).astype(np.float32)
 
                 gW3 = h2.T @ dl
@@ -266,8 +281,20 @@ class MathNet:
                 self._adam({"W1": (self.W1, gW1), "b1": (self.b1, gb1),
                             "W2": (self.W2, gW2), "b2": (self.b2, gb2),
                             "W3": (self.W3, gW3), "b3": (self.b3, gb3)}, lr)
-            self.loss_history.append(tot_loss / max(seen, 1))
+            self.loss_history.append(tot_loss / max(wsum, 1.0))
             self.acc_history.append(correct / max(seen, 1))
+
+            # 整题算错率（每轮算一次，既做曲线也做惩罚权重依据）
+            pred_all = self.predict_digits(X)
+            wrong = ~(((pred_all == np.where(Y >= 0, Y, 0)) | (Y < 0)).all(axis=1))
+            self.err_history.append(float(wrong.mean()))
+            if penalty > 0.0:
+                # 算错惩罚：整题错（任一位错）的样本下轮权重放大，对的回落
+                w = w * np.where(wrong, 1.0 + penalty, penalty_decay).astype(np.float32)
+                w = np.clip(w, 0.25, penalty_cap)
+                w /= w.mean()
+                self.weight_history.append(w.copy())
+
             if verbose and (ep == 0 or (ep + 1) % max(epochs // 6, 1) == 0 or ep == epochs - 1):
                 msg = f"  [math] epoch {ep+1:3d}/{epochs} loss={self.loss_history[-1]:.4f} " \
                       f"digit_acc={self.acc_history[-1]:.4f}"
