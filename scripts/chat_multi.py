@@ -7,6 +7,8 @@
     python scripts/chat_multi.py --stack               # 用图片层抽象栈（前馈 + 池化 + 前馈）路由
     python scripts/chat_multi.py --conv                # 用卷积 / n-gram 图片网络路由（v0.9）
     python scripts/chat_multi.py --attn                # 用稀疏注意力图片网络路由（v0.10）
+    python scripts/chat_multi.py --big                 # 用 32×32 大图最佳模型路由（1 层 n-gram，v0.12）
+    python scripts/chat_multi.py --big-deep            # 用 32×32 5 层深层图片栈路由（v0.12）
     python scripts/chat_multi.py --top 3               # 打印 top-3 领域分数
 
 数据：data/multi_dialogue.json（7 领域 × 500 训练 / 120 测试）
@@ -53,7 +55,7 @@ def load(net_path: Path | None, cls=PixelNet):
 def answer_one(ret: PixelColorRetriever, net: PixelNet | None, q: str, topk: int = 3) -> None:
     ranked = ret.score_domains(q, mode="fusion")
     if net is not None:
-        codec = HybridCodec(size=ret.size)
+        codec = HybridCodec(size=getattr(net, "size", ret.size))
         x = codec.encode(q).astype(np.float32)[None]
         probs = net.proba(x)[0]
         order = np.argsort(-probs)
@@ -81,11 +83,17 @@ def main() -> None:
     ap.add_argument("--stack", action="store_true", help="用图片层抽象栈（前馈+池化）做领域路由")
     ap.add_argument("--conv", action="store_true", help="用卷积/ n-gram 图片网络做领域路由")
     ap.add_argument("--attn", action="store_true", help="用稀疏注意力图片网络做领域路由")
+    ap.add_argument("--big", action="store_true", help="用 32×32 大图最佳模型（1 层 n-gram）做领域路由")
+    ap.add_argument("--big-deep", action="store_true", help="用 32×32 5 层深层图片栈做领域路由")
     ap.add_argument("--top", type=int, default=3)
     args = ap.parse_args()
 
     net_path, cls = None, PixelNet
-    if args.attn:
+    if args.big_deep:
+        net_path, cls = ROOT / "experiments" / "big_deep_model.npz", PictureStack
+    elif args.big:
+        net_path, cls = ROOT / "experiments" / "big_picture_model.npz", PictureStack
+    elif args.attn:
         net_path, cls = ROOT / "experiments" / "attention_stack_model.npz", AttentionPictureNet
     elif args.conv:
         net_path, cls = ROOT / "experiments" / "conv_stack_model.npz", "auto"
@@ -100,7 +108,10 @@ def main() -> None:
     if isinstance(net, LayeredPixelNet):
         route_txt = f"{net.depth} 层图片网络 {net.n_params:,} 参数（每层一张 16×16 RGBA 图）"
     elif isinstance(net, PictureStack):
-        if any(l.kind in ("conv", "ngram") for l in net.layers):
+        if net.size != 16:
+            route_txt = (f"大图多层图片栈 {len(net.layers)} 层 {net.n_params:,} 参数"
+                         f"（每层一张 {net.size}×{net.size} RGBA 图：{net.describe()}）")
+        elif any(l.kind in ("conv", "ngram") for l in net.layers):
             route_txt = (f"卷积/n-gram 图片栈 {len(net.layers)} 层 {net.n_params:,} 参数"
                          f"（{net.describe()}）")
         else:

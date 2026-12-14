@@ -1,0 +1,3183 @@
+{
+  "n_domains": 7,
+  "n_train": 3500,
+  "n_test": 840,
+  "batch": 64,
+  "lr": 0.008,
+  "lr_final": 0.0005,
+  "seed": 0,
+  "meta": {
+    "task": "data/multi_dialogue.json 7 领域路由（3500 训练 / 840 测试）",
+    "texture_stats": {
+      "16": {
+        "size": 16,
+        "pixels": 256,
+        "lit_frac": 0.4595,
+        "mean_alpha": 0.1378,
+        "mean_rgb": 0.0221
+      },
+      "32": {
+        "size": 32,
+        "pixels": 1024,
+        "lit_frac": 0.173,
+        "mean_alpha": 0.0449,
+        "mean_rgb": 0.0069
+      }
+    }
+  },
+  "methods": {
+    "small16-ff": {
+      "spec": "small16-ff",
+      "size": 16,
+      "describe": "FF(γ=0.5) 16×16 → Readout 16×16",
+      "spec_json": [
+        [
+          "ff",
+          {}
+        ]
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": null,
+      "batch": 64,
+      "n_layers": 1,
+      "out_size": 16,
+      "n_params": 5155,
+      "layer_params": 5120,
+      "acc": 0.6929,
+      "train_acc": 0.7389,
+      "seconds": 18.29,
+      "loss_first": 12.6568,
+      "loss_last": 0.7626,
+      "val_history": [
+        0.1464,
+        0.1702,
+        0.3786,
+        0.381,
+        0.4262,
+        0.3679,
+        0.4202,
+        0.4845,
+        0.5619,
+        0.5071,
+        0.5167,
+        0.5607,
+        0.5488,
+        0.6167,
+        0.5893,
+        0.581,
+        0.6393,
+        0.5964,
+        0.525,
+        0.5548,
+        0.5917,
+        0.5548,
+        0.631,
+        0.6833,
+        0.6655,
+        0.7048,
+        0.6714,
+        0.644,
+        0.5774,
+        0.6929
+      ],
+      "val_best": 0.7048,
+      "val_best_epoch": 26,
+      "arch": [
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.5,
+          "n_params": 5120,
+          "index": 0,
+          "in_size": 16
+        },
+        {
+          "index": 1,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 16,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.7583,
+        "ecommerce": 0.3167,
+        "psychology": 0.8583,
+        "medical": 0.825,
+        "travel": 0.8083,
+        "encyclopedia": 0.3833,
+        "daily_chat": 0.9
+      },
+      "confusion": [
+        [
+          91,
+          2,
+          3,
+          1,
+          1,
+          21,
+          1
+        ],
+        [
+          0,
+          38,
+          3,
+          29,
+          1,
+          11,
+          38
+        ],
+        [
+          4,
+          5,
+          103,
+          0,
+          1,
+          5,
+          2
+        ],
+        [
+          0,
+          19,
+          0,
+          99,
+          0,
+          2,
+          0
+        ],
+        [
+          3,
+          2,
+          0,
+          9,
+          97,
+          9,
+          0
+        ],
+        [
+          7,
+          19,
+          6,
+          39,
+          3,
+          46,
+          0
+        ],
+        [
+          0,
+          8,
+          0,
+          4,
+          0,
+          0,
+          108
+        ]
+      ]
+    },
+    "small16-deep5": {
+      "spec": "small16-deep5",
+      "size": 16,
+      "describe": "FF(γ=0.5) 16×16 → MaxPool 16×16→8×8 → FF(γ=0.5) 8×8 → MaxPool 8×8→4×4 → FF(γ=0.5) 4×4 → Readout 4×4",
+      "spec_json": [
+        [
+          "ff",
+          {}
+        ],
+        [
+          "maxpool",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ],
+        [
+          "maxpool",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ]
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": null,
+      "batch": 64,
+      "n_layers": 5,
+      "out_size": 4,
+      "n_params": 6755,
+      "layer_params": 6720,
+      "acc": 0.7119,
+      "train_acc": 0.7814,
+      "seconds": 27.61,
+      "loss_first": 3.8071,
+      "loss_last": 0.6361,
+      "val_history": [
+        0.1429,
+        0.1512,
+        0.1476,
+        0.1464,
+        0.2679,
+        0.3393,
+        0.4179,
+        0.5036,
+        0.5369,
+        0.5702,
+        0.619,
+        0.6071,
+        0.625,
+        0.631,
+        0.6393,
+        0.6429,
+        0.6417,
+        0.6476,
+        0.6548,
+        0.6702,
+        0.6905,
+        0.6929,
+        0.6905,
+        0.6762,
+        0.675,
+        0.6869,
+        0.6952,
+        0.706,
+        0.7119,
+        0.7119
+      ],
+      "val_best": 0.7119,
+      "val_best_epoch": 29,
+      "arch": [
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.5,
+          "n_params": 5120,
+          "index": 0,
+          "in_size": 16
+        },
+        {
+          "kind": "maxpool",
+          "name": "MaxPool2d",
+          "size": 16,
+          "out_size": 8,
+          "gamma": 0.0,
+          "n_params": 0,
+          "k": 2,
+          "index": 1,
+          "in_size": 16
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 8,
+          "out_size": 8,
+          "gamma": 0.5,
+          "n_params": 1280,
+          "index": 2,
+          "in_size": 8
+        },
+        {
+          "kind": "maxpool",
+          "name": "MaxPool2d",
+          "size": 8,
+          "out_size": 4,
+          "gamma": 0.0,
+          "n_params": 0,
+          "k": 2,
+          "index": 3,
+          "in_size": 8
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 4,
+          "out_size": 4,
+          "gamma": 0.5,
+          "n_params": 320,
+          "index": 4,
+          "in_size": 4
+        },
+        {
+          "index": 5,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 4,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.775,
+        "ecommerce": 0.3667,
+        "psychology": 0.8833,
+        "medical": 0.675,
+        "travel": 0.7417,
+        "encyclopedia": 0.5667,
+        "daily_chat": 0.975
+      },
+      "confusion": [
+        [
+          93,
+          5,
+          3,
+          0,
+          1,
+          18,
+          0
+        ],
+        [
+          0,
+          44,
+          3,
+          19,
+          0,
+          22,
+          32
+        ],
+        [
+          2,
+          3,
+          106,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          19,
+          1,
+          81,
+          0,
+          18,
+          1
+        ],
+        [
+          0,
+          0,
+          3,
+          2,
+          89,
+          26,
+          0
+        ],
+        [
+          3,
+          10,
+          5,
+          26,
+          7,
+          68,
+          1
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          117
+        ]
+      ]
+    },
+    "small16-deep8": {
+      "spec": "small16-deep8",
+      "size": 16,
+      "describe": "FF(γ=0.5) 16×16 → FF(γ=0.5) 16×16 → MaxPool 16×16→8×8 → FF(γ=0.5) 8×8 → FF(γ=0.5) 8×8 → MaxPool 8×8→4×4 → FF(γ=0.5) 4×4 → FF(γ=0.5) 4×4 → Readout 4×4",
+      "spec_json": [
+        [
+          "ff",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ],
+        [
+          "maxpool",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ],
+        [
+          "maxpool",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ]
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": null,
+      "batch": 64,
+      "n_layers": 8,
+      "out_size": 4,
+      "n_params": 13475,
+      "layer_params": 13440,
+      "acc": 0.6202,
+      "train_acc": 0.6834,
+      "seconds": 53.26,
+      "loss_first": 3.0041,
+      "loss_last": 0.8626,
+      "val_history": [
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.2512,
+        0.2917,
+        0.2643,
+        0.4238,
+        0.4536,
+        0.4714,
+        0.45,
+        0.4857,
+        0.4512,
+        0.4917,
+        0.5,
+        0.5155,
+        0.5298,
+        0.5464,
+        0.5381,
+        0.5631,
+        0.606,
+        0.5583,
+        0.5976,
+        0.5821,
+        0.5929,
+        0.5857,
+        0.6167,
+        0.6202
+      ],
+      "val_best": 0.6202,
+      "val_best_epoch": 30,
+      "arch": [
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.5,
+          "n_params": 5120,
+          "index": 0,
+          "in_size": 16
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.5,
+          "n_params": 5120,
+          "index": 1,
+          "in_size": 16
+        },
+        {
+          "kind": "maxpool",
+          "name": "MaxPool2d",
+          "size": 16,
+          "out_size": 8,
+          "gamma": 0.0,
+          "n_params": 0,
+          "k": 2,
+          "index": 2,
+          "in_size": 16
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 8,
+          "out_size": 8,
+          "gamma": 0.5,
+          "n_params": 1280,
+          "index": 3,
+          "in_size": 8
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 8,
+          "out_size": 8,
+          "gamma": 0.5,
+          "n_params": 1280,
+          "index": 4,
+          "in_size": 8
+        },
+        {
+          "kind": "maxpool",
+          "name": "MaxPool2d",
+          "size": 8,
+          "out_size": 4,
+          "gamma": 0.0,
+          "n_params": 0,
+          "k": 2,
+          "index": 5,
+          "in_size": 8
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 4,
+          "out_size": 4,
+          "gamma": 0.5,
+          "n_params": 320,
+          "index": 6,
+          "in_size": 4
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 4,
+          "out_size": 4,
+          "gamma": 0.5,
+          "n_params": 320,
+          "index": 7,
+          "in_size": 4
+        },
+        {
+          "index": 8,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 4,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.75,
+        "ecommerce": 0.45,
+        "psychology": 0.8583,
+        "medical": 0.4167,
+        "travel": 0.5083,
+        "encyclopedia": 0.5083,
+        "daily_chat": 0.85
+      },
+      "confusion": [
+        [
+          90,
+          1,
+          13,
+          1,
+          4,
+          11,
+          0
+        ],
+        [
+          2,
+          54,
+          6,
+          8,
+          3,
+          16,
+          31
+        ],
+        [
+          2,
+          6,
+          103,
+          0,
+          1,
+          8,
+          0
+        ],
+        [
+          1,
+          37,
+          1,
+          50,
+          2,
+          27,
+          2
+        ],
+        [
+          6,
+          5,
+          0,
+          2,
+          61,
+          46,
+          0
+        ],
+        [
+          3,
+          13,
+          9,
+          17,
+          17,
+          61,
+          0
+        ],
+        [
+          0,
+          18,
+          0,
+          0,
+          0,
+          0,
+          102
+        ]
+      ]
+    },
+    "big32-ff": {
+      "spec": "big32-ff",
+      "size": 32,
+      "describe": "FF(γ=0.5) 32×32 → Readout 32×32",
+      "spec_json": [
+        [
+          "ff",
+          {}
+        ]
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": null,
+      "batch": 64,
+      "n_layers": 1,
+      "out_size": 32,
+      "n_params": 20515,
+      "layer_params": 20480,
+      "acc": 0.6917,
+      "train_acc": 0.7274,
+      "seconds": 110.32,
+      "loss_first": 15.629,
+      "loss_last": 0.6575,
+      "val_history": [
+        0.1429,
+        0.1988,
+        0.2917,
+        0.3429,
+        0.4107,
+        0.4714,
+        0.3667,
+        0.494,
+        0.581,
+        0.5655,
+        0.4452,
+        0.5583,
+        0.506,
+        0.4929,
+        0.5571,
+        0.3964,
+        0.6226,
+        0.5952,
+        0.7238,
+        0.5381,
+        0.6952,
+        0.6202,
+        0.631,
+        0.6976,
+        0.6738,
+        0.7107,
+        0.5702,
+        0.6524,
+        0.7452,
+        0.6917
+      ],
+      "val_best": 0.7452,
+      "val_best_epoch": 29,
+      "arch": [
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 32,
+          "out_size": 32,
+          "gamma": 0.5,
+          "n_params": 20480,
+          "index": 0,
+          "in_size": 32
+        },
+        {
+          "index": 1,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 32,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.9667,
+        "ecommerce": 0.6583,
+        "psychology": 0.925,
+        "medical": 0.5667,
+        "travel": 0.8833,
+        "encyclopedia": 0.0,
+        "daily_chat": 0.8417
+      },
+      "confusion": [
+        [
+          116,
+          2,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          5,
+          79,
+          2,
+          3,
+          1,
+          0,
+          30
+        ],
+        [
+          7,
+          0,
+          111,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          4,
+          45,
+          0,
+          68,
+          1,
+          0,
+          2
+        ],
+        [
+          8,
+          3,
+          3,
+          0,
+          106,
+          0,
+          0
+        ],
+        [
+          59,
+          24,
+          6,
+          13,
+          11,
+          0,
+          7
+        ],
+        [
+          0,
+          19,
+          0,
+          0,
+          0,
+          0,
+          101
+        ]
+      ]
+    },
+    "big32-ff4": {
+      "spec": "big32-ff4",
+      "size": 32,
+      "describe": "FF(γ=0.5) 32×32 → FF(γ=0.5) 32×32 → FF(γ=0.5) 32×32 → FF(γ=0.5) 32×32 → Readout 32×32",
+      "spec_json": [
+        [
+          "ff",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ]
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": null,
+      "batch": 64,
+      "n_layers": 4,
+      "out_size": 32,
+      "n_params": 81955,
+      "layer_params": 81920,
+      "acc": 0.5357,
+      "train_acc": 0.5829,
+      "seconds": 348.38,
+      "loss_first": 14.023,
+      "loss_last": 1.0549,
+      "val_history": [
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.244,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.2298,
+        0.194,
+        0.275,
+        0.2405,
+        0.3048,
+        0.3012,
+        0.3571,
+        0.425,
+        0.381,
+        0.5393,
+        0.5167,
+        0.4929,
+        0.4619,
+        0.6095,
+        0.5893,
+        0.5333,
+        0.5726,
+        0.5702,
+        0.5738,
+        0.5202,
+        0.5357
+      ],
+      "val_best": 0.6095,
+      "val_best_epoch": 23,
+      "arch": [
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 32,
+          "out_size": 32,
+          "gamma": 0.5,
+          "n_params": 20480,
+          "index": 0,
+          "in_size": 32
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 32,
+          "out_size": 32,
+          "gamma": 0.5,
+          "n_params": 20480,
+          "index": 1,
+          "in_size": 32
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 32,
+          "out_size": 32,
+          "gamma": 0.5,
+          "n_params": 20480,
+          "index": 2,
+          "in_size": 32
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 32,
+          "out_size": 32,
+          "gamma": 0.5,
+          "n_params": 20480,
+          "index": 3,
+          "in_size": 32
+        },
+        {
+          "index": 4,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 32,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.75,
+        "ecommerce": 0.0,
+        "psychology": 0.7917,
+        "medical": 0.125,
+        "travel": 0.45,
+        "encyclopedia": 0.6333,
+        "daily_chat": 1.0
+      },
+      "confusion": [
+        [
+          90,
+          0,
+          1,
+          0,
+          1,
+          20,
+          8
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          1,
+          16,
+          101
+        ],
+        [
+          1,
+          0,
+          95,
+          0,
+          5,
+          0,
+          19
+        ],
+        [
+          0,
+          5,
+          0,
+          15,
+          2,
+          57,
+          41
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          54,
+          59,
+          3
+        ],
+        [
+          1,
+          0,
+          6,
+          0,
+          15,
+          76,
+          22
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          120
+        ]
+      ]
+    },
+    "big32-deep3": {
+      "spec": "big32-deep3",
+      "size": 32,
+      "describe": "FF(γ=0.5) 32×32 → MaxPool 32×32→16×16 → FF(γ=0.5) 16×16 → Readout 16×16",
+      "spec_json": [
+        [
+          "ff",
+          {}
+        ],
+        [
+          "maxpool",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ]
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": null,
+      "batch": 64,
+      "n_layers": 3,
+      "out_size": 16,
+      "n_params": 25635,
+      "layer_params": 25600,
+      "acc": 0.7405,
+      "train_acc": 0.7951,
+      "seconds": 133.26,
+      "loss_first": 11.1756,
+      "loss_last": 0.5486,
+      "val_history": [
+        0.1643,
+        0.3202,
+        0.256,
+        0.256,
+        0.4095,
+        0.394,
+        0.3905,
+        0.3917,
+        0.4095,
+        0.5643,
+        0.481,
+        0.594,
+        0.5845,
+        0.6417,
+        0.631,
+        0.65,
+        0.6405,
+        0.6917,
+        0.5893,
+        0.5929,
+        0.6833,
+        0.6821,
+        0.681,
+        0.6738,
+        0.7286,
+        0.7429,
+        0.6738,
+        0.7345,
+        0.6857,
+        0.7405
+      ],
+      "val_best": 0.7429,
+      "val_best_epoch": 26,
+      "arch": [
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 32,
+          "out_size": 32,
+          "gamma": 0.5,
+          "n_params": 20480,
+          "index": 0,
+          "in_size": 32
+        },
+        {
+          "kind": "maxpool",
+          "name": "MaxPool2d",
+          "size": 32,
+          "out_size": 16,
+          "gamma": 0.0,
+          "n_params": 0,
+          "k": 2,
+          "index": 1,
+          "in_size": 32
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.5,
+          "n_params": 5120,
+          "index": 2,
+          "in_size": 16
+        },
+        {
+          "index": 3,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 16,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.8667,
+        "ecommerce": 0.6667,
+        "psychology": 0.9667,
+        "medical": 0.4,
+        "travel": 0.8667,
+        "encyclopedia": 0.5083,
+        "daily_chat": 0.9083
+      },
+      "confusion": [
+        [
+          104,
+          2,
+          2,
+          0,
+          2,
+          10,
+          0
+        ],
+        [
+          1,
+          80,
+          1,
+          1,
+          0,
+          7,
+          30
+        ],
+        [
+          2,
+          2,
+          116,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          52,
+          0,
+          48,
+          0,
+          19,
+          1
+        ],
+        [
+          2,
+          4,
+          1,
+          0,
+          104,
+          9,
+          0
+        ],
+        [
+          3,
+          33,
+          3,
+          5,
+          15,
+          61,
+          0
+        ],
+        [
+          0,
+          11,
+          0,
+          0,
+          0,
+          0,
+          109
+        ]
+      ]
+    },
+    "big32-deep5": {
+      "spec": "big32-deep5",
+      "size": 32,
+      "describe": "FF(γ=0.5) 32×32 → MaxPool 32×32→16×16 → FF(γ=0.5) 16×16 → MaxPool 16×16→8×8 → FF(γ=0.5) 8×8 → Readout 8×8",
+      "spec_json": [
+        [
+          "ff",
+          {}
+        ],
+        [
+          "maxpool",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ],
+        [
+          "maxpool",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ]
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": null,
+      "batch": 64,
+      "n_layers": 5,
+      "out_size": 8,
+      "n_params": 26915,
+      "layer_params": 26880,
+      "acc": 0.7429,
+      "train_acc": 0.8089,
+      "seconds": 138.62,
+      "loss_first": 7.5502,
+      "loss_last": 0.5417,
+      "val_history": [
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.2024,
+        0.2774,
+        0.2929,
+        0.4333,
+        0.4167,
+        0.5143,
+        0.5667,
+        0.5726,
+        0.6107,
+        0.6357,
+        0.6155,
+        0.6643,
+        0.6679,
+        0.6667,
+        0.6917,
+        0.6607,
+        0.6988,
+        0.7,
+        0.7214,
+        0.7048,
+        0.731,
+        0.75,
+        0.7417,
+        0.7417,
+        0.7667,
+        0.7429
+      ],
+      "val_best": 0.7667,
+      "val_best_epoch": 29,
+      "arch": [
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 32,
+          "out_size": 32,
+          "gamma": 0.5,
+          "n_params": 20480,
+          "index": 0,
+          "in_size": 32
+        },
+        {
+          "kind": "maxpool",
+          "name": "MaxPool2d",
+          "size": 32,
+          "out_size": 16,
+          "gamma": 0.0,
+          "n_params": 0,
+          "k": 2,
+          "index": 1,
+          "in_size": 32
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.5,
+          "n_params": 5120,
+          "index": 2,
+          "in_size": 16
+        },
+        {
+          "kind": "maxpool",
+          "name": "MaxPool2d",
+          "size": 16,
+          "out_size": 8,
+          "gamma": 0.0,
+          "n_params": 0,
+          "k": 2,
+          "index": 3,
+          "in_size": 16
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 8,
+          "out_size": 8,
+          "gamma": 0.5,
+          "n_params": 1280,
+          "index": 4,
+          "in_size": 8
+        },
+        {
+          "index": 5,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 8,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.8167,
+        "ecommerce": 0.3167,
+        "psychology": 0.8583,
+        "medical": 0.8083,
+        "travel": 0.85,
+        "encyclopedia": 0.7333,
+        "daily_chat": 0.8167
+      },
+      "confusion": [
+        [
+          98,
+          1,
+          1,
+          0,
+          0,
+          20,
+          0
+        ],
+        [
+          0,
+          38,
+          0,
+          31,
+          0,
+          22,
+          29
+        ],
+        [
+          3,
+          3,
+          103,
+          0,
+          3,
+          7,
+          1
+        ],
+        [
+          0,
+          7,
+          0,
+          97,
+          1,
+          13,
+          2
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          102,
+          13,
+          0
+        ],
+        [
+          2,
+          5,
+          0,
+          22,
+          3,
+          88,
+          0
+        ],
+        [
+          0,
+          19,
+          0,
+          3,
+          0,
+          0,
+          98
+        ]
+      ]
+    },
+    "big32-deep8": {
+      "spec": "big32-deep8",
+      "size": 32,
+      "describe": "FF(γ=0.5) 32×32 → FF(γ=0.5) 32×32 → MaxPool 32×32→16×16 → FF(γ=0.5) 16×16 → FF(γ=0.5) 16×16 → MaxPool 16×16→8×8 → FF(γ=0.5) 8×8 → FF(γ=0.5) 8×8 → Readout 8×8",
+      "spec_json": [
+        [
+          "ff",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ],
+        [
+          "maxpool",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ],
+        [
+          "maxpool",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ]
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": null,
+      "batch": 64,
+      "n_layers": 8,
+      "out_size": 8,
+      "n_params": 53795,
+      "layer_params": 53760,
+      "acc": 0.6357,
+      "train_acc": 0.684,
+      "seconds": 235.2,
+      "loss_first": 7.4157,
+      "loss_last": 0.8429,
+      "val_history": [
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.2,
+        0.1738,
+        0.1321,
+        0.2155,
+        0.2619,
+        0.3071,
+        0.3429,
+        0.4643,
+        0.431,
+        0.4655,
+        0.481,
+        0.5286,
+        0.5655,
+        0.5869,
+        0.6012,
+        0.5726,
+        0.6095,
+        0.6083,
+        0.6488,
+        0.6345,
+        0.5881,
+        0.625,
+        0.6452,
+        0.6357
+      ],
+      "val_best": 0.6488,
+      "val_best_epoch": 25,
+      "arch": [
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 32,
+          "out_size": 32,
+          "gamma": 0.5,
+          "n_params": 20480,
+          "index": 0,
+          "in_size": 32
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 32,
+          "out_size": 32,
+          "gamma": 0.5,
+          "n_params": 20480,
+          "index": 1,
+          "in_size": 32
+        },
+        {
+          "kind": "maxpool",
+          "name": "MaxPool2d",
+          "size": 32,
+          "out_size": 16,
+          "gamma": 0.0,
+          "n_params": 0,
+          "k": 2,
+          "index": 2,
+          "in_size": 32
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.5,
+          "n_params": 5120,
+          "index": 3,
+          "in_size": 16
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.5,
+          "n_params": 5120,
+          "index": 4,
+          "in_size": 16
+        },
+        {
+          "kind": "maxpool",
+          "name": "MaxPool2d",
+          "size": 16,
+          "out_size": 8,
+          "gamma": 0.0,
+          "n_params": 0,
+          "k": 2,
+          "index": 5,
+          "in_size": 16
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 8,
+          "out_size": 8,
+          "gamma": 0.5,
+          "n_params": 1280,
+          "index": 6,
+          "in_size": 8
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 8,
+          "out_size": 8,
+          "gamma": 0.5,
+          "n_params": 1280,
+          "index": 7,
+          "in_size": 8
+        },
+        {
+          "index": 8,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 8,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.7167,
+        "ecommerce": 0.1833,
+        "psychology": 0.8,
+        "medical": 0.6917,
+        "travel": 0.625,
+        "encyclopedia": 0.5083,
+        "daily_chat": 0.925
+      },
+      "confusion": [
+        [
+          86,
+          2,
+          4,
+          6,
+          11,
+          11,
+          0
+        ],
+        [
+          0,
+          22,
+          2,
+          34,
+          3,
+          16,
+          43
+        ],
+        [
+          3,
+          3,
+          96,
+          0,
+          2,
+          14,
+          2
+        ],
+        [
+          0,
+          12,
+          0,
+          83,
+          0,
+          17,
+          8
+        ],
+        [
+          2,
+          0,
+          0,
+          7,
+          75,
+          36,
+          0
+        ],
+        [
+          1,
+          2,
+          4,
+          33,
+          19,
+          61,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          111
+        ]
+      ]
+    },
+    "big32-deep11": {
+      "spec": "big32-deep11",
+      "size": 32,
+      "describe": "FF(γ=0.5) 32×32 → FF(γ=0.5) 32×32 → FF(γ=0.5) 32×32 → MaxPool 32×32→16×16 → FF(γ=0.5) 16×16 → FF(γ=0.5) 16×16 → FF(γ=0.5) 16×16 → MaxPool 16×16→8×8 → FF(γ=0.5) 8×8 → FF(γ=0.5) 8×8 → FF(γ=0.5) 8×8 → Readout 8×8",
+      "spec_json": [
+        [
+          "ff",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ],
+        [
+          "maxpool",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ],
+        [
+          "maxpool",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ],
+        [
+          "ff",
+          {}
+        ]
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": null,
+      "batch": 64,
+      "n_layers": 11,
+      "out_size": 8,
+      "n_params": 80675,
+      "layer_params": 80640,
+      "acc": 0.4274,
+      "train_acc": 0.4406,
+      "seconds": 319.72,
+      "loss_first": 7.3554,
+      "loss_last": 1.423,
+      "val_history": [
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.144,
+        0.194,
+        0.15,
+        0.2476,
+        0.2286,
+        0.2226,
+        0.2643,
+        0.3107,
+        0.2357,
+        0.2702,
+        0.294,
+        0.3095,
+        0.2976,
+        0.3202,
+        0.3155,
+        0.3631,
+        0.3417,
+        0.3536,
+        0.3417,
+        0.4095,
+        0.4274
+      ],
+      "val_best": 0.4274,
+      "val_best_epoch": 30,
+      "arch": [
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 32,
+          "out_size": 32,
+          "gamma": 0.5,
+          "n_params": 20480,
+          "index": 0,
+          "in_size": 32
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 32,
+          "out_size": 32,
+          "gamma": 0.5,
+          "n_params": 20480,
+          "index": 1,
+          "in_size": 32
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 32,
+          "out_size": 32,
+          "gamma": 0.5,
+          "n_params": 20480,
+          "index": 2,
+          "in_size": 32
+        },
+        {
+          "kind": "maxpool",
+          "name": "MaxPool2d",
+          "size": 32,
+          "out_size": 16,
+          "gamma": 0.0,
+          "n_params": 0,
+          "k": 2,
+          "index": 3,
+          "in_size": 32
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.5,
+          "n_params": 5120,
+          "index": 4,
+          "in_size": 16
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.5,
+          "n_params": 5120,
+          "index": 5,
+          "in_size": 16
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.5,
+          "n_params": 5120,
+          "index": 6,
+          "in_size": 16
+        },
+        {
+          "kind": "maxpool",
+          "name": "MaxPool2d",
+          "size": 16,
+          "out_size": 8,
+          "gamma": 0.0,
+          "n_params": 0,
+          "k": 2,
+          "index": 7,
+          "in_size": 16
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 8,
+          "out_size": 8,
+          "gamma": 0.5,
+          "n_params": 1280,
+          "index": 8,
+          "in_size": 8
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 8,
+          "out_size": 8,
+          "gamma": 0.5,
+          "n_params": 1280,
+          "index": 9,
+          "in_size": 8
+        },
+        {
+          "kind": "ff",
+          "name": "PixelFeedForward",
+          "size": 8,
+          "out_size": 8,
+          "gamma": 0.5,
+          "n_params": 1280,
+          "index": 10,
+          "in_size": 8
+        },
+        {
+          "index": 11,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 8,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.6667,
+        "ecommerce": 0.1667,
+        "psychology": 0.7667,
+        "medical": 0.0667,
+        "travel": 0.0,
+        "encyclopedia": 0.425,
+        "daily_chat": 0.9
+      },
+      "confusion": [
+        [
+          80,
+          0,
+          23,
+          2,
+          0,
+          15,
+          0
+        ],
+        [
+          1,
+          20,
+          9,
+          2,
+          0,
+          21,
+          67
+        ],
+        [
+          2,
+          9,
+          92,
+          0,
+          0,
+          14,
+          3
+        ],
+        [
+          0,
+          17,
+          1,
+          8,
+          0,
+          46,
+          48
+        ],
+        [
+          0,
+          16,
+          22,
+          7,
+          0,
+          42,
+          33
+        ],
+        [
+          1,
+          18,
+          27,
+          9,
+          0,
+          51,
+          14
+        ],
+        [
+          0,
+          8,
+          0,
+          4,
+          0,
+          0,
+          108
+        ]
+      ]
+    },
+    "big32-ngram3-s2": {
+      "spec": "big32-ngram3-s2",
+      "size": 32,
+      "describe": "Ngram k3 s2(γ=0.5) 32×32→16×16 → Readout 16×16",
+      "spec_json": [
+        [
+          "ngram",
+          {
+            "k": 3,
+            "stride": 2,
+            "gamma": 0.5
+          }
+        ]
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": null,
+      "batch": 64,
+      "n_layers": 1,
+      "out_size": 16,
+      "n_params": 37923,
+      "layer_params": 37888,
+      "acc": 0.8,
+      "train_acc": 0.9449,
+      "seconds": 74.28,
+      "loss_first": 12.4365,
+      "loss_last": 0.2351,
+      "val_history": [
+        0.169,
+        0.356,
+        0.5274,
+        0.5202,
+        0.5417,
+        0.5488,
+        0.5702,
+        0.6405,
+        0.6452,
+        0.669,
+        0.6738,
+        0.719,
+        0.7464,
+        0.769,
+        0.756,
+        0.7571,
+        0.7583,
+        0.7607,
+        0.7702,
+        0.7738,
+        0.7845,
+        0.7571,
+        0.7821,
+        0.7762,
+        0.7917,
+        0.7869,
+        0.7679,
+        0.794,
+        0.7952,
+        0.8
+      ],
+      "val_best": 0.8,
+      "val_best_epoch": 30,
+      "arch": [
+        {
+          "kind": "ngram",
+          "name": "LocalPatch2d",
+          "size": 32,
+          "out_size": 16,
+          "gamma": 0.5,
+          "n_params": 37888,
+          "k": 3,
+          "stride": 2,
+          "padding": 1,
+          "hidden": 0,
+          "kernel_params": 37888,
+          "index": 0,
+          "in_size": 32
+        },
+        {
+          "index": 1,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 16,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.85,
+        "ecommerce": 0.65,
+        "psychology": 0.9583,
+        "medical": 0.6167,
+        "travel": 0.95,
+        "encyclopedia": 0.7,
+        "daily_chat": 0.875
+      },
+      "confusion": [
+        [
+          102,
+          0,
+          2,
+          0,
+          1,
+          14,
+          1
+        ],
+        [
+          0,
+          78,
+          0,
+          9,
+          1,
+          6,
+          26
+        ],
+        [
+          1,
+          0,
+          115,
+          0,
+          2,
+          0,
+          2
+        ],
+        [
+          0,
+          29,
+          0,
+          74,
+          1,
+          16,
+          0
+        ],
+        [
+          2,
+          2,
+          2,
+          0,
+          114,
+          0,
+          0
+        ],
+        [
+          5,
+          16,
+          2,
+          9,
+          1,
+          84,
+          3
+        ],
+        [
+          0,
+          15,
+          0,
+          0,
+          0,
+          0,
+          105
+        ]
+      ]
+    },
+    "big32-ngram2L": {
+      "spec": "big32-ngram2L",
+      "size": 32,
+      "describe": "Ngram k3 s2(γ=0.5) 32×32→16×16 → MaxPool 16×16→8×8 → Ngram k3 s2(γ=0.5) 8×8→4×4 → Readout 4×4",
+      "spec_json": [
+        [
+          "ngram",
+          {
+            "k": 3,
+            "stride": 2,
+            "gamma": 0.5
+          }
+        ],
+        [
+          "maxpool",
+          {}
+        ],
+        [
+          "ngram",
+          {
+            "k": 3,
+            "stride": 2,
+            "gamma": 0.5
+          }
+        ]
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": null,
+      "batch": 64,
+      "n_layers": 3,
+      "out_size": 4,
+      "n_params": 40291,
+      "layer_params": 40256,
+      "acc": 0.7655,
+      "train_acc": 0.9694,
+      "seconds": 76.82,
+      "loss_first": 2.5333,
+      "loss_last": 0.1729,
+      "val_history": [
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1321,
+        0.1429,
+        0.1429,
+        0.2393,
+        0.1536,
+        0.2429,
+        0.3333,
+        0.4357,
+        0.4167,
+        0.5655,
+        0.5845,
+        0.6512,
+        0.6714,
+        0.6738,
+        0.6786,
+        0.7238,
+        0.75,
+        0.7536,
+        0.7393,
+        0.7643,
+        0.7536,
+        0.7845,
+        0.7774,
+        0.7833,
+        0.7869,
+        0.7655
+      ],
+      "val_best": 0.7869,
+      "val_best_epoch": 29,
+      "arch": [
+        {
+          "kind": "ngram",
+          "name": "LocalPatch2d",
+          "size": 32,
+          "out_size": 16,
+          "gamma": 0.5,
+          "n_params": 37888,
+          "k": 3,
+          "stride": 2,
+          "padding": 1,
+          "hidden": 0,
+          "kernel_params": 37888,
+          "index": 0,
+          "in_size": 32
+        },
+        {
+          "kind": "maxpool",
+          "name": "MaxPool2d",
+          "size": 16,
+          "out_size": 8,
+          "gamma": 0.0,
+          "n_params": 0,
+          "k": 2,
+          "index": 1,
+          "in_size": 16
+        },
+        {
+          "kind": "ngram",
+          "name": "LocalPatch2d",
+          "size": 8,
+          "out_size": 4,
+          "gamma": 0.5,
+          "n_params": 2368,
+          "k": 3,
+          "stride": 2,
+          "padding": 1,
+          "hidden": 0,
+          "kernel_params": 2368,
+          "index": 2,
+          "in_size": 8
+        },
+        {
+          "index": 3,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 4,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.8667,
+        "ecommerce": 0.575,
+        "psychology": 0.9583,
+        "medical": 0.65,
+        "travel": 0.8667,
+        "encyclopedia": 0.75,
+        "daily_chat": 0.6917
+      },
+      "confusion": [
+        [
+          104,
+          3,
+          0,
+          0,
+          4,
+          9,
+          0
+        ],
+        [
+          0,
+          69,
+          2,
+          7,
+          0,
+          27,
+          15
+        ],
+        [
+          2,
+          1,
+          115,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          15,
+          0,
+          78,
+          3,
+          24,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          104,
+          13,
+          0
+        ],
+        [
+          4,
+          7,
+          2,
+          8,
+          9,
+          90,
+          0
+        ],
+        [
+          0,
+          32,
+          0,
+          0,
+          0,
+          5,
+          83
+        ]
+      ]
+    },
+    "big32-ngram3-s2_long": {
+      "spec": "big32-ngram3-s2-long",
+      "size": 32,
+      "describe": "Ngram k3 s2(γ=0.5) 32×32→16×16 → Readout 16×16",
+      "spec_json": [
+        [
+          "ngram",
+          {
+            "k": 3,
+            "stride": 2,
+            "gamma": 0.5
+          }
+        ]
+      ],
+      "epochs": 80,
+      "lr": 0.008,
+      "lr_final": 0.0005,
+      "batch": 64,
+      "n_layers": 1,
+      "out_size": 16,
+      "n_params": 37923,
+      "layer_params": 37888,
+      "acc": 0.8155,
+      "train_acc": 0.9911,
+      "seconds": 140.92,
+      "loss_first": 12.4365,
+      "loss_last": 0.1024,
+      "val_history": [
+        0.169,
+        0.356,
+        0.5274,
+        0.5202,
+        0.5405,
+        0.5488,
+        0.5762,
+        0.6464,
+        0.6417,
+        0.6667,
+        0.6702,
+        0.731,
+        0.7488,
+        0.7714,
+        0.7571,
+        0.744,
+        0.7667,
+        0.7595,
+        0.7679,
+        0.7536,
+        0.7845,
+        0.7286,
+        0.781,
+        0.7821,
+        0.781,
+        0.7798,
+        0.7917,
+        0.7869,
+        0.7893,
+        0.8036,
+        0.7988,
+        0.7952,
+        0.7429,
+        0.8048,
+        0.7786,
+        0.806,
+        0.8119,
+        0.7964,
+        0.7821,
+        0.8,
+        0.7893,
+        0.7869,
+        0.794,
+        0.8071,
+        0.8131,
+        0.8048,
+        0.7857,
+        0.8143,
+        0.8024,
+        0.8048,
+        0.8143,
+        0.8214,
+        0.8024,
+        0.8155,
+        0.8036,
+        0.8131,
+        0.794,
+        0.8036,
+        0.8083,
+        0.8226,
+        0.8155,
+        0.8107,
+        0.8179,
+        0.8131,
+        0.8071,
+        0.8119,
+        0.8083,
+        0.8238,
+        0.8036,
+        0.8214,
+        0.8179,
+        0.8095,
+        0.8179,
+        0.8107,
+        0.8202,
+        0.8119,
+        0.8167,
+        0.8179,
+        0.8095,
+        0.8155
+      ],
+      "val_best": 0.8238,
+      "val_best_epoch": 68,
+      "arch": [
+        {
+          "kind": "ngram",
+          "name": "LocalPatch2d",
+          "size": 32,
+          "out_size": 16,
+          "gamma": 0.5,
+          "n_params": 37888,
+          "k": 3,
+          "stride": 2,
+          "padding": 1,
+          "hidden": 0,
+          "kernel_params": 37888,
+          "index": 0,
+          "in_size": 32
+        },
+        {
+          "index": 1,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 16,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.8583,
+        "ecommerce": 0.7167,
+        "psychology": 0.9667,
+        "medical": 0.675,
+        "travel": 0.9417,
+        "encyclopedia": 0.775,
+        "daily_chat": 0.775
+      },
+      "confusion": [
+        [
+          103,
+          0,
+          2,
+          0,
+          1,
+          13,
+          1
+        ],
+        [
+          0,
+          86,
+          1,
+          14,
+          2,
+          7,
+          10
+        ],
+        [
+          1,
+          0,
+          116,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          17,
+          0,
+          81,
+          2,
+          20,
+          0
+        ],
+        [
+          2,
+          2,
+          2,
+          1,
+          113,
+          0,
+          0
+        ],
+        [
+          4,
+          10,
+          3,
+          7,
+          1,
+          93,
+          2
+        ],
+        [
+          0,
+          27,
+          0,
+          0,
+          0,
+          0,
+          93
+        ]
+      ]
+    },
+    "big32-ngram2L_long": {
+      "spec": "big32-ngram2L-long",
+      "size": 32,
+      "describe": "Ngram k3 s2(γ=0.5) 32×32→16×16 → MaxPool 16×16→8×8 → Ngram k3 s2(γ=0.5) 8×8→4×4 → Readout 4×4",
+      "spec_json": [
+        [
+          "ngram",
+          {
+            "k": 3,
+            "stride": 2,
+            "gamma": 0.5
+          }
+        ],
+        [
+          "maxpool",
+          {}
+        ],
+        [
+          "ngram",
+          {
+            "k": 3,
+            "stride": 2,
+            "gamma": 0.5
+          }
+        ]
+      ],
+      "epochs": 80,
+      "lr": 0.008,
+      "lr_final": 0.0005,
+      "batch": 64,
+      "n_layers": 3,
+      "out_size": 4,
+      "n_params": 40291,
+      "layer_params": 40256,
+      "acc": 0.7857,
+      "train_acc": 0.9969,
+      "seconds": 153.71,
+      "loss_first": 2.5333,
+      "loss_last": 0.0323,
+      "val_history": [
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1286,
+        0.1429,
+        0.1429,
+        0.2429,
+        0.1548,
+        0.2429,
+        0.3286,
+        0.4369,
+        0.3929,
+        0.5452,
+        0.5631,
+        0.6333,
+        0.6738,
+        0.6583,
+        0.6595,
+        0.7179,
+        0.7321,
+        0.7524,
+        0.7357,
+        0.7643,
+        0.7619,
+        0.7714,
+        0.775,
+        0.7643,
+        0.7726,
+        0.7643,
+        0.7786,
+        0.7762,
+        0.7845,
+        0.7774,
+        0.7738,
+        0.7833,
+        0.7774,
+        0.7762,
+        0.7881,
+        0.7893,
+        0.7726,
+        0.7762,
+        0.7821,
+        0.7798,
+        0.7798,
+        0.7798,
+        0.7857,
+        0.7893,
+        0.7738,
+        0.7833,
+        0.7845,
+        0.7905,
+        0.7798,
+        0.7821,
+        0.7786,
+        0.7833,
+        0.7857,
+        0.781,
+        0.7845,
+        0.7869,
+        0.7845,
+        0.7821,
+        0.7857,
+        0.794,
+        0.7845,
+        0.7893,
+        0.7905,
+        0.7821,
+        0.7845,
+        0.7833,
+        0.7881,
+        0.7905,
+        0.7845,
+        0.7869,
+        0.7821,
+        0.7869,
+        0.7845,
+        0.7857,
+        0.7845,
+        0.7857
+      ],
+      "val_best": 0.794,
+      "val_best_epoch": 64,
+      "arch": [
+        {
+          "kind": "ngram",
+          "name": "LocalPatch2d",
+          "size": 32,
+          "out_size": 16,
+          "gamma": 0.5,
+          "n_params": 37888,
+          "k": 3,
+          "stride": 2,
+          "padding": 1,
+          "hidden": 0,
+          "kernel_params": 37888,
+          "index": 0,
+          "in_size": 32
+        },
+        {
+          "kind": "maxpool",
+          "name": "MaxPool2d",
+          "size": 16,
+          "out_size": 8,
+          "gamma": 0.0,
+          "n_params": 0,
+          "k": 2,
+          "index": 1,
+          "in_size": 16
+        },
+        {
+          "kind": "ngram",
+          "name": "LocalPatch2d",
+          "size": 8,
+          "out_size": 4,
+          "gamma": 0.5,
+          "n_params": 2368,
+          "k": 3,
+          "stride": 2,
+          "padding": 1,
+          "hidden": 0,
+          "kernel_params": 2368,
+          "index": 2,
+          "in_size": 8
+        },
+        {
+          "index": 3,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 4,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.9167,
+        "ecommerce": 0.6583,
+        "psychology": 0.9833,
+        "medical": 0.6833,
+        "travel": 0.875,
+        "encyclopedia": 0.6833,
+        "daily_chat": 0.7
+      },
+      "confusion": [
+        [
+          110,
+          2,
+          0,
+          0,
+          1,
+          6,
+          1
+        ],
+        [
+          0,
+          79,
+          3,
+          12,
+          0,
+          15,
+          11
+        ],
+        [
+          0,
+          0,
+          118,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          21,
+          0,
+          82,
+          4,
+          13,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          1,
+          105,
+          12,
+          0
+        ],
+        [
+          5,
+          11,
+          2,
+          13,
+          7,
+          82,
+          0
+        ],
+        [
+          0,
+          36,
+          0,
+          0,
+          0,
+          0,
+          84
+        ]
+      ]
+    }
+  },
+  "bench": {
+    "small16-ff": {
+      "ms_step": 7.21,
+      "s_per_epoch": 0.39,
+      "size": 16,
+      "n_layers": 1,
+      "n_params": 5155
+    },
+    "small16-deep5": {
+      "ms_step": 11.07,
+      "s_per_epoch": 0.61,
+      "size": 16,
+      "n_layers": 5,
+      "n_params": 6755
+    },
+    "small16-deep8": {
+      "ms_step": 20.14,
+      "s_per_epoch": 1.1,
+      "size": 16,
+      "n_layers": 8,
+      "n_params": 13475
+    },
+    "big32-ff": {
+      "ms_step": 43.51,
+      "s_per_epoch": 2.38,
+      "size": 32,
+      "n_layers": 1,
+      "n_params": 20515
+    },
+    "big32-ff4": {
+      "ms_step": 160.66,
+      "s_per_epoch": 8.79,
+      "size": 32,
+      "n_layers": 4,
+      "n_params": 81955
+    },
+    "big32-deep3": {
+      "ms_step": 52.84,
+      "s_per_epoch": 2.89,
+      "size": 32,
+      "n_layers": 3,
+      "n_params": 25635
+    },
+    "big32-deep5": {
+      "ms_step": 57.5,
+      "s_per_epoch": 3.14,
+      "size": 32,
+      "n_layers": 5,
+      "n_params": 26915
+    },
+    "big32-deep8": {
+      "ms_step": 101.48,
+      "s_per_epoch": 5.55,
+      "size": 32,
+      "n_layers": 8,
+      "n_params": 53795
+    },
+    "big32-deep11": {
+      "ms_step": 148.88,
+      "s_per_epoch": 8.14,
+      "size": 32,
+      "n_layers": 11,
+      "n_params": 80675
+    },
+    "big32-ngram3-s2": {
+      "ms_step": 29.11,
+      "s_per_epoch": 1.59,
+      "size": 32,
+      "n_layers": 1,
+      "n_params": 37923
+    },
+    "big32-ngram2L": {
+      "ms_step": 31.1,
+      "s_per_epoch": 1.7,
+      "size": 32,
+      "n_layers": 3,
+      "n_params": 40291
+    }
+  },
+  "conclusion": [
+    "图变大：同一句话用 HybridCodec(size=32) 画成 32×32（1024 像素）的 RGBA 图，字节/n-gram 投影的 token 数不变，所以铺到 4 倍像素上更稀——有颜色的像素占比 46.0% → 17.3%，平均门控 A 0.138 → 0.045。大图不是白送的信息，是把同样的颜色撒得更开，要靠卷积/池化/深层再收拢。",
+    "30ep 同预算对照：16×16 小图最强 small16-deep5 = 71.2%（6,755 参，5 层）；32×32 大图最强 big32-ngram3-s2 = 80.0%（37,923 参，1 层）。同层数对照：5 层 FF 栈 16×16 71.2% → 32×32 74.3%（+3.1pt，参数 6,755→26,915）。",
+    "32×32 上把前馈栈叠多（每 1/2/3 层插一次 2×2 最大池化，32→16→8→4）：3 层 74.1%（25,635 参，训练 79.5%）；5 层 74.3%（26,915 参，训练 80.9%）；8 层 63.6%（53,795 参，训练 68.4%）；11 层 42.7%（80,675 参，训练 44.1%）。对照单层 FF 32×32 69.2%：叠到 3~5 层涨到 74.1% / 74.3%（+5.1pt），再叠到 8 / 11 层掉到 63.6% / 42.7%（11 层训练集才 44.1%）——不是过拟合，是深栈没有残差/归一化、30ep 内根本优化不动。",
+    "不池化只叠层：big32-ff（1 层 32×32）69.2% vs big32-ff4（4 层 32×32，81,955 参）53.6%（训练 58.3%）——图不变小、每层都还是 20,480 参的全图前馈，参数和计算都翻 4 倍，准确率反而掉：深层前馈必须靠池化把图缩小（让后面层的 20 参/像素花在更粗的位置上）才划算。",
+    "大图上的卷积/n-gram：3×3 位置专属卷积核 stride 2 把 32×32 读成 16×16（每步读 3×3 块，37,923 参）30ep 80.0%（训练 94.5%）；再叠池化 + 第二层 n-gram（32→16→8→4，3 层，40,291 参）76.5%。和 16×16 的 ngram3 对照（同为 37,923 参）：16×16 30ep 71.1% / 120ep 78.8% → 32×32 30ep 80.0% / 80ep 81.5%。卷积权重共享所以参数没随图变大爆炸；位置专属 n-gram 核天然带位置身份，把输入图从 16×16 放大到 32×32（3×3 块隔 2 像素读）等于免费多看了上下文。",
+    "给 30ep 最好的两个大图配置再练 80 epochs（lr 0.008 余弦退火到 0.0005，回滚未做，acc 为最后一轮）：big32-ngram3-s2 81.5%（1 层 37,923 参，训练 99.1%，最佳验证 82.4%@68）；big32-ngram2L 78.6%（3 层 40,291 参，训练 99.7%，最佳验证 79.4%@64）。",
+    "单进程实测一步训练（batch 64 前向+反向+Adam）：small16-ff 7ms，big32-ff 44ms，big32-ff4 161ms，big32-deep8 101ms，big32-deep11 149ms，big32-ngram3-s2 29ms，big32-ngram2L 31ms（batch 64、55 步/epoch，64ms≈3.5s/epoch）。图放大 4 倍、层数叠到 8~11 层，单步代价大体线性上涨。",
+    "同一 7 领域 3500/840 划分参照：PixelNet 每像素 4→8 82.9%，16×16 图片栈 maxpool 三级 80ep 76.2%，卷积/ngram 120ep 最强 78.8%；本次从头训练的最强 = big32-ngram3-s2_long（32×32，1 层，37,923 参）= 81.5%。它仍低于 PixelNet 每像素 4→8；「大图 + 更深前馈栈」买到的容量被 RGBA 四通道硬约束住，但换来的是一叠能逐张摊开看的 32×32 RGBA 图片——每过一层多一张图，形状 32→16→8→4。"
+  ],
+  "reference": {
+    "pixelnet_per_pixel": 0.8286,
+    "picture_stack16_long": 0.7619,
+    "conv_long": 0.7881
+  },
+  "best_model": {
+    "method": "big32-ngram3-s2_long",
+    "acc": 0.8155,
+    "size": 32,
+    "n_layers": 1,
+    "n_params": 37923,
+    "describe": "Ngram k3 s2(γ=0.5) 32×32→16×16 → Readout 16×16",
+    "arch": [
+      {
+        "kind": "ngram",
+        "name": "LocalPatch2d",
+        "size": 32,
+        "out_size": 16,
+        "gamma": 0.5,
+        "n_params": 37888,
+        "k": 3,
+        "stride": 2,
+        "padding": 1,
+        "hidden": 0,
+        "kernel_params": 37888,
+        "index": 0,
+        "in_size": 32
+      },
+      {
+        "index": 1,
+        "kind": "readout",
+        "name": "Readout",
+        "in_size": 16,
+        "out_size": 0,
+        "gamma": 0.0,
+        "n_params": 35
+      }
+    ],
+    "spec": [
+      [
+        "ngram",
+        {
+          "k": 3,
+          "stride": 2,
+          "gamma": 0.5
+        }
+      ]
+    ]
+  },
+  "sample": {
+    "test_index": 345,
+    "query": "运动神经元病，怎么治疗？",
+    "true_domain": "medical",
+    "pred_domain": "medical",
+    "probs": [
+      0.0,
+      0.0,
+      0.0,
+      0.9997,
+      0.0,
+      0.0002,
+      0.0
+    ],
+    "stages": [
+      {
+        "index": 0,
+        "shape": [
+          32,
+          32,
+          4
+        ]
+      },
+      {
+        "index": 1,
+        "shape": [
+          16,
+          16,
+          4
+        ]
+      }
+    ],
+    "arch": [
+      {
+        "kind": "ngram",
+        "name": "LocalPatch2d",
+        "size": 32,
+        "out_size": 16,
+        "gamma": 0.5,
+        "n_params": 37888,
+        "k": 3,
+        "stride": 2,
+        "padding": 1,
+        "hidden": 0,
+        "kernel_params": 37888,
+        "index": 0,
+        "in_size": 32
+      },
+      {
+        "index": 1,
+        "kind": "readout",
+        "name": "Readout",
+        "in_size": 16,
+        "out_size": 0,
+        "gamma": 0.0,
+        "n_params": 35
+      }
+    ]
+  },
+  "total_seconds": 520.8,
+  "conv_ref": {
+    "ngram3": 0.7107,
+    "ngram3_long": 0.7881
+  },
+  "best_deep_model": {
+    "method": "big32-deep5",
+    "acc": 0.7429,
+    "size": 32,
+    "n_layers": 5,
+    "n_params": 26915,
+    "describe": "FF(γ=0.5) 32×32 → MaxPool 32×32→16×16 → FF(γ=0.5) 16×16 → MaxPool 16×16→8×8 → FF(γ=0.5) 8×8 → Readout 8×8",
+    "arch": [
+      {
+        "kind": "ff",
+        "name": "PixelFeedForward",
+        "size": 32,
+        "out_size": 32,
+        "gamma": 0.5,
+        "n_params": 20480,
+        "index": 0,
+        "in_size": 32
+      },
+      {
+        "kind": "maxpool",
+        "name": "MaxPool2d",
+        "size": 32,
+        "out_size": 16,
+        "gamma": 0.0,
+        "n_params": 0,
+        "k": 2,
+        "index": 1,
+        "in_size": 32
+      },
+      {
+        "kind": "ff",
+        "name": "PixelFeedForward",
+        "size": 16,
+        "out_size": 16,
+        "gamma": 0.5,
+        "n_params": 5120,
+        "index": 2,
+        "in_size": 16
+      },
+      {
+        "kind": "maxpool",
+        "name": "MaxPool2d",
+        "size": 16,
+        "out_size": 8,
+        "gamma": 0.0,
+        "n_params": 0,
+        "k": 2,
+        "index": 3,
+        "in_size": 16
+      },
+      {
+        "kind": "ff",
+        "name": "PixelFeedForward",
+        "size": 8,
+        "out_size": 8,
+        "gamma": 0.5,
+        "n_params": 1280,
+        "index": 4,
+        "in_size": 8
+      },
+      {
+        "index": 5,
+        "kind": "readout",
+        "name": "Readout",
+        "in_size": 8,
+        "out_size": 0,
+        "gamma": 0.0,
+        "n_params": 35
+      }
+    ],
+    "spec": [
+      [
+        "ff",
+        {}
+      ],
+      [
+        "maxpool",
+        {}
+      ],
+      [
+        "ff",
+        {}
+      ],
+      [
+        "maxpool",
+        {}
+      ],
+      [
+        "ff",
+        {}
+      ]
+    ]
+  },
+  "deep_sample": {
+    "test_index": 345,
+    "query": "运动神经元病，怎么治疗？",
+    "true_domain": "medical",
+    "pred_domain": "medical",
+    "probs": [
+      0.0,
+      0.0015,
+      0.0,
+      0.9402,
+      0.0147,
+      0.0436,
+      0.0
+    ],
+    "stages": [
+      {
+        "index": 0,
+        "shape": [
+          32,
+          32,
+          4
+        ]
+      },
+      {
+        "index": 1,
+        "shape": [
+          32,
+          32,
+          4
+        ]
+      },
+      {
+        "index": 2,
+        "shape": [
+          16,
+          16,
+          4
+        ]
+      },
+      {
+        "index": 3,
+        "shape": [
+          16,
+          16,
+          4
+        ]
+      },
+      {
+        "index": 4,
+        "shape": [
+          8,
+          8,
+          4
+        ]
+      },
+      {
+        "index": 5,
+        "shape": [
+          8,
+          8,
+          4
+        ]
+      }
+    ],
+    "arch": [
+      {
+        "kind": "ff",
+        "name": "PixelFeedForward",
+        "size": 32,
+        "out_size": 32,
+        "gamma": 0.5,
+        "n_params": 20480,
+        "index": 0,
+        "in_size": 32
+      },
+      {
+        "kind": "maxpool",
+        "name": "MaxPool2d",
+        "size": 32,
+        "out_size": 16,
+        "gamma": 0.0,
+        "n_params": 0,
+        "k": 2,
+        "index": 1,
+        "in_size": 32
+      },
+      {
+        "kind": "ff",
+        "name": "PixelFeedForward",
+        "size": 16,
+        "out_size": 16,
+        "gamma": 0.5,
+        "n_params": 5120,
+        "index": 2,
+        "in_size": 16
+      },
+      {
+        "kind": "maxpool",
+        "name": "MaxPool2d",
+        "size": 16,
+        "out_size": 8,
+        "gamma": 0.0,
+        "n_params": 0,
+        "k": 2,
+        "index": 3,
+        "in_size": 16
+      },
+      {
+        "kind": "ff",
+        "name": "PixelFeedForward",
+        "size": 8,
+        "out_size": 8,
+        "gamma": 0.5,
+        "n_params": 1280,
+        "index": 4,
+        "in_size": 8
+      },
+      {
+        "index": 5,
+        "kind": "readout",
+        "name": "Readout",
+        "in_size": 8,
+        "out_size": 0,
+        "gamma": 0.0,
+        "n_params": 35
+      }
+    ]
+  }
+}

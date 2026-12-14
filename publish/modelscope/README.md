@@ -370,6 +370,21 @@ python scripts/make_frontier_visual.py         # 前沿技术图片词典
 python scripts/chat_multi.py --attn "我想退货" # 稀疏注意力图片网络路由
 ```
 
+## 大图 × 深层图片网络：32×32 RGBA 图叠到 11 层，从头训练（v0.12.0）
+
+每层图从 16×16 放大到 **32×32（1024 像素）**，层数试到 1~11 层，从随机初始化从头训练（训练代码 `scripts/eval_big_picture.py` + 权重 `experiments/big_picture_model.npz`、`experiments/big_deep_model.npz` 一并发布）。任务同 v0.6–v0.10：7 领域 3500 训练 / 840 测试；图变大后同一句话的 token 洒到 4 倍像素上更稀（有颜色像素 46.0%→17.3%，平均 A 0.138→0.045）。
+
+| 配置（30ep，batch 64，lr 8e-3） | 层数 | 参数 | 测试 |
+|---|---|---|---|
+| small16-ff / small16-deep5 / small16-deep8 | 1 / 5 / 8 | 5,155 / 6,755 / 13,475 | 69.3% / 71.2% / 62.0% |
+| big32-ff / big32-ff4（不池化叠 4 层） | 1 / 4 | 20,515 / 81,955 | 69.2% / 53.6% |
+| big32-deep3 / deep5 / deep8 / deep11 | 3 / 5 / 8 / 11 | 25,635 / 26,915 / 53,795 / 80,675 | 74.1% / **74.3%** / 63.6% / 42.7% |
+| big32-ngram3-s2（3×3 位置专属核 stride 2） | 1 | 37,923 | **80.0%** |
+| big32-ngram2L（32→16→8→4） | 3 | 40,291 | 76.5% |
+| 长训练 80ep：big32-ngram3-s2 / big32-ngram2L | 1 / 3 | 37,923 / 40,291 | **81.5%** / 78.6% |
+
+结论：图变大有用但看层——同层数 5 层 FF 栈 16×16 71.2% → 32×32 74.3%；同参数 37,923 的 3×3 n-gram 16×16 30ep 71.1%/120ep 78.8% → 32×32 30ep 80.0%/80ep 81.5%（stride 2 多看了上下文）。层数不是越多越好：32×32 FF 栈 1→3/5 层 69.2→74.3%，8/11 层掉到 63.6%/42.7%（11 层训练集仅 44.1%，无残差/归一化优化不动）；不池化叠 4 层 53.6% 反降。81.5% 仍低于 PixelNet 4→8 82.9%。图 `experiments/textures/big_picture_network.png`；`chat_multi.py --big` / `--big-deep` 可直接试。
+
 ## 门控与 MoE：`1+2=？` 为什么会被答成安慰
 
 关掉门控时的真实输出（`python scripts/chat.py --no-route "1+2=？"`）：
@@ -452,12 +467,16 @@ MoE 不是玄学：它只是「这次用哪几张图」，冻结就是「这几�
 
 ```
 ppn/       编码器/纹理层/关系算子/四后端/四套引擎（统计/混合/对话/算术）+ 算子算术 + 门控 MoE + 惩罚纹理 + 像素网络(pixel_net.py) + 多层图片网络(layered_net.py) + 图片层抽象(picture_layers.py) + 卷积/n-gram(conv_net.py) + 多通道卷积图片网(conv_cnn.py) + 稀疏注意力图片网络(sparse_attention.py)
-scripts/   数据准备/多源语料/对比实验/NPU与GPU基准/对话与算术（含乘法题量 eval_math_scale.py）/像素网络/可视化/上传脚本
+scripts/   数据准备/多源语料/对比实验/NPU与GPU基准/对话与算术（eval_math_scale.py）/像素网络与大图深层栈（eval_big_picture.py 训练代码）/可视化/上传脚本
 experiments/  纹理图片 + 全部实验 JSON 数据
 publish/   GitHub 与 ModelScope 发布材料
 ```
 
 ## 更新日志
+
+### v0.12.0 — 2026-12-15
+- **大图 × 深层图片栈 `scripts/eval_big_picture.py`**（从头训练）：每层 RGBA 图 16×16 → 32×32，层数 1~11（FF/MaxPool/Ngram，32→16→8→4）。30ep：16×16 最强 71.2%；32×32 FF 栈 1/3/5/8/11 层 69.2/74.1/74.3/63.6/42.7%；不池化 4 层 53.6%；同参数 37,923 的 n-gram stride 2：30ep 80.0%、80ep **81.5%**（训练 99.1%），3 层 ngram 栈 76.5%/78.6%。单步（batch 64）7ms→149ms 随尺寸/层数上涨。结论：图变大有用（n-gram 位置核 + stride 2 多看上下文），层数 1→5 涨、8/11 崩（训练集也低，优化不动），池化 0 参是深栈活下来的关键；81.5% 仍低于 PixelNet 4→8 82.9%。权重 big_picture_model.npz / big_deep_model.npz 与训练代码一并发布；`chat_multi.py --big/--big-deep`；版本 0.12.0。
+- 新图 `experiments/textures/big_picture_network.png`（1640×2204，A 16 vs 32 / B 对照表 / C 5 层逐层摊开 / D 流水账 / E 结论）。
 
 ### v0.11.0 — 2026-12-15
 - **乘法题量实验 `scripts/eval_math_scale.py`**：三位 0–999 抽 2 千/1 万/10 万题、heldout 4000 道不相交；`sum` 235 维 / `outer` 973 维（数位对外积取值直方图 9×82）。40ep：10万 sum 17.0%、outer 48.5%；outer 150ep 10万 **88.6%**（train 94.2%）；hidden 192 40ep 81.0%；1 万题 outer 即使 150ep 仍 0.4%。半区 10 万 outer 87.2%，未见高位 5–9 整题 0% 但个/十位 99.9%/97.6%。教训：int8 百位乘法溢出写坏真值，改 int64 重跑；两位 33.7% 锚点复现。

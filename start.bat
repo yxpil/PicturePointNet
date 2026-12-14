@@ -84,6 +84,10 @@ echo.
 echo   --- sparse attention / frontier pictures (new) ---------------------
 echo    [28] Attention chat          routed by sparse attention picture net
 echo    [29] Attention test          full / sparse / multi-head + 80ep long
+echo.
+echo   --- big picture / deep stack (new) ---------------------------------
+echo    [30] Big picture chat        32x32 deep picture stack (5 layers)
+echo    [31] Big picture train       16/32 size, 1..11 layers, from scratch
 echo    [0]  Exit
 echo.
 set "CHOICE="
@@ -118,6 +122,8 @@ if "%CHOICE%"=="26" goto conv_chat
 if "%CHOICE%"=="27" goto conv_eval
 if "%CHOICE%"=="28" goto attn_chat
 if "%CHOICE%"=="29" goto attn_eval
+if "%CHOICE%"=="30" goto big_chat
+if "%CHOICE%"=="31" goto big_eval
 if "%CHOICE%"=="0"  goto done
 goto menu
 
@@ -265,28 +271,30 @@ goto menu
 :viz_all
 cls
 echo.
-echo   [1/11] weights and gradients
+echo   [1/12] weights and gradients
 %PY% scripts\make_training_visual.py
-echo   [2/11] arithmetic pictures
+echo   [2/12] arithmetic pictures
 %PY% scripts\make_math_visual.py
-echo   [3/11] chat confusion matrix
+echo   [3/12] chat confusion matrix
 %PY% scripts\make_chat_visual.py
-echo   [4/11] MoE and freezing
+echo   [4/12] MoE and freezing
 %PY% scripts\make_moe_visual.py
-echo   [5/11] skip / few-shot
+echo   [5/12] skip / few-shot
 %PY% scripts\make_skip_visual.py
-echo   [6/11] RGB penalty map
+echo   [6/12] RGB penalty map
 %PY% scripts\make_penalty_visual.py
-echo   [7/11] pixel networks and colour relations
+echo   [7/12] pixel networks and colour relations
 %PY% scripts\make_pixelnet_visual.py
-echo   [8/11] layered picture network and point-to-point anatomy
+echo   [8/12] layered picture network and point-to-point anatomy
 %PY% scripts\make_layered_visual.py
-echo   [9/11] convolution / n-gram picture layers
+echo   [9/12] convolution / n-gram picture layers
 %PY% scripts\make_conv_visual.py
-echo   [10/11] sparse attention picture network (mask atlas / learned attention)
+echo   [10/12] sparse attention picture network (mask atlas / learned attention)
 %PY% scripts\make_attention_visual.py
-echo   [11/11] frontier technique picture dictionary
+echo   [11/12] frontier technique picture dictionary
 %PY% scripts\make_frontier_visual.py
+echo   [12/12] big 32x32 deep picture stack (layers unfolded)
+%PY% scripts\make_big_picture_visual.py
 echo.
 echo   All images refreshed in experiments\textures
 start "" "%~dp0experiments\textures"
@@ -530,6 +538,38 @@ echo.
 echo.
 %PY% scripts\make_attention_visual.py
 %PY% scripts\make_frontier_visual.py
+echo.
+start "" "%~dp0experiments\textures"
+pause
+goto menu
+
+
+rem ===================== big picture / deep stack =====================
+
+:big_chat
+cls
+echo.
+echo   Multi-domain chat routed by a 32x32 deep picture stack:
+echo   every layer is a 32x32 RGBA image. Stack for the saved model:
+echo   FF 32x32 -> MaxPool 16x16 -> FF -> MaxPool 8x8 -> FF -> readout.
+echo.
+%PY% scripts\chat_multi.py --big-deep
+echo.
+pause
+goto menu
+
+:big_eval
+cls
+echo.
+echo   From-scratch training of bigger (32x32) and deeper picture stacks:
+echo     16x16 baseline (1/5/8 layers) vs 32x32 (1/3/4/5/8/11 layers),
+echo     n-gram conv stacks, plus 80-epoch long runs.
+echo   Takes about 9 min on CPU with 8 parallel workers.
+echo   Then big_picture_network.png is drawn.
+echo.
+%PY% scripts\eval_big_picture.py --jobs 8
+echo.
+%PY% scripts\make_big_picture_visual.py
 echo.
 start "" "%~dp0experiments\textures"
 pause

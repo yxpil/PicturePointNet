@@ -7,7 +7,7 @@
 - **魔搭社区**：[Yxpilow/PicturePointNet](https://modelscope.cn/models/Yxpilow/PicturePointNet)
 - **GitHub**：[yxpil/PicturePointNet](https://github.com/yxpil/PicturePointNet)
 
-> 当前版本 **v0.11.0**：纹理问答 + 日常对话（35 意图）+ 图像算子精确算术（外推 100%）+ 门控 MoE + 冻结可视化 + 跳过训练/算错惩罚 + 7 领域多源对话 + 每像素一个小网络/颜色关系 + 多层 RGBA 图片网络 + 图片层抽象（前馈/池化/读出）+ 卷积 / n-gram 图片层（长训练到 78.8%）+ 稀疏注意力图片网络（注意力就是 N×N 图片，稀疏 = 涂黑其它区域）+ 前沿技术图片词典 + **乘法题量堆到 10 万题（外积关系特征，heldout 88.6%，学会建立关系）**，更新日志见文末。
+> 当前版本 **v0.12.0**：纹理问答 + 日常对话（35 意图）+ 图像算子精确算术（外推 100%）+ 门控 MoE + 冻结可视化 + 跳过训练/算错惩罚 + 7 领域多源对话 + 每像素一个小网络/颜色关系 + 多层 RGBA 图片网络 + 图片层抽象（前馈/池化/读出）+ 卷积 / n-gram 图片层（长训练到 78.8%）+ 稀疏注意力图片网络（注意力就是 N×N 图片，稀疏 = 涂黑其它区域）+ 前沿技术图片词典 + 乘法题量堆到 10 万题（外推关系 88.6%）+ **32×32 大图 × 最多 11 层图片栈（从头训练，同参数 n-gram 80ep 81.5%）**，更新日志见文末。
 
 ## 核心映射
 
@@ -433,6 +433,52 @@ python scripts/make_frontier_visual.py          # 前沿技术图片词典
 python scripts/chat_multi.py --attn "我想退货"  # 用训练好的注意力图片网络路由
 ```
 
+## 大图 × 深层图片栈：32×32 RGBA 图叠到 11 层，从头训练（v0.12.0）
+
+v0.8/v0.9 的图片栈每层都是 16×16 RGBA 图（256 像素）。这一版把图放大到 **32×32（1024 像素）**、层数从 1 层试到 11 层，全部从随机初始化从头训练（训练代码 `scripts/eval_big_picture.py`，与权重一起发布）。任务还是同一套 7 领域 3500 训练 / 840 测试：
+
+- **图变大**：`HybridCodec(size=32)` 把同一句话画成 32×32×4 的 RGBA 图。token 数不变，铺到 4 倍像素上更稀：有颜色的像素占比 46.0% → 17.3%，平均门控 A 0.138 → 0.045。
+- **层变多**：`PictureStack` 每层吃一张 RGBA 图吐一张 RGBA 图——FF（逐像素 4→4 小网络 + 邻居颜色关系，每像素 20 参）、MaxPool 2×2（0 参，图缩一半）、Ngram（k×k 位置专属卷积核 + 颜色关系）。32→16→8→4 逐级缩图。
+- **读出**：最后一张图求和（4 维）→ W_out → 7 类概率。
+
+| 配置（30ep / batch 64 / lr 8e-3） | 层数 | 参数 | 训练 | 测试 |
+|---|---|---|---|---|
+| small16-ff（16×16 单层） | 1 | 5,155 | 73.9% | 69.3% |
+| small16-deep5（ff·pool·ff·pool·ff） | 5 | 6,755 | 78.1% | 71.2% |
+| small16-deep8 | 8 | 13,475 | 68.3% | 62.0% |
+| big32-ff（32×32 单层） | 1 | 20,515 | 72.7% | 69.2% |
+| big32-ff4（32×32 不池化叠 4 层） | 4 | 81,955 | 58.3% | 53.6% |
+| big32-deep3（ff·pool·ff） | 3 | 25,635 | 79.5% | 74.1% |
+| big32-deep5（ff·pool·ff·pool·ff） | 5 | 26,915 | 80.9% | **74.3%** |
+| big32-deep8 | 8 | 53,795 | 68.4% | 63.6% |
+| big32-deep11 | 11 | 80,675 | 44.1% | 42.7% |
+| big32-ngram3-s2（3×3 核 stride 2：32→16） | 1 | 37,923 | 94.5% | **80.0%** |
+| big32-ngram2L（32→16→8→4） | 3 | 40,291 | 96.9% | 76.5% |
+| 长训练 80ep：big32-ngram3-s2 | 1 | 37,923 | 99.1% | **81.5%**（最佳验证 82.4%@68） |
+| 长训练 80ep：big32-ngram2L | 3 | 40,291 | 99.7% | 78.6% |
+
+单进程单步耗时（batch 64 前向+反向+Adam）：small16-ff 7ms、big32-ff 44ms、big32-deep5 58ms、big32-deep8 102ms、big32-deep11 149ms、big32-ngram3-s2 29ms、big32-ngram2L 31ms。
+
+结论：
+
+1. **图变大确实有用，但要选对层**：同层数 5 层 FF 栈 16×16 71.2% → 32×32 74.3%（+3.1pt，6,755→26,915 参）；同参数 37,923 的 3×3 位置专属 n-gram：16×16 30ep 71.1% / 120ep 78.8% → 32×32 30ep 80.0% / 80ep **81.5%**（stride 2 让每个位置看 32×32 里隔 2 像素的 3×3 块，多看了上下文）。
+2. **层数不是越多越好**：32×32 FF 栈 1 层 69.2% → 3/5 层 74.1%/74.3% → 8/11 层 63.6%/42.7%（11 层连训练集才 44.1%）：深栈没有残差/归一化，30ep 内根本优化不动；不池化硬叠 4 层（big32-ff4）53.6% 反而掉。
+3. **池化是「让深栈活得下去」的关键**：每 2×2 取最大把图缩一半，后面层的每像素 20 参花在更粗的位置上；但池化本身 0 参数，深栈的准确率上限仍受 RGBA 四通道（每像素每层 20 参）硬约束。
+4. **诚实定位**：81.5% 仍低于 PixelNet 每像素 4→8 的 82.9%（同一划分）；换来的是每层一张 32×32 RGBA 图能逐张摊开看：哪层把图缩小、哪层把颜色改写、门控 A 怎么变。最佳模型与 5 层深栈权重分别存 `experiments/big_picture_model.npz`、`experiments/big_deep_model.npz`，训练代码 `scripts/eval_big_picture.py` 可复现。
+
+![大图 × 深层图片网络](experiments/textures/big_picture_network.png)
+
+```bash
+python scripts/eval_big_picture.py --jobs 8     # 从头训练：30ep 对照 + 80ep 长训练 + 存权重（约 9 分钟 CPU）
+python scripts/eval_big_picture.py --reconclude # 只重算结论
+python scripts/eval_big_picture.py --bench      # 单步耗时
+python scripts/make_big_picture_visual.py       # 大图多层图片网络图
+python scripts/chat_multi.py --big "我想退货"   # 32×32 最佳模型（1 层 n-gram）路由
+python scripts/chat_multi.py --big-deep "我想退货" # 32×32 5 层深层栈路由
+```
+
+训练代码与权重：`scripts/eval_big_picture.py`（训练/评测）、`experiments/big_picture_model.npz`、`experiments/big_deep_model.npz`、`experiments/big_picture_results.json`，全部随 GitHub 与魔搭仓库发布。
+
 ## 四则运算：能不能"学"会算术？
 
 用代码批量生成 2.3 万道题（`scripts/build_math.py`），四则运算各自三档划分：
@@ -675,6 +721,7 @@ scripts/
   eval_math.py        三档 × 三方法评测（查表/算子/学习）
   eval_skip.py        跳过训练：leave-one-op-out + few-shot 曲线
   eval_math_scale.py  乘法题量实验：2千/1万/10万题 × sum/outer 特征 + 半区/范围外推/容量检验
+  eval_big_picture.py 大图×深层图片栈：32×32 图、1~11 层、从零训练 + 存权重（v0.12.0）
   eval_penalty.py     算错惩罚训练：四则对照 + 强度扫描
   build_multi_dialogue.py 整理 7 领域公开对话语料 -> data/multi_dialogue.json
   eval_pixel_net.py   多领域路由：零参数/共享/每像素独立 + 鲁棒性
@@ -686,6 +733,7 @@ scripts/
   make_attention_visual.py  稀疏注意力图（mask 图谱 / 架构对照 / 训练后的注意力矩阵与查询区域）
   make_frontier_visual.py   前沿模型技术图片词典（注意力/稀疏/MoE/KV Cache/RoPE/扩散/LoRA…）
   make_math_scale_visual.py 乘法题量曲线 + 外积关系特征解剖图
+  make_big_picture_visual.py 大图多层图片网络（16 vs 32 纹理 / 对照表 / 逐层摊开 / 流水账）
   make_*_visual.py    权重/梯度/算术/混淆矩阵/MoE/跳过/惩罚/像素网络可视化
   bench_npu*.py       NPU 基准（单发/批量）
   bench_gpu*.py       新老 GPU API 基准
@@ -707,6 +755,8 @@ python scripts/eval_skip.py           # 跳过训练能否自主启发（约 1 �
 python scripts/eval_penalty.py        # 算错惩罚训练 + 强度扫描（约 2 分钟）
 python scripts/eval_math_scale.py --long # 乘法题量 2千/1万/10万 + outer 特征 + 长训练（约 12 分钟）
 python scripts/make_math_scale_visual.py # 乘法题量曲线与外积图出图
+python scripts/eval_big_picture.py --jobs 8 # 32×32 大图 × 1~11 层从零训练 + 80ep 长训（约 9 分钟）
+python scripts/make_big_picture_visual.py # 大图多层图片网络图
 python -m ppn.math_ops                # 算子式算术自检（0 失败）
 python scripts/make_training_visual.py # 权重/梯度图片
 python scripts/make_moe_visual.py     # 门控 + 冻结 + 可训练对比图
@@ -731,6 +781,7 @@ python scripts/eval_attention.py --jobs 8 # 12 配置 30ep + 2 个 80ep 长训�
 python scripts/make_attention_visual.py   # 稀疏注意力图（mask 图谱/对照/真实注意力）
 python scripts/make_frontier_visual.py    # 前沿模型技术图片词典
 python scripts/chat_multi.py --attn "我想退货" # 用稀疏注意力图片网络路由
+python scripts/chat_multi.py --big-deep "我想退货" # 用 32×32 5 层深层图片栈路由
 ```
 
 Windows 用户直接双击 `start.bat`，菜单里所有实验都能一键跑。
@@ -740,6 +791,10 @@ Windows 用户直接双击 `start.bat`，菜单里所有实验都能一键跑。
 已发布到 [GitHub](https://github.com/yxpil/PicturePointNet) 与 [魔搭社区](https://modelscope.cn/models/Yxpilow/PicturePointNet)，发布脚本见 `scripts/publish_modelscope.py`、`scripts/upload_now.py`。
 
 ## 更新日志
+
+### v0.12.0 — 2026-12-15
+- **大图 × 深层图片栈 `scripts/eval_big_picture.py`**（从头训练，纯 CPU 约 9 分钟 `--jobs 8`；数据 `experiments/big_picture_results.json`，权重 `experiments/big_picture_model.npz` 与 `experiments/big_deep_model.npz`）：把每层 RGBA 图从 16×16 放大到 32×32（HybridCodec size=32），层数试到 11 层（FF / MaxPool / Ngram，32→16→8→4）。图变大后同一句话 token 被撒稀：有颜色像素 46.0%→17.3%，平均 A 0.138→0.045。30ep 同预算：16×16 最强 small16-deep5 71.2%（5 层 6,755 参）；32×32 FF 栈 1 层 69.2%、3 层 74.1%、5 层 74.3%、8 层 63.6%、11 层 42.7%（训练 44.1%，无残差归一化优化不动）；不池化 4 层 53.6%；同参数 37,923 的 3×3 位置专属 n-gram stride 2（32→16）30ep 80.0%、80ep **81.5%**（训练 99.1%，最佳验证 82.4%@68），对应 16×16 ngram3 71.1%/120ep 78.8%；3 层 ngram 栈 30ep 76.5%/80ep 78.6%。单步（batch 64）：small16-ff 7ms、big32-ff 44ms、deep5 58ms、deep8 102ms、deep11 149ms、ngram3-s2 29ms。结论：图变大有用但看层（位置专属 n-gram 核 + stride 2 白看上下文），层数 1→5 涨、8/11 崩（优化问题不是过拟合），池化是深栈活下来的关键，81.5% 仍低于 PixelNet 4→8 82.9%；换来的是每层一张 32×32 RGBA 图可逐张摊开。训练代码与权重随仓库发布；`chat_multi.py --big/--big-deep`、`start.bat` 30/31 项（菜单 31 项，viz_all 12 步）、版本 0.12.0。
+- 新图 `experiments/textures/big_picture_network.png`（1640×2204）：A 16 vs 32 纹理（RGB+A+稀疏度）、B 层数×尺寸对照表、C 5 层深栈逐层摊开（RGB+A 并排）+ 最佳 1 层 n-gram 对照、D 逐层流水账、E 结论。
 
 ### v0.11.0 — 2026-12-15
 - **乘法题量实验 `scripts/eval_math_scale.py`**（数据 `experiments/math_scale_results.json`，纯 CPU 约 12 分钟）：两位空间给满 8000 题后，把操作数扩到三位 0–999（100 万对），抽样 2 千 / 1 万 / 10 万题，heldout 4000 道严格不相交；向量化特征（与 `MathCodec.extract(pairwise)` 核对一致）支持 `sum`（235 维）与 `outer`（973 维 = 数位对外积取值直方图 9×82，即 `math_ops` 外积图摊平）。三位全域 40ep：2千 0.0/0.1%、1万 0.2/0.4%、10万 sum 17.0%、outer 48.5%；outer 150ep 10万 **88.6%**（train 94.2%，逐位 99.9/99.8/97.2/94.7/96.2/99.5%）、hidden 192 40ep 81.0%（246,066 参）；10万 outer 逐轮 1.8%→10.7%→…→48.5%→（150ep）88.6%。半区（a,b<500）10万 outer 87.2%；range 500–999 整题 0% 但个位/十位 99.9%/97.6%。结论：题量阈值在 1万~10万之间；关系特征与题量缺一不可（1万+outer+150ep 仍 0.4%）；容量是第二门槛。踩坑：`_digits` 用 int8 在 `100×百位` 溢出写坏真值、坏样本又被 `Y<0` 跳过致全对率虚高，首轮作废，改 int64 重跑；两位 33.7% 锚点复现。
