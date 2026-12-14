@@ -5,7 +5,9 @@
 一个**概念验证**项目：把文本编码成 RGBA 纹理，把"像素之间的关系"当成神经网络的连接，用统计学与几十年前的图像处理接口做问答。附带两套引擎的对比实验。
 
 - **魔搭社区**：[Yxpilow/PicturePointNet](https://modelscope.cn/models/Yxpilow/PicturePointNet)
-- GitHub：仓库已本地初始化，见 `publish/README.md` 推送（未自动发布）
+- **GitHub**：[yxpil/PicturePointNet](https://github.com/yxpil/PicturePointNet)
+
+> 当前版本 **v0.3.0**：纹理问答 + 日常对话意图引擎 + 四则运算位对齐纹理 + NPU/老显卡基准，更新日志见文末。
 
 ## 核心映射
 
@@ -191,16 +193,52 @@ ppn/
   backends.py       多后端：numpy/opencv/openvino(NPU,iGPU)/directml
   qa_statistical.py 纯统计问答（零训练）
   qa_hybrid.py      混合问答（纹理读出层，手写反向传播）
+  daily_chat.py     日常对话意图聚合（零参数）
+  math_texture.py   位对齐纹理编码 + MathNet（算术）
 scripts/
-  prepare_data.py   数据整理
-  benchmark.py      对比实验 + 后端基准
-  demo.py           交互式问答
-publish/            ModelScope / GitHub 发布脚手架
+  prepare_data.py     数据整理
+  benchmark.py        对比实验 + 后端基准
+  demo.py             交互式问答
+  chat.py             日常对话命令行
+  build_daily_chat.py 生成对话数据集
+  build_math.py       批量生成算术题并训练
+  eval_math.py        三档评测（训练内/heldout/外推）
+  make_*_visual.py    纹理与训练权重可视化
+  bench_npu*.py       NPU 基准（单发/批量）
+  bench_gpu*.py       新老 GPU API 基准
+publish/            ModelScope / GitHub 发布材料
+```
+
+## 复现
+
+```bash
+pip install -e ".[cv,all]"
+python scripts/prepare_data.py        # HANA -> 问答对
+python scripts/build_daily_chat.py    # 日常对话数据集
+python scripts/chat.py "你好呀"        # 直接开聊
+python scripts/build_math.py          # 算术训练（约 26s，纯 CPU）
+python scripts/eval_math.py           # 三档算术评测
+python scripts/make_training_visual.py # 生成权重/梯度图片
 ```
 
 ## 发布
 
-见 `publish/README.md`。代码与模型卡片已备好，**未自动发布**——需要你在有凭证的环境执行。
+已发布到 [GitHub](https://github.com/yxpil/PicturePointNet) 与 [魔搭社区](https://modelscope.cn/models/Yxpilow/PicturePointNet)，发布脚本见 `scripts/publish_modelscope.py`、`scripts/upload_now.py`。
+
+## 更新日志
+
+### v0.3.0 — 2026-12-15
+- **四则运算**：新增位对齐纹理编码 `ppn/math_texture.py` 与 `MathNet`，代码批量生成 2.3 万题训练。heldout 上加法 99.9%、减法 100%、除法 64.1%、乘法 33.7%（查表基线全为 0）。
+- **日常对话**：`ppn/daily_chat.py` 意图纹理聚合引擎，31 意图 / 293 问法 / 120 回复，新增问路、点餐、购物、情感安慰场景；同义改写命中 75.8%，零重叠 48.8%。
+- **可视化**：训练权重 W1(6912×36) 拆成 `96×72` 图片，输出训练前/训练后/ΔW/梯度 dW 四联图；新增算术纹理示意图与对话混淆矩阵。
+- **基准**：补测新老 GPU API（cuBLAS / DirectML / PyOpenCL / OpenCV UMat）与 NPU 大批量，数据全部落到 `experiments/`。
+
+### v0.2.0 — 2026-12-15
+- 纹理问答引擎与 44 万参数混合引擎对比：零参数引擎在话题命中、对题度、F1、延迟四项全胜。
+- 多后端抽象（numpy / OpenCV / OpenVINO NPU / DirectML / OpenCL），`get_backend("auto")` 自动降级。
+
+### v0.1.0 — 2026-12-15
+- 初版：RGBA 纹理编码、纹理化层、经典图像关系算子、零依赖 BMP 导出。
 
 ## License
 

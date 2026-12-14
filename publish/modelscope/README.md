@@ -153,12 +153,32 @@ heldout（训练中**从未出现的新组合**）上的整题正确率：
 ## 项目结构
 
 ```
-ppn/       编码器/纹理层/关系算子/四后端/两套问答引擎
-scripts/   数据准备/对比实验/NPU与GPU基准/交互demo/上传脚本
+ppn/       编码器/纹理层/关系算子/四后端/四套问答引擎（统计/混合/对话/算术）
+scripts/   数据准备/对比实验/NPU与GPU基准/对话与算术/可视化/上传脚本
 experiments/  纹理图片 + 全部实验 JSON 数据
 publish/   GitHub 与 ModelScope 发布材料
 ```
 
+## 更新日志
+
+### v0.3.0 — 2026-12-15
+- **四则运算**：位对齐纹理编码 + `MathNet`，2.3 万题训练；heldout 上加法 99.9%、减法 100%、除法 64.1%、乘法 33.7%，查表基线全 0。
+- **日常对话**：31 意图 / 293 问法 / 120 回复，新增问路、点餐、购物、情感安慰；同义改写 75.8%，零重叠 48.8%。
+- **可视化**：训练权重 `W1 (6912×36)` 展开成 `96×72` 图片，输出训练前 / 训练后 / ΔW / 梯度 dW 四联图。
+- **基准**：补测新老 GPU API（cuBLAS / DirectML / PyOpenCL / OpenCV UMat）与 NPU 大批量。
+- 同步仓库：<https://github.com/yxpil/PicturePointNet>
+
+### v0.2.0 — 2026-12-15
+- 零参数纹理引擎 vs 44 万参数混合引擎对比；多后端自动降级。
+
+### v0.1.0 — 2026-12-15
+- 初版：RGBA 纹理编码、纹理化层、经典图像关系算子。
+
 ## 引用
 
 若使用本项目，请注明：PicturePointNet, Yxpilow, 2026. Apache-2.0.
+
+## 链接
+
+- GitHub：<https://github.com/yxpil/PicturePointNet>
+- 魔搭社区：<https://modelscope.cn/models/Yxpilow/PicturePointNet>
