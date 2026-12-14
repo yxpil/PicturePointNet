@@ -24,7 +24,7 @@
 
 - **零 CUDA**：全程 numpy + 可选 OpenCV / OpenVINO / ONNX Runtime(DirectML)，不 import torch。
 - **编码无训练**：文本→纹理是 Count-Min Sketch 式哈希投影，确定性、零参数。
-- **后端可降级**：`get_backend("auto")` 探测 CPU / OpenCV / OpenVINO(NPU) / DirectML(老卡)，失败自动回退，任何机器都能跑。默认优先 CPU——实测小规模检索 CPU 最快；大批量持续推理可显式指定 `get_backend("openvino")` 走 NPU。全程不调用本机 NVIDIA GPU。
+- **后端可降级**：`get_backend("auto")` 探测 CPU / OpenCV / OpenVINO(NPU) / DirectML(老卡)，失败自动回退，任何机器都能跑。默认优先 CPU——实测小规模检索 CPU 最快；大批量持续推理可显式指定 `get_backend("openvino")` 走 NPU。项目不依赖 N 卡；GPU 仅作对照测试（见下方 GPU 章节）。
 - **可学习部分极小**：混合引擎只有一层薄读出网络（几千参数），纯 numpy 手写反向传播，CPU 上秒级训练。
 
 ## 快速开始
@@ -90,7 +90,33 @@ OpenVINO 检测到 `CPU / GPU(NVIDIA 5060 Ti) / NPU(Intel AI Boost)`。本项目
 | [2048,2304]@[2304,16] | 4.50ms | 0.95ms | 4.7× |
 | [4096,2304]@[2304,8] | 8.82ms | 1.10ms | 8.0× |
 
-诚实结论：**即使扩到 M=4096，NPU 仍比 CPU 慢 4–8 倍**。这台 Core Ultra 5 225F 的 BLAS 太强，加上 NPU 走 FP16 有约 0.26 误差。所以 NPU 在这里的价值不是绝对吞吐，而是**低功耗、释放 CPU、多模型并发**——"能在 NPU 上跑"已验证，"NPU 更快"在这台机器不成立。全程未用 NVIDIA GPU。
+诚实结论：**即使扩到 M=4096，NPU 仍比 CPU 慢 4–8 倍**。这台 Core Ultra 5 225F 的 BLAS 太强，加上 NPU 走 FP16 有约 0.26 误差。所以 NPU 在这里的价值不是绝对吞吐，而是**低功耗、释放 CPU、多模型并发**——"能在 NPU 上跑"已验证，"NPU 更快"在这台机器不成立。
+
+### GPU 对照测试：老 API vs 新 API（RTX 5060 Ti，应要求补测）
+
+项目**不依赖** N 卡，但按用户要求，用本机 RTX 5060 Ti（compute 12.0 / 驱动 610.88）把老显卡 API 与新 CUDA API 都实测了一遍。负载同为检索核心 `[M,2304]@[2304,Q]`。
+
+**新 API — CUDA/cuBLAS（CuPy 14.2）**，纯计算 vs 含 H2D/D2H 传输：
+
+| 负载 | cuBLAS 纯计算 | 含传输 | CPU BLAS |
+|---|---|---|---|
+| M=512 Q=8 | **0.023ms** | 0.639ms | 0.097ms |
+| M=2048 Q=16 | **0.020ms** | 2.507ms | 0.427ms |
+| M=4096 Q=8 | **0.048ms** | 5.221ms | 1.535ms |
+
+纯计算快 CPU 5–75 倍，但含传输反而慢 3–5 倍——**GPU 优势只在数据常驻显存时成立**，单次检索不占优。
+
+**老显卡 API（无需 CUDA，跨厂商）**：
+
+| API | M=512 | M=4096 | 误差 | 备注 |
+|---|---|---|---|---|
+| OpenCV UMat/OpenCL | 4.42ms | 31.80ms | ~0.001 | 老接口，每帧上传开销大 |
+| PyOpenCL 自定义 kernel | 0.58ms | 1.26ms | ~0.0018 | 避开框架开销，接近 CPU |
+| DirectML (ONNX Runtime) | 0.50ms | 5.88ms | ~0.0018 | **AMD/Intel 老卡也能跑** |
+
+**端到端一致性**（`scripts/demo_gpu_backends.py`，同一套 RGBA 纹理检索，只换最后的点积后端）：OpenCV UMat 与 CuPy 的 top-3 结果与 CPU **100% 一致**（CPU 0.168ms / UMat 3.917ms / cuBLAS 纯计算 0.033ms）。
+
+诚实结论：**老显卡 API 能完整跑通问答流水线且结果与 CPU 一致**——项目"绕开特定硬件"的命题成立，DirectML 是最实用的跨厂商老卡 API；新 API 绝对算力强但受数据传输限制。脚本见 `scripts/bench_gpu.py`、`bench_gpu_legacy.py`、`demo_gpu_backends.py`，数据见 `experiments/gpu_*.json`。
 
 ## 项目结构
 

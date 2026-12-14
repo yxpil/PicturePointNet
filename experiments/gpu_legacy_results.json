@@ -1,0 +1,46 @@
+{
+  "device": "NVIDIA GeForce RTX 5060 Ti",
+  "opencl_platform": "NVIDIA CUDA",
+  "results": [
+    {
+      "M": 512,
+      "Q": 8,
+      "cpu_ms": 0.113,
+      "pyopencl_full_ms": 0.584,
+      "pyopencl_err": 0.00146,
+      "pyopencl_compute_ms": 0.202,
+      "directml_full_ms": 0.495,
+      "directml_err": 0.00049
+    },
+    {
+      "M": 1024,
+      "Q": 16,
+      "cpu_ms": 0.234,
+      "pyopencl_full_ms": 0.752,
+      "pyopencl_err": 0.00159,
+      "pyopencl_compute_ms": 0.201,
+      "directml_full_ms": 0.942,
+      "directml_err": 0.00092
+    },
+    {
+      "M": 2048,
+      "Q": 16,
+      "cpu_ms": 0.504,
+      "pyopencl_full_ms": 1.246,
+      "pyopencl_err": 0.00171,
+      "pyopencl_compute_ms": 0.199,
+      "directml_full_ms": 2.325,
+      "directml_err": 0.00171
+    },
+    {
+      "M": 4096,
+      "Q": 8,
+      "cpu_ms": 1.093,
+      "pyopencl_full_ms": 1.264,
+      "pyopencl_err": 0.00177,
+      "pyopencl_compute_ms": 0.235,
+      "directml_full_ms": 5.879,
+      "directml_err": 0.00177
+    }
+  ]
+}

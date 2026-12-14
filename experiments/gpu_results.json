@@ -1,0 +1,47 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5060 Ti (compute 12.0)",
+  "driver": "610.88 / CUDA UMD 13.3",
+  "workload": "[M,2304]@[2304,Q] float32",
+  "results": [
+    {
+      "M": 512,
+      "Q": 8,
+      "cpu_ms": 0.097,
+      "opencv_umap_ms": 4.421,
+      "opencv_umap_err": 0.00024,
+      "cupy_compute_ms": 0.023,
+      "cupy_full_ms": 0.639,
+      "cupy_err": 0.00024
+    },
+    {
+      "M": 1024,
+      "Q": 16,
+      "cpu_ms": 0.225,
+      "opencv_umap_ms": 11.882,
+      "opencv_umap_err": 0.00159,
+      "cupy_compute_ms": 0.02,
+      "cupy_full_ms": 1.017,
+      "cupy_err": 0.00031
+    },
+    {
+      "M": 2048,
+      "Q": 16,
+      "cpu_ms": 0.427,
+      "opencv_umap_ms": 22.78,
+      "opencv_umap_err": 0.00177,
+      "cupy_compute_ms": 0.02,
+      "cupy_full_ms": 2.507,
+      "cupy_err": 0.00037
+    },
+    {
+      "M": 4096,
+      "Q": 8,
+      "cpu_ms": 1.535,
+      "opencv_umap_ms": 31.803,
+      "opencv_umap_err": 0.00024,
+      "cupy_compute_ms": 0.048,
+      "cupy_full_ms": 5.221,
+      "cupy_err": 0.00037
+    }
+  ]
+}

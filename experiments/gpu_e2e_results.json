@@ -1,0 +1,19 @@
+{
+  "note": "Same StatisticalQA pipeline; only the final bank@query dot product backend changes.",
+  "bank_shape": [
+    600,
+    2304
+  ],
+  "queries": [
+    "消费决策",
+    "今天天气怎么样",
+    "我心情有点低落",
+    "推荐几首歌",
+    "怎么学编程"
+  ],
+  "cpu_ms": 0.168,
+  "opencv_umat_ms": 3.917,
+  "cupy_compute_ms": 0.033,
+  "top3_agreement_opencv": 1.0,
+  "top3_agreement_cupy": 1.0
+}
