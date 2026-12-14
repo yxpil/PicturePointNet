@@ -265,6 +265,57 @@ python scripts/make_picture_layers_visual.py   # 图片层图
 python scripts/chat_multi.py --stack "我想退货"  # 图片层栈路由
 ```
 
+## 卷积 / n-gram 图片层：每层尺寸可以不一样，多训练再反向传递（v0.9.0）
+
+前馈、池化再往下拆就是卷积与 n-gram：局部像素块加权求和。`ppn/conv_net.py` 与 `ppn/conv_cnn.py` 把这件事做成「RGBA 图（或一叠 RGBA 图）→ RGBA 图」的层，每层尺寸和卷积核可不同：
+
+| 层 | 做什么 | 图的变化 | 参数 |
+|---|---|---|---|
+| `PatchConv2d` 共享卷积 | k×k 4→4 卷积核 + stride 改尺寸；`pos=True` 加位置偏置 `P[h,w]` | h×w → oh×ow | k²·16+4（+ oh·ow·4） |
+| `LocalPatch2d` 位置专属 n-gram | 每个像素自己一套 k×k×4→4 核读 k×k 颜色块 | h×w → oh×ow | oh·ow·(k²·16+4) |
+| `MultiPatchConv2d` 多通道卷积 | Cin→Cout，每 4 通道一张 RGBA 图，共享核 + 位置偏置 | h×w×Cin → oh×ow×Cout | k²·Cin·Cout+Cout（+ oh·ow·Cout） |
+| `MaxPool2d` / `AvgPool2d` | 2×2 块逐通道取最大 / 求均值 | 图缩小一半 | 0 |
+
+```python
+from ppn.picture_layers import PictureStack
+from ppn.conv_cnn import ConvPictureNet
+ng = PictureStack([("ngram", {"k": 3, "stride": 1, "gamma": 0.5})], size=16, n_classes=7)
+cnn = ConvPictureNet([("conv", {"out": 12, "k": 3, "pos": True}), ("maxpool", {"k": 2}),
+                      ("conv", {"out": 16, "k": 3, "pos": True}), ("maxpool", {"k": 2}),
+                      ("conv", {"out": 16, "k": 3, "pos": True})], size=16, n_classes=7)
+```
+
+手写 forward/backward + Adam；数值梯度自检最大误差 6.3e-4（单图）/ 8.1e-5（多通道），小样本过拟合 100%。
+
+7 领域 3500/840 划分，16×16，30ep（lr 8e-3 余弦退火到 5e-4）与 120ep 长训练：
+
+| 配置 | 图变化 | 参数 | 训练 acc | 测试 acc |
+|---|---|---|---|---|
+| `conv3` 共享卷积（无位置） | 16×16 | 183 | 46.7% | 46.0% |
+| `conv3+pos` | 16×16 | 1,207 | 57.9% | 56.0% |
+| `conv5+pos` | 16×16 | 1,463 | 54.1% | 53.1% |
+| `ngram2` | 16→15 | 15,335 | 78.4% | 70.1% |
+| `ngram3` | 16×16 | 37,923 | 82.3% | 71.1% |
+| `ngram3-s2` | 16→8 | 9,507 | 79.9% | 70.7% |
+| `ngram3-stride3` 3 层 | 16→8→4→2 | 12,467 | 69.3% | 61.1% |
+| `cnn-small+pos` 4→12→16→16 | 16→8→4 | 8,979 | 77.9% | 70.6% |
+| `cnn-small-nopos` | 16→8→4 | 4,627 | 59.7% | 54.9% |
+| 120ep：`ngram3` | 16×16 | 37,923 | 99.1% | **78.8%**（验证 80.2%@119，199s） |
+| 120ep：`ngram3-s2` | 16→8 | 9,507 | 96.9% | **78.8%**（验证 80.1%@95，54s） |
+| 参照：PixelNet 每像素 4→8 · 30ep | 16×16 | 10,303 | — | **82.9%** |
+
+诚实结论：共享卷积平移等变、丢失哈希纹理的像素位置身份，`conv3` 46.0%（训练也只有 46.7%）；加位置偏置 P 到 56.0%（+10pt）；位置专属 n-gram 读到局部 3×3 邻居，30ep 70~71%，`stride 2` 只 9,507 参就 70.7%；逐层不同尺寸（16→8→4→2）与多通道卷积网（16→8→4，8,979 参）都能跑，但层数多、连续降采样更吃优化预算（多通道去位置偏置掉 15.7pt）。120ep 长训练把 `ngram3` / `ngram3-s2` 推到 78.8%（+7.7~8.1pt，训练已 96.9~99.1%，过拟合），超过此前 LayeredPixelNet 77.4% 和图片栈 76.2%，仍低于 PixelNet 4→8 的 82.9%（−4.1pt）。纯 CPU 即可运行，n-gram stride2 长训练 54s。
+
+![卷积/n-gram 图片层：层卡片 / 架构对照 / 摊开的图片链 / 卷积核解剖](experiments/textures/conv_network.png)
+
+```bash
+python -m ppn.conv_net                        # 卷积/n-gram 梯度 + 过拟合自检
+python -m ppn.conv_cnn                        # 多通道卷积网梯度 + 过拟合自检
+python scripts/eval_conv_net.py               # 30ep 对照 + 120ep 长训练（约 12 分钟 CPU）
+python scripts/make_conv_visual.py            # 卷积/n-gram 图
+python scripts/chat_multi.py --conv "我想退货" # 卷积/n-gram 图片栈路由
+```
+
 ## 门控与 MoE：`1+2=？` 为什么会被答成安慰
 
 关掉门控时的真实输出（`python scripts/chat.py --no-route "1+2=？"`）：
@@ -346,13 +397,19 @@ MoE 不是玄学：它只是「这次用哪几张图」，冻结就是「这几�
 ## 项目结构
 
 ```
-ppn/       编码器/纹理层/关系算子/四后端/四套引擎（统计/混合/对话/算术）+ 算子算术 + 门控 MoE + 惩罚纹理 + 像素网络(pixel_net.py) + 多层图片网络(layered_net.py) + 图片层抽象(picture_layers.py)
+ppn/       编码器/纹理层/关系算子/四后端/四套引擎（统计/混合/对话/算术）+ 算子算术 + 门控 MoE + 惩罚纹理 + 像素网络(pixel_net.py) + 多层图片网络(layered_net.py) + 图片层抽象(picture_layers.py) + 卷积/n-gram(conv_net.py) + 多通道卷积图片网(conv_cnn.py)
 scripts/   数据准备/多源语料/对比实验/NPU与GPU基准/对话与算术/像素网络/可视化/上传脚本
 experiments/  纹理图片 + 全部实验 JSON 数据
 publish/   GitHub 与 ModelScope 发布材料
 ```
 
 ## 更新日志
+
+### v0.9.0 — 2026-12-15
+- **卷积 / n-gram 单图片层 `ppn/conv_net.py`**：`PatchConv2d`（共享 k×k 4→4 卷积核 + stride 改尺寸 + 可选位置偏置 P / 邻居颜色关系）与 `LocalPatch2d`（位置专属 k×k×4→4 n-gram 卷积核，支持 hidden / stride）。数值梯度最大误差 6.3e-4，小样本过拟合 100%。
+- **多通道卷积图片网络 `ppn/conv_cnn.py`**：`MultiPatchConv2d`（Cin→Cout，每 4 通道一张 RGBA 图，共享核 + 位置偏置）与 `ConvPictureNet`（逐层不同尺寸/通道数，MaxPool/AvgPool，中心化读出）。数值梯度最大误差 8.1e-5，小样本过拟合 100%。
+- **评测 `scripts/eval_conv_net.py`**（7 领域 3500/840）：`conv3` 46.0% / `+pos` 56.0% / `conv5+pos` 53.1%；`ngram2` 70.1%、`ngram3` 71.1%、`ngram3-s2` 70.7%（9,507 参）；3 层不同尺寸 n-gram 栈 61.1%；多通道卷积网 16→8→4 70.6%（8,979 参）/ 去位置偏置 54.9%。120ep 长训练 `ngram3` 78.8%（验证 80.2%@119，199s）、`ngram3-s2` 78.8%（验证 80.1%@95，54s）。仍低于 PixelNet 4→8 的 82.9%。
+- 新图 `conv_network.png`、数据 `conv_net_results.json`、模型 `conv_stack_model.npz`（37,923 参）；`chat_multi.py --conv`；`start.bat` 扩到 27 项；`ppn` 导出 `PatchConv2d` 等，版本 0.9.0。
 
 ### v0.8.0 — 2026-12-15
 - **图片层抽象 `ppn/picture_layers.py`**：统一 `PictureLayer.forward/backward`，每层 (h,w,4) RGBA 图 → (h',w',4) RGBA 图。层：`PixelFeedForward`（逐像素 4→4 + 邻居颜色关系）、`SharedFeedForward`（1×1 卷积，20 参）、`ColorRelationLayer`（0 参凸组合）、`AvgPool2d` / `MaxPool2d`（2×2 块，0 参，图减半）、读出；`PictureStack(spec)` 顺序叠层 + 求和读出，`forward_layers` 返回每层一张图。六种层数值梯度自检最大误差 3.2e-4，小样本过拟合 100%。

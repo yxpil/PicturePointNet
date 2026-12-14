@@ -76,6 +76,10 @@ echo.
 echo   --- picture layers (new) -------------------------------------------
 echo    [24] Picture-layer chat       routed by FF + pool picture stack
 echo    [25] Picture-layer test       feedforward / pooling stack + visual
+echo.
+echo   --- convolution / n-gram (new) -------------------------------------
+echo    [26] Conv/N-gram chat         routed by conv / n-gram picture net
+echo    [27] Conv/N-gram test         shared conv, n-gram, multi-channel CNN
 echo    [0]  Exit
 echo.
 set "CHOICE="
@@ -106,6 +110,8 @@ if "%CHOICE%"=="22" goto layered_chat
 if "%CHOICE%"=="23" goto layered_eval
 if "%CHOICE%"=="24" goto stack_chat
 if "%CHOICE%"=="25" goto stack_eval
+if "%CHOICE%"=="26" goto conv_chat
+if "%CHOICE%"=="27" goto conv_eval
 if "%CHOICE%"=="0"  goto done
 goto menu
 
@@ -253,22 +259,24 @@ goto menu
 :viz_all
 cls
 echo.
-echo   [1/8] weights and gradients
+echo   [1/9] weights and gradients
 %PY% scripts\make_training_visual.py
-echo   [2/8] arithmetic pictures
+echo   [2/9] arithmetic pictures
 %PY% scripts\make_math_visual.py
-echo   [3/8] chat confusion matrix
+echo   [3/9] chat confusion matrix
 %PY% scripts\make_chat_visual.py
-echo   [4/8] MoE and freezing
+echo   [4/9] MoE and freezing
 %PY% scripts\make_moe_visual.py
-echo   [5/8] skip / few-shot
+echo   [5/9] skip / few-shot
 %PY% scripts\make_skip_visual.py
-echo   [6/8] RGB penalty map
+echo   [6/9] RGB penalty map
 %PY% scripts\make_penalty_visual.py
-echo   [7/8] pixel networks and colour relations
+echo   [7/9] pixel networks and colour relations
 %PY% scripts\make_pixelnet_visual.py
-echo   [8/8] layered picture network and point-to-point anatomy
+echo   [8/9] layered picture network and point-to-point anatomy
 %PY% scripts\make_layered_visual.py
+echo   [9/9] convolution / n-gram picture layers
+%PY% scripts\make_conv_visual.py
 echo.
 echo   All images refreshed in experiments\textures
 start "" "%~dp0experiments\textures"
@@ -443,6 +451,39 @@ echo.
 %PY% scripts\eval_picture_layers.py
 echo.
 %PY% scripts\make_picture_layers_visual.py
+echo.
+start "" "%~dp0experiments\textures"
+pause
+goto menu
+
+
+rem ===================== convolution / n-gram picture layers =====================
+
+:conv_chat
+cls
+echo.
+echo   Multi-domain chat routed by a convolution / n-gram picture network:
+echo   each layer takes an RGBA picture (or a stack of RGBA pictures)
+echo   and outputs another one - shared kernels, position bias, n-gram patch
+echo   kernels, stride / pooling change the picture size layer by layer.
+echo.
+%PY% scripts\chat_multi.py --conv
+echo.
+pause
+goto menu
+
+:conv_eval
+cls
+echo.
+echo   Convolution / n-gram picture layers on CPU:
+echo   shared conv 3x3 / 5x5 (with/without position bias), position-specific
+echo   2x2 / 3x3 n-gram kernels, stride and multi-size stacks, multi-channel
+echo   conv picture nets, plus long 120-epoch runs (about 10 min on CPU).
+echo   Then the layer cards / table / unfolded chain / kernel anatomy is drawn.
+echo.
+%PY% scripts\eval_conv_net.py
+echo.
+%PY% scripts\make_conv_visual.py
 echo.
 start "" "%~dp0experiments\textures"
 pause

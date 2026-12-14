@@ -5,6 +5,7 @@
     python scripts/chat_multi.py --net                 # 用训练好的每像素小网络路由
     python scripts/chat_multi.py --layered             # 用训练好的多层图片网络路由（每层一张 RGBA 图）
     python scripts/chat_multi.py --stack               # 用图片层抽象栈（前馈 + 池化 + 前馈）路由
+    python scripts/chat_multi.py --conv                # 用卷积 / n-gram 图片网络路由（v0.9）
     python scripts/chat_multi.py --top 3               # 打印 top-3 领域分数
 
 数据：data/multi_dialogue.json（7 领域 × 500 训练 / 120 测试）
@@ -24,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from ppn.codec import HybridCodec
+from ppn.conv_cnn import ConvPictureNet
 from ppn.layered_net import LayeredPixelNet
 from ppn.picture_layers import PictureStack
 from ppn.pixel_net import PixelColorRetriever, PixelNet
@@ -37,7 +39,12 @@ def load(net_path: Path | None, cls=PixelNet):
     ret = PixelColorRetriever(size=16).fit(data)
     net = None
     if net_path and net_path.exists():
-        net = cls.load(net_path)
+        if cls == "auto":
+            d = np.load(net_path)
+            net = (ConvPictureNet.load(net_path) if "in_ch" in d.files
+                   else PictureStack.load(net_path))
+        else:
+            net = cls.load(net_path)
     return ret, net
 
 
@@ -70,11 +77,14 @@ def main() -> None:
     ap.add_argument("--net", action="store_true", help="用训练好的像素小网络做领域路由")
     ap.add_argument("--layered", action="store_true", help="用训练好的多层图片网络做领域路由")
     ap.add_argument("--stack", action="store_true", help="用图片层抽象栈（前馈+池化）做领域路由")
+    ap.add_argument("--conv", action="store_true", help="用卷积/ n-gram 图片网络做领域路由")
     ap.add_argument("--top", type=int, default=3)
     args = ap.parse_args()
 
     net_path, cls = None, PixelNet
-    if args.stack:
+    if args.conv:
+        net_path, cls = ROOT / "experiments" / "conv_stack_model.npz", "auto"
+    elif args.stack:
         net_path, cls = ROOT / "experiments" / "picture_stack_model.npz", PictureStack
     elif args.layered:
         net_path, cls = ROOT / "experiments" / "layered_net_model.npz", LayeredPixelNet
@@ -85,7 +95,13 @@ def main() -> None:
     if isinstance(net, LayeredPixelNet):
         route_txt = f"{net.depth} 层图片网络 {net.n_params:,} 参数（每层一张 16×16 RGBA 图）"
     elif isinstance(net, PictureStack):
-        route_txt = f"图片层栈 {len(net.layers)} 层 {net.n_params:,} 参数（前馈 + 池化，每层一张图）"
+        if any(l.kind in ("conv", "ngram") for l in net.layers):
+            route_txt = (f"卷积/n-gram 图片栈 {len(net.layers)} 层 {net.n_params:,} 参数"
+                         f"（{net.describe()}）")
+        else:
+            route_txt = f"图片层栈 {len(net.layers)} 层 {net.n_params:,} 参数（前馈 + 池化，每层一张图）"
+    elif isinstance(net, ConvPictureNet):
+        route_txt = f"多通道卷积图片网络 {len(net.layers)} 层 {net.n_params:,} 参数（{net.describe()}）"
     elif net is not None:
         route_txt = f"每像素小网络 {net.n_params:,} 参数"
     else:

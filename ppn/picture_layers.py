@@ -297,14 +297,25 @@ _LAYER_TOKENS = {
     "avgpool": AvgPool2d,
     "maxpool": MaxPool2d,
 }
+# 卷积 / n-gram 图片层（ppn.conv_net）按需惰性加载，避免循环导入
+_EXTRA_LAYER_TOKENS = {"conv": "PatchConv2d", "ngram": "LocalPatch2d"}
 
 
 def make_layer(token, size: int, seed: int = 0) -> PictureLayer:
     """按名字造一层：'ff' / 'shared' / 'rel' / 'avgpool' / 'maxpool'，或 (name, kwargs)。"""
     name, kw = (token, {}) if isinstance(token, str) else (token[0], dict(token[1] or {}))
     name = str(name).lower()
+    if name in _EXTRA_LAYER_TOKENS:
+        from . import conv_net
+        cls = getattr(conv_net, _EXTRA_LAYER_TOKENS[name])
+        extra = {"gamma": float(kw.get("gamma", 0.5))}
+        for key in ("k", "stride", "padding", "pos", "hidden", "act"):
+            if key in kw:
+                extra[key] = kw[key]
+        return cls(size, seed=int(seed), **extra)
     if name not in _LAYER_TOKENS:
-        raise ValueError(f"unknown picture layer {name!r}; choose from {sorted(_LAYER_TOKENS)}")
+        raise ValueError(f"unknown picture layer {name!r}; choose from "
+                         f"{sorted(list(_LAYER_TOKENS) + list(_EXTRA_LAYER_TOKENS))}")
     kw = dict(kw)
     if name in ("avgpool", "maxpool"):
         return _LAYER_TOKENS[name](size, k=int(kw.get("k", 2)))
@@ -381,8 +392,13 @@ class PictureStack:
         for lay in self.layers:
             nxt = lay.out_size()
             tag = {"ff": "FF", "shared": "SharedFF", "rel": "Rel",
-                   "avgpool": "AvgPool", "maxpool": "MaxPool"}[lay.kind]
-            if lay.gamma > 0 and lay.kind in ("ff", "shared", "rel"):
+                   "avgpool": "AvgPool", "maxpool": "MaxPool",
+                   "conv": "Conv", "ngram": "Ngram"}.get(lay.kind, type(lay).__name__)
+            if lay.kind == "conv":
+                tag += f" k{lay.k} s{lay.stride}" + ("+pos" if getattr(lay, "pos", False) else "")
+            elif lay.kind == "ngram":
+                tag += f" k{lay.k} s{lay.stride}"
+            if lay.gamma > 0 and lay.kind in ("ff", "shared", "rel", "conv", "ngram"):
                 tag += f"(γ={lay.gamma:g})"
             if nxt != cur:
                 parts.append(f"{tag} {cur}×{cur}→{nxt}×{nxt}")
@@ -490,11 +506,19 @@ class PictureStack:
 
     def fit(self, X: np.ndarray, y: np.ndarray, epochs: int = 30, batch: int = 64,
             lr: float = 8e-3, Xval: np.ndarray | None = None, yval: np.ndarray | None = None,
-            verbose: bool = False) -> "PictureStack":
+            verbose: bool = False, lr_final: float | None = None,
+            restore_best: bool = False) -> "PictureStack":
+        """训练。lr_final 给出时按余弦从 lr 退火到 lr_final；restore_best 时回滚到验证最好的一轮。"""
         rng = np.random.default_rng(1234)
         n = len(X)
         y = np.asarray(y, np.int64)
+        best_val, best_epoch, best_snapshot = -1.0, 0, None
         for ep in range(epochs):
+            if lr_final is None:
+                lr_ep = lr
+            else:
+                lr_ep = lr_final + 0.5 * (lr - lr_final) * (
+                    1.0 + np.cos(np.pi * ep / max(epochs, 1)))
             order = rng.permutation(n)
             tot_loss, correct, seen = 0.0, 0, 0
             for s in range(0, n, batch):
@@ -510,17 +534,27 @@ class PictureStack:
                 seen += bsz
                 dlogits = ((probs - onehot) / max(bsz, 1)).astype(np.float32)
                 grads, _ = self._backward(pics, caches, dlogits)
-                self._adam(grads, lr)
+                self._adam(grads, float(lr_ep))
             self.loss_history.append(tot_loss / max(seen, 1))
             self.acc_history.append(correct / max(seen, 1))
             if Xval is not None:
-                self.val_history.append(self.exact_match(Xval, yval))
+                v = self.exact_match(Xval, yval)
+                self.val_history.append(v)
+                if v > best_val:
+                    best_val, best_epoch = v, ep + 1
+                    if restore_best:
+                        best_snapshot = {k: p.copy() for k, p in self.params().items()}
             if verbose and (ep == 0 or (ep + 1) % max(epochs // 5, 1) == 0 or ep == epochs - 1):
                 msg = (f"  [stack] epoch {ep + 1:3d}/{epochs} loss={self.loss_history[-1]:.4f} "
                        f"train_acc={self.acc_history[-1]:.4f}")
                 if self.val_history:
-                    msg += f" val_acc={self.val_history[-1]:.4f}"
+                    msg += f" val_acc={self.val_history[-1]:.4f} lr={lr_ep:.2g}"
                 print(msg)
+        self.best_val = float(best_val)
+        self.best_epoch = int(best_epoch)
+        if restore_best and best_snapshot is not None:
+            for k, v in best_snapshot.items():
+                self._set_param(k, v)
         return self
 
     # ---------------- 存取 ----------------
