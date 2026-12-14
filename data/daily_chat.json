@@ -6439,6 +6439,874 @@
       "topic": "comfort_hopeless",
       "category": "情感安慰",
       "intent": "comfort_hopeless"
+    },
+    {
+      "q": "帮我叫辆车",
+      "a": "我连不上打车软件哦，不过高峰期记得提前叫，加价也更容易派单。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "帮我叫辆车",
+      "a": "上车前核对车牌和司机姓名，这个习惯能省掉很多麻烦。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "帮我叫辆车",
+      "a": "半夜打车尽量用平台叫车、别站在偏僻处等，把行程分享给朋友更稳。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "帮我叫辆车",
+      "a": "赶时间就选预约单，别临时叫——临时单在高峰容易被取消。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "怎么打车",
+      "a": "我连不上打车软件哦，不过高峰期记得提前叫，加价也更容易派单。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "怎么打车",
+      "a": "上车前核对车牌和司机姓名，这个习惯能省掉很多麻烦。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "怎么打车",
+      "a": "半夜打车尽量用平台叫车、别站在偏僻处等，把行程分享给朋友更稳。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "怎么打车",
+      "a": "赶时间就选预约单，别临时叫——临时单在高峰容易被取消。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "打车要多久",
+      "a": "我连不上打车软件哦，不过高峰期记得提前叫，加价也更容易派单。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "打车要多久",
+      "a": "上车前核对车牌和司机姓名，这个习惯能省掉很多麻烦。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "打车要多久",
+      "a": "半夜打车尽量用平台叫车、别站在偏僻处等，把行程分享给朋友更稳。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "打车要多久",
+      "a": "赶时间就选预约单，别临时叫——临时单在高峰容易被取消。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "网约车在哪儿上车",
+      "a": "我连不上打车软件哦，不过高峰期记得提前叫，加价也更容易派单。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "网约车在哪儿上车",
+      "a": "上车前核对车牌和司机姓名，这个习惯能省掉很多麻烦。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "网约车在哪儿上车",
+      "a": "半夜打车尽量用平台叫车、别站在偏僻处等，把行程分享给朋友更稳。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "网约车在哪儿上车",
+      "a": "赶时间就选预约单，别临时叫——临时单在高峰容易被取消。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "我要去机场打车",
+      "a": "我连不上打车软件哦，不过高峰期记得提前叫，加价也更容易派单。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "我要去机场打车",
+      "a": "上车前核对车牌和司机姓名，这个习惯能省掉很多麻烦。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "我要去机场打车",
+      "a": "半夜打车尽量用平台叫车、别站在偏僻处等，把行程分享给朋友更稳。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "我要去机场打车",
+      "a": "赶时间就选预约单，别临时叫——临时单在高峰容易被取消。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "司机到哪儿了",
+      "a": "我连不上打车软件哦，不过高峰期记得提前叫，加价也更容易派单。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "司机到哪儿了",
+      "a": "上车前核对车牌和司机姓名，这个习惯能省掉很多麻烦。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "司机到哪儿了",
+      "a": "半夜打车尽量用平台叫车、别站在偏僻处等，把行程分享给朋友更稳。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "司机到哪儿了",
+      "a": "赶时间就选预约单，别临时叫——临时单在高峰容易被取消。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "车牌号是多少",
+      "a": "我连不上打车软件哦，不过高峰期记得提前叫，加价也更容易派单。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "车牌号是多少",
+      "a": "上车前核对车牌和司机姓名，这个习惯能省掉很多麻烦。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "车牌号是多少",
+      "a": "半夜打车尽量用平台叫车、别站在偏僻处等，把行程分享给朋友更稳。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "车牌号是多少",
+      "a": "赶时间就选预约单，别临时叫——临时单在高峰容易被取消。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "打车贵不贵",
+      "a": "我连不上打车软件哦，不过高峰期记得提前叫，加价也更容易派单。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "打车贵不贵",
+      "a": "上车前核对车牌和司机姓名，这个习惯能省掉很多麻烦。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "打车贵不贵",
+      "a": "半夜打车尽量用平台叫车、别站在偏僻处等，把行程分享给朋友更稳。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "打车贵不贵",
+      "a": "赶时间就选预约单，别临时叫——临时单在高峰容易被取消。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "半夜能打到车吗",
+      "a": "我连不上打车软件哦，不过高峰期记得提前叫，加价也更容易派单。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "半夜能打到车吗",
+      "a": "上车前核对车牌和司机姓名，这个习惯能省掉很多麻烦。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "半夜能打到车吗",
+      "a": "半夜打车尽量用平台叫车、别站在偏僻处等，把行程分享给朋友更稳。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "半夜能打到车吗",
+      "a": "赶时间就选预约单，别临时叫——临时单在高峰容易被取消。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "我头疼",
+      "a": "我不是医生，只能给点常识：持续高烧、剧痛、呼吸困难要立刻就医，别等。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "我头疼",
+      "a": "多喝水多休息是万能的废话，但真的有用；症状超过三天没缓解就去医院。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "我头疼",
+      "a": "这种情况建议直接挂号看医生，线上问诊容易漏掉关键体征。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "我头疼",
+      "a": "先量个体温、记下症状出现的时间，去医院时能帮医生判断得更快。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "我发烧了",
+      "a": "我不是医生，只能给点常识：持续高烧、剧痛、呼吸困难要立刻就医，别等。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "我发烧了",
+      "a": "多喝水多休息是万能的废话，但真的有用；症状超过三天没缓解就去医院。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "我发烧了",
+      "a": "这种情况建议直接挂号看医生，线上问诊容易漏掉关键体征。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "我发烧了",
+      "a": "先量个体温、记下症状出现的时间，去医院时能帮医生判断得更快。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "肚子疼得厉害",
+      "a": "我不是医生，只能给点常识：持续高烧、剧痛、呼吸困难要立刻就医，别等。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "肚子疼得厉害",
+      "a": "多喝水多休息是万能的废话，但真的有用；症状超过三天没缓解就去医院。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "肚子疼得厉害",
+      "a": "这种情况建议直接挂号看医生，线上问诊容易漏掉关键体征。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "肚子疼得厉害",
+      "a": "先量个体温、记下症状出现的时间，去医院时能帮医生判断得更快。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "我是不是感冒了",
+      "a": "我不是医生，只能给点常识：持续高烧、剧痛、呼吸困难要立刻就医，别等。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "我是不是感冒了",
+      "a": "多喝水多休息是万能的废话，但真的有用；症状超过三天没缓解就去医院。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "我是不是感冒了",
+      "a": "这种情况建议直接挂号看医生，线上问诊容易漏掉关键体征。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "我是不是感冒了",
+      "a": "先量个体温、记下症状出现的时间，去医院时能帮医生判断得更快。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "过敏了怎么办",
+      "a": "我不是医生，只能给点常识：持续高烧、剧痛、呼吸困难要立刻就医，别等。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "过敏了怎么办",
+      "a": "多喝水多休息是万能的废话，但真的有用；症状超过三天没缓解就去医院。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "过敏了怎么办",
+      "a": "这种情况建议直接挂号看医生，线上问诊容易漏掉关键体征。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "过敏了怎么办",
+      "a": "先量个体温、记下症状出现的时间，去医院时能帮医生判断得更快。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "该挂什么科",
+      "a": "我不是医生，只能给点常识：持续高烧、剧痛、呼吸困难要立刻就医，别等。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "该挂什么科",
+      "a": "多喝水多休息是万能的废话，但真的有用；症状超过三天没缓解就去医院。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "该挂什么科",
+      "a": "这种情况建议直接挂号看医生，线上问诊容易漏掉关键体征。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "该挂什么科",
+      "a": "先量个体温、记下症状出现的时间，去医院时能帮医生判断得更快。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "我咳嗽一直不好",
+      "a": "我不是医生，只能给点常识：持续高烧、剧痛、呼吸困难要立刻就医，别等。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "我咳嗽一直不好",
+      "a": "多喝水多休息是万能的废话，但真的有用；症状超过三天没缓解就去医院。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "我咳嗽一直不好",
+      "a": "这种情况建议直接挂号看医生，线上问诊容易漏掉关键体征。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "我咳嗽一直不好",
+      "a": "先量个体温、记下症状出现的时间，去医院时能帮医生判断得更快。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "浑身没力气",
+      "a": "我不是医生，只能给点常识：持续高烧、剧痛、呼吸困难要立刻就医，别等。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "浑身没力气",
+      "a": "多喝水多休息是万能的废话，但真的有用；症状超过三天没缓解就去医院。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "浑身没力气",
+      "a": "这种情况建议直接挂号看医生，线上问诊容易漏掉关键体征。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "浑身没力气",
+      "a": "先量个体温、记下症状出现的时间，去医院时能帮医生判断得更快。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "我要投诉",
+      "a": "先把证据留好——订单号、聊天记录、照片，投诉时都是硬通货。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "我要投诉",
+      "a": "先走平台客服，谈不下来再找消协或 12315，顺序别搞反。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "我要投诉",
+      "a": "态度问题建议直接要求换人对接，把诉求写成一句话更容易被处理。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "我要投诉",
+      "a": "金额不大的话，平台介入往往比打官司快得多，别把自己耗进去。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "服务态度太差了",
+      "a": "先把证据留好——订单号、聊天记录、照片，投诉时都是硬通货。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "服务态度太差了",
+      "a": "先走平台客服，谈不下来再找消协或 12315，顺序别搞反。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "服务态度太差了",
+      "a": "态度问题建议直接要求换人对接，把诉求写成一句话更容易被处理。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "服务态度太差了",
+      "a": "金额不大的话，平台介入往往比打官司快得多，别把自己耗进去。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "我要退钱",
+      "a": "先把证据留好——订单号、聊天记录、照片，投诉时都是硬通货。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "我要退钱",
+      "a": "先走平台客服，谈不下来再找消协或 12315，顺序别搞反。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "我要退钱",
+      "a": "态度问题建议直接要求换人对接，把诉求写成一句话更容易被处理。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "我要退钱",
+      "a": "金额不大的话，平台介入往往比打官司快得多，别把自己耗进去。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "东西坏了一直没人管",
+      "a": "先把证据留好——订单号、聊天记录、照片，投诉时都是硬通货。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "东西坏了一直没人管",
+      "a": "先走平台客服，谈不下来再找消协或 12315，顺序别搞反。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "东西坏了一直没人管",
+      "a": "态度问题建议直接要求换人对接，把诉求写成一句话更容易被处理。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "东西坏了一直没人管",
+      "a": "金额不大的话，平台介入往往比打官司快得多，别把自己耗进去。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "我要找你们领导",
+      "a": "先把证据留好——订单号、聊天记录、照片，投诉时都是硬通货。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "我要找你们领导",
+      "a": "先走平台客服，谈不下来再找消协或 12315，顺序别搞反。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "我要找你们领导",
+      "a": "态度问题建议直接要求换人对接，把诉求写成一句话更容易被处理。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "我要找你们领导",
+      "a": "金额不大的话，平台介入往往比打官司快得多，别把自己耗进去。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "快递丢件了怎么办",
+      "a": "先把证据留好——订单号、聊天记录、照片，投诉时都是硬通货。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "快递丢件了怎么办",
+      "a": "先走平台客服，谈不下来再找消协或 12315，顺序别搞反。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "快递丢件了怎么办",
+      "a": "态度问题建议直接要求换人对接，把诉求写成一句话更容易被处理。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "快递丢件了怎么办",
+      "a": "金额不大的话，平台介入往往比打官司快得多，别把自己耗进去。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "商家不给我退款",
+      "a": "先把证据留好——订单号、聊天记录、照片，投诉时都是硬通货。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "商家不给我退款",
+      "a": "先走平台客服，谈不下来再找消协或 12315，顺序别搞反。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "商家不给我退款",
+      "a": "态度问题建议直接要求换人对接，把诉求写成一句话更容易被处理。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "商家不给我退款",
+      "a": "金额不大的话，平台介入往往比打官司快得多，别把自己耗进去。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "怎么找房子",
+      "a": "签合同前确认房东身份和房产证，二房东要看他有没有转租授权。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "怎么找房子",
+      "a": "押一付三是押一个月租金、一次付三个月，签前一定问清水电燃气怎么算。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "怎么找房子",
+      "a": "看房重点看水压、霉斑、隔音和手机信号，这四样比装修重要。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "怎么找房子",
+      "a": "押金纠纷留好交接时的照片和聊天记录，退租时当面验房最省事。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "房租大概多少",
+      "a": "签合同前确认房东身份和房产证，二房东要看他有没有转租授权。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "房租大概多少",
+      "a": "押一付三是押一个月租金、一次付三个月，签前一定问清水电燃气怎么算。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "房租大概多少",
+      "a": "看房重点看水压、霉斑、隔音和手机信号，这四样比装修重要。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "房租大概多少",
+      "a": "押金纠纷留好交接时的照片和聊天记录，退租时当面验房最省事。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "押一付三是什么意思",
+      "a": "签合同前确认房东身份和房产证，二房东要看他有没有转租授权。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "押一付三是什么意思",
+      "a": "押一付三是押一个月租金、一次付三个月，签前一定问清水电燃气怎么算。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "押一付三是什么意思",
+      "a": "看房重点看水压、霉斑、隔音和手机信号，这四样比装修重要。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "押一付三是什么意思",
+      "a": "押金纠纷留好交接时的照片和聊天记录，退租时当面验房最省事。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "租房合同要注意什么",
+      "a": "签合同前确认房东身份和房产证，二房东要看他有没有转租授权。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "租房合同要注意什么",
+      "a": "押一付三是押一个月租金、一次付三个月，签前一定问清水电燃气怎么算。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "租房合同要注意什么",
+      "a": "看房重点看水压、霉斑、隔音和手机信号，这四样比装修重要。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "租房合同要注意什么",
+      "a": "押金纠纷留好交接时的照片和聊天记录，退租时当面验房最省事。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "中介费怎么收",
+      "a": "签合同前确认房东身份和房产证，二房东要看他有没有转租授权。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "中介费怎么收",
+      "a": "押一付三是押一个月租金、一次付三个月，签前一定问清水电燃气怎么算。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "中介费怎么收",
+      "a": "看房重点看水压、霉斑、隔音和手机信号，这四样比装修重要。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "中介费怎么收",
+      "a": "押金纠纷留好交接时的照片和聊天记录，退租时当面验房最省事。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "看房要注意什么",
+      "a": "签合同前确认房东身份和房产证，二房东要看他有没有转租授权。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "看房要注意什么",
+      "a": "押一付三是押一个月租金、一次付三个月，签前一定问清水电燃气怎么算。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "看房要注意什么",
+      "a": "看房重点看水压、霉斑、隔音和手机信号，这四样比装修重要。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "看房要注意什么",
+      "a": "押金纠纷留好交接时的照片和聊天记录，退租时当面验房最省事。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "房东不退押金",
+      "a": "签合同前确认房东身份和房产证，二房东要看他有没有转租授权。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "房东不退押金",
+      "a": "押一付三是押一个月租金、一次付三个月，签前一定问清水电燃气怎么算。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "房东不退押金",
+      "a": "看房重点看水压、霉斑、隔音和手机信号，这四样比装修重要。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "房东不退押金",
+      "a": "押金纠纷留好交接时的照片和聊天记录，退租时当面验房最省事。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
     }
   ],
   "test": [
@@ -8121,6 +8989,230 @@
       "topic": "comfort_hopeless",
       "category": "情感安慰",
       "intent": "comfort_hopeless"
+    },
+    {
+      "q": "这里能拦到车吗",
+      "a": "我连不上打车软件哦，不过高峰期记得提前叫，加价也更容易派单。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "这里能拦到车吗",
+      "a": "上车前核对车牌和司机姓名，这个习惯能省掉很多麻烦。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "这里能拦到车吗",
+      "a": "半夜打车尽量用平台叫车、别站在偏僻处等，把行程分享给朋友更稳。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "这里能拦到车吗",
+      "a": "赶时间就选预约单，别临时叫——临时单在高峰容易被取消。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "这个点好打车吗",
+      "a": "我连不上打车软件哦，不过高峰期记得提前叫，加价也更容易派单。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "这个点好打车吗",
+      "a": "上车前核对车牌和司机姓名，这个习惯能省掉很多麻烦。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "这个点好打车吗",
+      "a": "半夜打车尽量用平台叫车、别站在偏僻处等，把行程分享给朋友更稳。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "这个点好打车吗",
+      "a": "赶时间就选预约单，别临时叫——临时单在高峰容易被取消。",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "嗓子疼怎么办",
+      "a": "我不是医生，只能给点常识：持续高烧、剧痛、呼吸困难要立刻就医，别等。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "嗓子疼怎么办",
+      "a": "多喝水多休息是万能的废话，但真的有用；症状超过三天没缓解就去医院。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "嗓子疼怎么办",
+      "a": "这种情况建议直接挂号看医生，线上问诊容易漏掉关键体征。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "嗓子疼怎么办",
+      "a": "先量个体温、记下症状出现的时间，去医院时能帮医生判断得更快。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "失眠好几天了",
+      "a": "我不是医生，只能给点常识：持续高烧、剧痛、呼吸困难要立刻就医，别等。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "失眠好几天了",
+      "a": "多喝水多休息是万能的废话，但真的有用；症状超过三天没缓解就去医院。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "失眠好几天了",
+      "a": "这种情况建议直接挂号看医生，线上问诊容易漏掉关键体征。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "失眠好几天了",
+      "a": "先量个体温、记下症状出现的时间，去医院时能帮医生判断得更快。",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "我买到假货了",
+      "a": "先把证据留好——订单号、聊天记录、照片，投诉时都是硬通货。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "我买到假货了",
+      "a": "先走平台客服，谈不下来再找消协或 12315，顺序别搞反。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "我买到假货了",
+      "a": "态度问题建议直接要求换人对接，把诉求写成一句话更容易被处理。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "我买到假货了",
+      "a": "金额不大的话，平台介入往往比打官司快得多，别把自己耗进去。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "这算不算欺诈",
+      "a": "先把证据留好——订单号、聊天记录、照片，投诉时都是硬通货。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "这算不算欺诈",
+      "a": "先走平台客服，谈不下来再找消协或 12315，顺序别搞反。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "这算不算欺诈",
+      "a": "态度问题建议直接要求换人对接，把诉求写成一句话更容易被处理。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "这算不算欺诈",
+      "a": "金额不大的话，平台介入往往比打官司快得多，别把自己耗进去。",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "合租要注意什么",
+      "a": "签合同前确认房东身份和房产证，二房东要看他有没有转租授权。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "合租要注意什么",
+      "a": "押一付三是押一个月租金、一次付三个月，签前一定问清水电燃气怎么算。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "合租要注意什么",
+      "a": "看房重点看水压、霉斑、隔音和手机信号，这四样比装修重要。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "合租要注意什么",
+      "a": "押金纠纷留好交接时的照片和聊天记录，退租时当面验房最省事。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "房子漏水了怎么办",
+      "a": "签合同前确认房东身份和房产证，二房东要看他有没有转租授权。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "房子漏水了怎么办",
+      "a": "押一付三是押一个月租金、一次付三个月，签前一定问清水电燃气怎么算。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "房子漏水了怎么办",
+      "a": "看房重点看水压、霉斑、隔音和手机信号，这四样比装修重要。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "房子漏水了怎么办",
+      "a": "押金纠纷留好交接时的照片和聊天记录，退租时当面验房最省事。",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
     }
   ],
   "intents": [
@@ -8308,6 +9400,30 @@
       "intent": "comfort_hopeless",
       "category": "情感安慰",
       "patterns": 6,
+      "responses": 4
+    },
+    {
+      "intent": "call_taxi",
+      "category": "打车",
+      "patterns": 11,
+      "responses": 4
+    },
+    {
+      "intent": "symptom",
+      "category": "问诊",
+      "patterns": 10,
+      "responses": 4
+    },
+    {
+      "intent": "complaint",
+      "category": "投诉",
+      "patterns": 9,
+      "responses": 4
+    },
+    {
+      "intent": "rent",
+      "category": "租房",
+      "patterns": 9,
       "responses": 4
     }
   ],
@@ -8745,15 +9861,71 @@
       "topic": "comfort_hopeless",
       "category": "情感安慰",
       "intent": "comfort_hopeless"
+    },
+    {
+      "q": "帮我叫个车",
+      "a": "",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "现在好打车吗",
+      "a": "",
+      "topic": "call_taxi",
+      "category": "打车",
+      "intent": "call_taxi"
+    },
+    {
+      "q": "我有点发烧",
+      "a": "",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "头疼得厉害",
+      "a": "",
+      "topic": "symptom",
+      "category": "问诊",
+      "intent": "symptom"
+    },
+    {
+      "q": "我要投诉你们",
+      "a": "",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "买的东西有问题没人管",
+      "a": "",
+      "topic": "complaint",
+      "category": "投诉",
+      "intent": "complaint"
+    },
+    {
+      "q": "我想租个房子",
+      "a": "",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
+    },
+    {
+      "q": "押金不退怎么办",
+      "a": "",
+      "topic": "rent",
+      "category": "租房",
+      "intent": "rent"
     }
   ],
   "stats": {
-    "n_intents": 31,
-    "n_patterns": 293,
-    "n_responses": 120,
-    "n_train": 920,
-    "n_test": 240,
-    "n_paraphrase": 62,
+    "n_intents": 35,
+    "n_patterns": 332,
+    "n_responses": 136,
+    "n_train": 1044,
+    "n_test": 272,
+    "n_paraphrase": 70,
     "source": "handcrafted daily Chinese conversation"
   }
 }

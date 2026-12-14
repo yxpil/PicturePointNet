@@ -22,13 +22,21 @@
         "trainable_params": 0,
         "method": "hash-texture + nearest neighbour (lookup, no training)"
       },
+      "ops": {
+        "train": 1.0,
+        "heldout": 1.0,
+        "extrapolate": 1.0,
+        "trainable_params": 0,
+        "eval_seconds": 0.09,
+        "method": "picture operators (outer-product + diagonal fold + carry)"
+      },
       "digit": {
         "method": "MathNet (digit features)",
         "in_dim": 64,
         "hidden": 128,
         "trainable_params": 39538,
         "epochs": 40,
-        "train_seconds": 2.78,
+        "train_seconds": 3.01,
         "train": 1.0,
         "heldout": 1.0,
         "extrapolate": 0.0,
@@ -119,13 +127,21 @@
         "trainable_params": 0,
         "method": "hash-texture + nearest neighbour (lookup, no training)"
       },
+      "ops": {
+        "train": 1.0,
+        "heldout": 1.0,
+        "extrapolate": 1.0,
+        "trainable_params": 0,
+        "eval_seconds": 0.042,
+        "method": "picture operators (outer-product + diagonal fold + carry)"
+      },
       "digit": {
         "method": "MathNet (digit features)",
         "in_dim": 64,
         "hidden": 128,
         "trainable_params": 39538,
         "epochs": 40,
-        "train_seconds": 1.59,
+        "train_seconds": 1.36,
         "train": 1.0,
         "heldout": 1.0,
         "extrapolate": 0.1025,
@@ -169,7 +185,7 @@
         "hidden": 128,
         "trainable_params": 61426,
         "epochs": 40,
-        "train_seconds": 1.93,
+        "train_seconds": 1.84,
         "train": 1.0,
         "heldout": 1.0,
         "extrapolate": 0.0512,
@@ -216,13 +232,21 @@
         "trainable_params": 0,
         "method": "hash-texture + nearest neighbour (lookup, no training)"
       },
+      "ops": {
+        "train": 1.0,
+        "heldout": 1.0,
+        "extrapolate": 1.0,
+        "trainable_params": 0,
+        "eval_seconds": 0.161,
+        "method": "picture operators (outer-product + diagonal fold + carry)"
+      },
       "digit": {
         "method": "MathNet (digit features)",
         "in_dim": 64,
         "hidden": 128,
         "trainable_params": 39538,
         "epochs": 40,
-        "train_seconds": 2.99,
+        "train_seconds": 2.9,
         "train": 0.2999,
         "heldout": 0.1445,
         "extrapolate": 0.0,
@@ -266,7 +290,7 @@
         "hidden": 128,
         "trainable_params": 61426,
         "epochs": 40,
-        "train_seconds": 3.11,
+        "train_seconds": 2.96,
         "train": 0.8323,
         "heldout": 0.337,
         "extrapolate": 0.0,
@@ -313,13 +337,21 @@
         "trainable_params": 0,
         "method": "hash-texture + nearest neighbour (lookup, no training)"
       },
+      "ops": {
+        "train": 1.0,
+        "heldout": 1.0,
+        "extrapolate": 1.0,
+        "trainable_params": 0,
+        "eval_seconds": 0.116,
+        "method": "picture operators (outer-product + diagonal fold + carry)"
+      },
       "digit": {
         "method": "MathNet (digit features)",
         "in_dim": 64,
         "hidden": 128,
         "trainable_params": 39538,
         "epochs": 40,
-        "train_seconds": 1.19,
+        "train_seconds": 1.01,
         "train": 0.9509,
         "heldout": 0.6412,
         "extrapolate": 0.1487,
@@ -363,7 +395,7 @@
         "hidden": 128,
         "trainable_params": 61426,
         "epochs": 40,
-        "train_seconds": 1.35,
+        "train_seconds": 1.16,
         "train": 1.0,
         "heldout": 0.6182,
         "extrapolate": 0.2112,
@@ -420,6 +452,40 @@
       "div": 0.0036
     },
     "key_insight": "查表基线在 heldout 上接近 0（哈希不保序，只能背）；换成位对齐编码后可泛化——说明瓶颈是'关系怎么表示'，不是参数量。乘法加上数位对关系特征后 heldout 提升 2 倍以上，但仍远不及加减法，说明跨位耦合需要更深的算子链。",
-    "extrapolation": "所有运算外推到训练范围外均接近 0，这是真实的边界，不做粉饰。"
+    "ops_exact": {
+      "add": {
+        "train": 1.0,
+        "heldout": 1.0,
+        "extrapolate": 1.0,
+        "trainable_params": 0,
+        "eval_seconds": 0.09,
+        "method": "picture operators (outer-product + diagonal fold + carry)"
+      },
+      "sub": {
+        "train": 1.0,
+        "heldout": 1.0,
+        "extrapolate": 1.0,
+        "trainable_params": 0,
+        "eval_seconds": 0.042,
+        "method": "picture operators (outer-product + diagonal fold + carry)"
+      },
+      "mul": {
+        "train": 1.0,
+        "heldout": 1.0,
+        "extrapolate": 1.0,
+        "trainable_params": 0,
+        "eval_seconds": 0.161,
+        "method": "picture operators (outer-product + diagonal fold + carry)"
+      },
+      "div": {
+        "train": 1.0,
+        "heldout": 1.0,
+        "extrapolate": 1.0,
+        "trainable_params": 0,
+        "eval_seconds": 0.116,
+        "method": "picture operators (outer-product + diagonal fold + carry)"
+      }
+    },
+    "extrapolation": "学习模型外推到训练范围外接近 0；算子式（把算法画成图像运算链）在同样范围内依然精确——表达能力与学习能力是两件事，这一栏就是证据，不做粉饰。"
   }
 }

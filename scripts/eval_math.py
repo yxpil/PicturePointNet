@@ -19,6 +19,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from ppn.math_ops import PictureArithmetic
 from ppn.math_texture import (MathCodec, MathNet, TableLookupBaseline,
                              digits_of)
 
@@ -54,6 +55,32 @@ def run_lookup(recs: dict, codec: MathCodec) -> dict:
         out[split] = round(float((pred == truth).mean()), 4)
     out["trainable_params"] = 0
     out["method"] = "hash-texture + nearest neighbour (lookup, no training)"
+    return out
+
+
+def run_ops(recs: dict) -> dict:
+    """算子式：外积图 + 对角折叠 + 进位卷积，零参数、不训练。
+
+    它和外推的关系很直接——算法本身被画成了图像运算链，
+    所以操作数超出训练范围也照样算得对；这正是"学到"做不到的事。
+    """
+    eng = PictureArithmetic()
+    t0 = time.perf_counter()
+    out = {}
+    for split in ("train", "heldout", "extrapolate"):
+        rs = recs[split]
+        if not rs:
+            out[split] = 0.0
+            continue
+        ok = 0
+        for r in rs:
+            got, _ = eng.answer(r["expr"])
+            if got is not None and got == r["result"]:
+                ok += 1
+        out[split] = round(ok / len(rs), 4)
+    out["trainable_params"] = 0
+    out["eval_seconds"] = round(time.perf_counter() - t0, 3)
+    out["method"] = "picture operators (outer-product + diagonal fold + carry)"
     return out
 
 
@@ -100,6 +127,7 @@ def main() -> None:
         recs = data[op]
         lk = run_lookup(recs, codec)
         rows = {"lookup": lk,
+                "ops": run_ops(recs),
                 "digit": run_learned(recs, codec, "digit"),
                 "pairwise": run_learned(recs, codec, "pairwise")}
         results["per_op"][op] = rows
@@ -119,7 +147,10 @@ def main() -> None:
                        "换成位对齐编码后可泛化——说明瓶颈是'关系怎么表示'，不是参数量。"
                        "乘法加上数位对关系特征后 heldout 提升 2 倍以上，但仍远不及加减法，"
                        "说明跨位耦合需要更深的算子链。",
-        "extrapolation": "所有运算外推到训练范围外均接近 0，这是真实的边界，不做粉饰。",
+        "ops_exact": {op: results["per_op"][op]["ops"] for op in OPS},
+        "extrapolation": "学习模型外推到训练范围外接近 0；算子式（把算法画成图像运算链）"
+                         "在同样范围内依然精确——表达能力与学习能力是两件事，"
+                         "这一栏就是证据，不做粉饰。",
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")

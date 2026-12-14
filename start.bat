@@ -38,58 +38,78 @@ echo    packages    : %DEPS%
 echo.
 if "%DEPS%"=="missing" echo    [!] numpy / Pillow missing. Run: %PY% -m pip install -e .
 if "%DEPS%"=="missing" echo.
-echo   --- chat -----------------------------------------------------------
-echo    [1]  Chat with PPN             daily talk, 31 intents, 0 params
-echo    [2]  Ask HANA questions        statistical engine, zero training
-echo    [3]  Ask HANA questions        hybrid engine, 442k params
+echo   --- talk -----------------------------------------------------------
+echo    [1]  Chat with router         arithmetic goes to ops, talk to chat
+echo    [2]  Chat without router      reproduces the 1+2=? answered as comfort
+echo    [3]  Ask HANA questions       statistical engine, zero training
+echo    [4]  Ask HANA questions       hybrid engine, 442k params
 echo.
-echo   --- arithmetic from textures ---------------------------------------
-echo    [4]  Train arithmetic          generates ~23k problems, ~26s CPU
-echo    [5]  Evaluate arithmetic       train / heldout / extrapolate
+echo   --- arithmetic -----------------------------------------------------
+echo    [5]  Train arithmetic         generates ~23k problems, ~26s CPU
+echo    [6]  Evaluate arithmetic      lookup / operators / learned, 3 splits
+echo    [7]  Operator self-test       picture arithmetic vs Python integers
 echo.
 echo   --- see the pictures -----------------------------------------------
-echo    [6]  Rebuild weight pictures   W1 as 96x72 images + gradients
-echo    [7]  Rebuild all pictures      weights, math, chat matrix
-echo    [8]  Open textures folder      experiments\textures
+echo    [8]  Weight + gradient images W1 as 96x72 pictures
+echo    [9]  MoE + freezing picture   3 panels, frozen bytes identical
+echo    [10] Rebuild all pictures     weights, math, chat matrix, MoE
+echo    [11] Open textures folder     experiments\textures
 echo.
 echo   --- hardware -------------------------------------------------------
-echo    [9]  NPU benchmark             Intel AI Boost via OpenVINO
-echo   [10] GPU benchmark             old APIs (DML/OpenCL) + cuBLAS
+echo    [12] NPU benchmark            Intel AI Boost via OpenVINO
+echo    [13] GPU benchmark            old APIs (DML/OpenCL) + cuBLAS
 echo.
 echo   --- misc -----------------------------------------------------------
-echo    [11] Rebuild chat dataset      regenerate data\daily_chat.json
-echo    [12] Open online pages         ModelScope + GitHub
+echo    [14] Rebuild chat dataset     35 intents in data\daily_chat.json
+echo    [15] Sync to ModelScope        upload changed files (needs token)
+echo    [16] Open online pages         ModelScope + GitHub
 echo    [0]  Exit
 echo.
 set "CHOICE="
 set /p "CHOICE=  Select an option: "
 
-if "%CHOICE%"=="1"  goto chat
-if "%CHOICE%"=="2"  goto qa_stat
-if "%CHOICE%"=="3"  goto qa_hybrid
-if "%CHOICE%"=="4"  goto math_train
-if "%CHOICE%"=="5"  goto math_eval
-if "%CHOICE%"=="6"  goto viz_weights
-if "%CHOICE%"=="7"  goto viz_all
-if "%CHOICE%"=="8"  goto open_textures
-if "%CHOICE%"=="9"  goto bench_npu
-if "%CHOICE%"=="10" goto bench_gpu
-if "%CHOICE%"=="11" goto build_chat
-if "%CHOICE%"=="12" goto open_pages
+if "%CHOICE%"=="1"  goto chat_router
+if "%CHOICE%"=="2"  goto chat_plain
+if "%CHOICE%"=="3"  goto qa_stat
+if "%CHOICE%"=="4"  goto qa_hybrid
+if "%CHOICE%"=="5"  goto math_train
+if "%CHOICE%"=="6"  goto math_eval
+if "%CHOICE%"=="7"  goto ops_selftest
+if "%CHOICE%"=="8"  goto viz_weights
+if "%CHOICE%"=="9"  goto viz_moe
+if "%CHOICE%"=="10" goto viz_all
+if "%CHOICE%"=="11" goto open_textures
+if "%CHOICE%"=="12" goto bench_npu
+if "%CHOICE%"=="13" goto bench_gpu
+if "%CHOICE%"=="14" goto build_chat
+if "%CHOICE%"=="15" goto sync_hub
+if "%CHOICE%"=="16" goto open_pages
 if "%CHOICE%"=="0"  goto done
 goto menu
 
 
-rem ===================== tasks =====================
+rem ===================== talk =====================
 
-:chat
+:chat_router
 cls
 echo.
-echo   Daily chat mode. Type a message and press Enter, type q to quit.
-echo   Try: greetings, "who are you", asking the way, ordering food,
-echo        shopping, or telling PPN you feel down.
+echo   Router mode: arithmetic goes to the operator expert, talk to chat.
+echo   Try: 1+2=?  12*34  100/7  999*999
+echo        greetings / who are you / asking the way / ordering food
 echo.
 %PY% scripts\chat.py
+echo.
+pause
+goto menu
+
+:chat_plain
+cls
+echo.
+echo   Router OFF - this is the old behaviour, kept on purpose:
+echo   1+2=? gets answered as an emotional reply (mood_happy about 0.19).
+echo   Use it to see what the gate actually fixes.
+echo.
+%PY% scripts\chat.py --no-route
 echo.
 pause
 goto menu
@@ -98,7 +118,6 @@ goto menu
 cls
 echo.
 echo   Statistical engine: hash textures + nearest neighbour, 0 parameters.
-echo   Type a question, q to quit.
 echo.
 %PY% scripts\demo.py
 echo.
@@ -109,12 +128,14 @@ goto menu
 cls
 echo.
 echo   Hybrid engine: same textures plus a trained readout layer.
-echo   Type a question, q to quit.
 echo.
 %PY% scripts\demo.py --engine hybrid
 echo.
 pause
 goto menu
+
+
+rem ===================== arithmetic =====================
 
 :math_train
 cls
@@ -129,12 +150,27 @@ goto menu
 :math_eval
 cls
 echo.
-echo   Three splits: in-train, heldout combos, out-of-range extrapolation.
+echo   Three splits x three methods: lookup / picture operators / learned.
+echo   Watch the extrapolate column: operators stay exact, learning drops to 0.
 echo.
 %PY% scripts\eval_math.py
 echo.
 pause
 goto menu
+
+:ops_selftest
+cls
+echo.
+echo   Checking picture arithmetic (outer product + diagonal fold + carry)
+echo   against plain Python integers on random problems.
+echo.
+%PY% -m ppn.math_ops
+echo.
+pause
+goto menu
+
+
+rem ===================== pictures =====================
 
 :viz_weights
 cls
@@ -148,15 +184,29 @@ start "" "%~dp0experiments\textures"
 pause
 goto menu
 
+:viz_moe
+cls
+echo.
+echo   Drawing the MoE picture: gate / frozen expert / trainable expert.
+echo.
+%PY% scripts\make_moe_visual.py
+echo.
+echo   Output: experiments\textures\moe_freeze.png
+start "" "%~dp0experiments\textures"
+pause
+goto menu
+
 :viz_all
 cls
 echo.
-echo   [1/3] weights and gradients
+echo   [1/4] weights and gradients
 %PY% scripts\make_training_visual.py
-echo   [2/3] arithmetic textures
+echo   [2/4] arithmetic pictures
 %PY% scripts\make_math_visual.py
-echo   [3/3] chat confusion matrix
+echo   [3/4] chat confusion matrix
 %PY% scripts\make_chat_visual.py
+echo   [4/4] MoE and freezing
+%PY% scripts\make_moe_visual.py
 echo.
 echo   All images refreshed in experiments\textures
 start "" "%~dp0experiments\textures"
@@ -171,6 +221,9 @@ if not exist "%~dp0experiments\textures" (
 )
 start "" "%~dp0experiments\textures"
 goto menu
+
+
+rem ===================== hardware =====================
 
 :bench_npu
 cls
@@ -194,12 +247,34 @@ echo.
 pause
 goto menu
 
+
+rem ===================== misc =====================
+
 :build_chat
 cls
 echo.
-echo   Regenerating the daily chat dataset (31 intents).
+echo   Regenerating the daily chat dataset (35 intents).
 echo.
 %PY% scripts\build_daily_chat.py
+echo.
+pause
+goto menu
+
+:sync_hub
+cls
+echo.
+echo   Uploads only changed files to the ModelScope model repo.
+echo   Needs an API token:  set MODELSCOPE_API_TOKEN=xxx
+echo.
+if not defined MODELSCOPE_API_TOKEN (
+  echo   [!] MODELSCOPE_API_TOKEN is not set in this window.
+  echo       Run:  set MODELSCOPE_API_TOKEN=your-token
+  echo       then start this launcher again.
+  echo.
+  pause
+  goto menu
+)
+%PY% scripts\sync_modelscope.py --apply
 echo.
 pause
 goto menu

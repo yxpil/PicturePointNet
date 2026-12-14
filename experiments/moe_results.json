@@ -1,0 +1,121 @@
+{
+  "frozen_expert": {
+    "name": "chat",
+    "trainable_params": 0,
+    "frozen": true,
+    "rounds": 3,
+    "intents_checked": [
+      "greet",
+      "who_are_you",
+      "comfort_breakup"
+    ],
+    "per_round_hashes": [
+      [
+        "966199c7cc917f5a",
+        "43c326765d19988f",
+        "1c4f6e45439ad3c3"
+      ],
+      [
+        "966199c7cc917f5a",
+        "43c326765d19988f",
+        "1c4f6e45439ad3c3"
+      ],
+      [
+        "966199c7cc917f5a",
+        "43c326765d19988f",
+        "1c4f6e45439ad3c3"
+      ]
+    ],
+    "stable": true,
+    "delta_norm": 0.0,
+    "conclusion": "0 参数 = 没有梯度入口，三轮重建后纹理字节逐一致相同，ΔW 恒为 0。"
+  },
+  "trainable_expert": {
+    "name": "mathnet",
+    "trainable_params": 26610,
+    "frozen": false,
+    "w1_shape": [
+      64,
+      96
+    ],
+    "epochs": 4,
+    "subset": 3000,
+    "losses": [
+      1.5731,
+      0.8647,
+      0.8147,
+      0.7836
+    ],
+    "delta_per_epoch": [
+      2.4461,
+      1.1149,
+      1.0203,
+      0.9316
+    ],
+    "delta_total_norm": 4.1344,
+    "conclusion": "W1(64×96) 就是一张图；每轮反向传播都重写，‖ΔW‖ 非零。"
+  },
+  "gate": [
+    {
+      "input": "1+2=？",
+      "expert": "ops",
+      "gate": "ops",
+      "meta": {
+        "a": 1,
+        "op": "+",
+        "b": 2
+      }
+    },
+    {
+      "input": "12*34",
+      "expert": "ops",
+      "gate": "ops",
+      "meta": {
+        "a": 12,
+        "op": "*",
+        "b": 34
+      }
+    },
+    {
+      "input": "你好呀",
+      "expert": "chat",
+      "gate": "chat",
+      "meta": {
+        "intent": "greet",
+        "score": 0.6084,
+        "oov": 0.0
+      }
+    },
+    {
+      "input": "我失恋了",
+      "expert": "chat",
+      "gate": "chat",
+      "meta": {
+        "intent": "comfort_breakup",
+        "score": 0.6287,
+        "oov": 0.0
+      }
+    },
+    {
+      "input": "怎么去火车站",
+      "expert": "chat",
+      "gate": "chat",
+      "meta": {
+        "intent": "ask_direction",
+        "score": 0.7028,
+        "oov": 0.0
+      }
+    },
+    {
+      "input": "帮我写个Python排序",
+      "expert": "chat",
+      "gate": "chat",
+      "meta": {
+        "intent": "help",
+        "score": 0.3776,
+        "oov": 0.8182
+      }
+    }
+  ],
+  "note": "同一套 24×24 RGBA 纹理里，冻结与可训练的差别可以直接用像素比对，不需要相信日志。"
+}

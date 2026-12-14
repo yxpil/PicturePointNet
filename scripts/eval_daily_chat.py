@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from ppn.daily_chat import DailyChat
 from ppn.qa_statistical import StatisticalQA
+from ppn.router import ChatAbstain, parse_arithmetic
 from ppn.texture import TextureLayer
 from ppn.codec import HybridCodec
 from PIL import Image, ImageDraw, ImageFont
@@ -45,6 +46,39 @@ def main():
         okp = sum(1 for p in para if eng.predict_intent(p["q"])[0] == p["intent"])
         para_acc = okp / len(para)
         results["daily_chat(同义改写)"] = para_acc
+
+    # 弃答门控：答不出来时老实说没把握，比硬猜更有用
+    gate = ChatAbstain().fit([p["q"] for p in tr])
+    kept, dropped = [], []
+    for p in te + para:
+        pred, score = eng.predict_intent(p["q"])
+        abstain, _ = gate.should_abstain(p["q"], score)
+        (dropped if abstain else kept).append((pred == p["intent"], p["q"], pred))
+    abstain_report = {
+        "rule": "oov>=0.999 and score<0.35",
+        "n_total": len(kept) + len(dropped),
+        "n_answered": len(kept),
+        "coverage": round(len(kept) / max(len(kept) + len(dropped), 1), 4),
+        "acc_on_answered": round(sum(1 for ok, _, _ in kept if ok) / max(len(kept), 1), 4),
+        "acc_if_no_gate": round(sum(1 for ok, _, _ in kept + dropped if ok) /
+                                max(len(kept) + len(dropped), 1), 4),
+        "n_abstained": len(dropped),
+        "correct_but_abstained": sum(1 for ok, _, _ in dropped if ok),
+    }
+
+    # 算术分派：门控必须把算式和闲聊分开，否则 1+2=？ 会被答成安慰语
+    arith_probes = [f"{a}{op}{b}" for a, op, b in
+                    ((1, "+", 2), (12, "*", 34), (100, "/", 7), (999, "-", 3),
+                     (7, "+", 8), (56, "*", 2), (81, "/", 9), (40, "-", 15))]
+    chat_probes = [p["q"] for p in te[:12]]
+    arith_ok = sum(1 for q in arith_probes if parse_arithmetic(q) is not None)
+    chat_ok = sum(1 for q in chat_probes if parse_arithmetic(q) is None)
+    router_report = {
+        "arith_recall": round(arith_ok / len(arith_probes), 4),
+        "chat_passthrough": round(chat_ok / len(chat_probes), 4),
+        "note": "门控是确定性规则：认出算式就交给 ops 专家，否则交给闲聊专家。"
+                "没有它，1+2=？ 会被闲聊引擎答成情绪安慰（可复现：--no-route）。",
+    }
 
     # 混淆矩阵（意图聚合）
     intents = sorted({p["intent"] for p in te})
@@ -87,6 +121,8 @@ def main():
     report = {
         "dataset": data["stats"],
         "intent_accuracy": {k: round(v, 4) for k, v in results.items()},
+        "abstain": abstain_report,
+        "router": router_report,
         "confusion_diagonal": hits, "confusion_total": len(te),
         "intents": intents,
         "note": ("zero-overlap 档：测试问法与训练问法字面不重叠（「再见」这类唯一说法被抽走），"
@@ -97,6 +133,8 @@ def main():
     rp.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print("saved:", out, "and", rp)
     print("accuracy:", {k: round(v, 4) for k, v in results.items()})
+    print("abstain :", abstain_report)
+    print("router  :", router_report)
 
 
 if __name__ == "__main__":

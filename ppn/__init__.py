@@ -14,10 +14,22 @@ from .operators import (
 )
 from .backends import get_backend, list_backends
 
-__version__ = "0.1.0"
+__version__ = "0.4.0"
+def __getattr__(name):
+    """惰性导出：避免 math_ops/router 在包导入时就被拉进来
+    （否则 `python -m ppn.math_ops` 会触发 runpy 的重复导入警告）。"""
+    if name == "PictureArithmetic":
+        from .math_ops import PictureArithmetic
+        return PictureArithmetic
+    if name == "Router":
+        from .router import Router
+        return Router
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
 __all__ = [
     "ByteGridCodec", "NgramStatsCodec", "HybridCodec", "TextureLayer",
     "conv2d", "correlate", "gaussian_pyramid", "morphology",
     "histogram_backproject", "relation_graph",
-    "get_backend", "list_backends",
+    "get_backend", "list_backends", "PictureArithmetic", "Router",
 ]
