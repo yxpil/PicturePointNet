@@ -1,0 +1,93 @@
+"""多领域对话 demo：先识别领域，再在该领域里检索相似问法的回答。
+
+    python scripts/chat_multi.py                       # 交互模式（零参数：颜色关系指纹）
+    python scripts/chat_multi.py "最近总是头晕" "我想退货"  # 批量试
+    python scripts/chat_multi.py --net                 # 用训练好的每像素小网络路由
+    python scripts/chat_multi.py --top 3               # 打印 top-3 领域分数
+
+数据：data/multi_dialogue.json（7 领域 × 500 训练 / 120 测试）
+  elder 养老 / ecommerce 电商客服 / psychology 心理 / medical 医疗
+  travel 旅游 / encyclopedia 百科 / daily_chat 自建日常
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from ppn.codec import HybridCodec
+from ppn.pixel_net import PixelColorRetriever, PixelNet
+
+DOM_NAME = {"elder": "养老", "ecommerce": "电商客服", "psychology": "心理", "medical": "医疗",
+            "travel": "旅游", "encyclopedia": "百科", "daily_chat": "自建日常"}
+
+
+def load(net_path: Path | None):
+    data = json.loads((ROOT / "data" / "multi_dialogue.json").read_text(encoding="utf-8"))
+    ret = PixelColorRetriever(size=16).fit(data)
+    net = None
+    if net_path and net_path.exists():
+        net = PixelNet.load(net_path)
+    return ret, net
+
+
+def answer_one(ret: PixelColorRetriever, net: PixelNet | None, q: str, topk: int = 3) -> None:
+    ranked = ret.score_domains(q, mode="fusion")
+    if net is not None:
+        codec = HybridCodec(size=ret.size)
+        x = codec.encode(q).astype(np.float32)[None]
+        probs = net.proba(x)[0]
+        order = np.argsort(-probs)
+        dom = ret.domains[int(order[0])]
+        conf = float(probs[order[0]])
+        res = ret.reply(q, domain=dom)
+        route = f"{DOM_NAME.get(dom, dom)} {conf:.2f} [PixelNet]"
+    else:
+        dom, score = ranked[0]
+        res = ret.reply(q, mode="fusion", domain=dom)
+        route = f"{DOM_NAME.get(dom, dom)} {score:.2f} [零参数]"
+    tops = " | ".join(f"{DOM_NAME.get(d, d)} {s:.2f}" for d, s in ranked[:topk])
+    print(f"你> {q}")
+    print(f"PPN> {res['answer']}")
+    print(f"     → 领域: {route}   top{topk}: {tops}")
+    print(f"     → 匹配训练问法: {res['match_q'][:46]}\n")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("utterances", nargs="*", help="中文句子（不填则交互）")
+    ap.add_argument("--net", action="store_true", help="用训练好的像素小网络做领域路由")
+    ap.add_argument("--top", type=int, default=3)
+    args = ap.parse_args()
+
+    net_path = ROOT / "experiments" / "pixel_net_model.npz" if args.net else None
+    ret, net = load(net_path)
+    ds = ret.stats()
+    print(f"PicturePointNet 多领域对话（{ds['n_domains']} 领域 / {ds['n_train']} 条训练问答）  "
+          f"路由: {'每像素小网络 10,303 参数' if net is not None else '零参数 颜色关系检索'}")
+    print("输入中文回车，输入 q 退出。\n")
+
+    if args.utterances:
+        for q in args.utterances:
+            answer_one(ret, net, q, args.top)
+        return
+    while True:
+        try:
+            q = input("你> ").strip()
+        except (EOFError, KeyboardInterrupt):
+            break
+        if q.lower() in ("q", "quit", "exit"):
+            break
+        if not q:
+            continue
+        answer_one(ret, net, q, args.top)
+
+
+if __name__ == "__main__":
+    main()

@@ -14,7 +14,7 @@ from .operators import (
 )
 from .backends import get_backend, list_backends
 
-__version__ = "0.5.0"
+__version__ = "0.6.0"
 def __getattr__(name):
     """惰性导出：避免 math_ops/router 在包导入时就被拉进来
     （否则 `python -m ppn.math_ops` 会触发 runpy 的重复导入警告）。"""
@@ -27,6 +27,9 @@ def __getattr__(name):
     if name == "PenaltyTexture":
         from .penalty import PenaltyTexture
         return PenaltyTexture
+    if name in ("PixelNet", "PixelColorRetriever", "ColorRelation"):
+        from . import pixel_net
+        return getattr(pixel_net, name)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
@@ -35,4 +38,5 @@ __all__ = [
     "conv2d", "correlate", "gaussian_pyramid", "morphology",
     "histogram_backproject", "relation_graph",
     "get_backend", "list_backends", "PictureArithmetic", "Router", "PenaltyTexture",
+    "PixelNet", "PixelColorRetriever", "ColorRelation",
 ]

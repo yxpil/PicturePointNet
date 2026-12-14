@@ -7,7 +7,7 @@
 - **魔搭社区**：[Yxpilow/PicturePointNet](https://modelscope.cn/models/Yxpilow/PicturePointNet)
 - **GitHub**：[yxpil/PicturePointNet](https://github.com/yxpil/PicturePointNet)
 
-> 当前版本 **v0.5.0**：纹理问答 + 日常对话（35 意图）+ 图像算子精确算术（外推 100%）+ 门控 MoE + 冻结可视化 + 跳过训练/算错惩罚实验，更新日志见文末。
+> 当前版本 **v0.6.0**：纹理问答 + 日常对话（35 意图）+ 图像算子精确算术（外推 100%）+ 门控 MoE + 冻结可视化 + 跳过训练/算错惩罚 + **7 领域多源对话 + 每像素一个小网络/颜色关系**，更新日志见文末。
 
 ## 核心映射
 
@@ -51,6 +51,22 @@ pip install onnx onnxruntime                # DirectML -> 老 AMD/N卡/Intel 卡
 
 使用 [魔搭 HANA 中文闲聊对话数据集](https://modelscope.cn/datasets/xuanxixue/HANA)（Apache-2.0），本地样例 1000 条对话 / 2000 个问答对。数据作者：玄曦雪。
 
+### 多源对话语料（v0.6.0）
+
+`scripts/build_multi_dialogue.py` 从 ModelScope 公开数据集整理 7 个领域（每领域 500 训练 + 120 测试，共 **3500 / 840 条**，`data/multi_dialogue.json`）：
+
+| 领域 | 来源数据集 | 许可 |
+|---|---|---|
+| 养老 elder | PandaLAW/ElderWell-Dataset | MIT |
+| 电商客服 ecommerce | modelscope_mp_677764216/E_commerce_Customer_Service | Apache-2.0 |
+| 心理 psychology | wangerzi/psychology-10k-zh | other（见数据集页） |
+| 医疗 medical | Klaw222/medical_dialogue_20k | Apache-2.0 |
+| 旅游 travel | yangzailu/chinese-travel-scene-dialogue-dataset | Apache-2.0 |
+| 百科 encyclopedia | qiaojiedongfeng/qiaojiedongfeng | Apache-2.0 |
+| 自建日常 daily_chat | 本项目 `scripts/build_daily_chat.py` | Apache-2.0 |
+
+原始文件在 `data/external/`（约 95MB，不入库；用 `snapshot_download(repo_type='dataset')` 按上表仓库名重新获取）。
+
 ## 实验结果
 
 见 `experiments/results.json`（HANA 样例，train 800 / test 160，纯 CPU）：
@@ -93,6 +109,46 @@ python scripts/chat.py --no-route "1+2=？"       # 关掉门控，复现"被答
 纹理可视化样例在 `experiments/textures/`（文字与权重矩阵各自对应的 RGBA 图片）。
 
 **神经网络训练出的图片 + 反向传播梯度**（`experiments/textures/training_weights.png`）：读出层权重 `W1 (6912×36)` 拆成 36 个神经元，每个神经元的 6912 个权重摊成一张 `96×72` 图片。四行依次展示训练前随机初始化、训练后、改写量 ΔW、反向传播梯度 dW——训练把分散噪声重排成聚集结构，ΔW 与梯度形态呼应，loss 1.635→0.645。这是"每层网络是一张图、反向传递也能画成图"的直接证据。复现：`scripts/make_training_visual.py`。
+
+## 像素网络：每个像素点都是一个小网络，网络之间用颜色联系（v0.6.0）
+
+把"一层一张图"再推进一档——**一张 16×16 的纹理图里住着 256 个各自有参数的小网络**（`ppn/pixel_net.py`）：
+
+```
+每个像素 p 的 4 个颜色输入 x_p (RGBA)
+  → 自己的小网络   a_p = tanh(W_p · x_p + b_p)      W_p (4×8)+b_p (8)，不共享卷积核
+  → 邻域颜色关系   a_rel[p] = a_p + γ/4 · Σ_d s_d(p) · a[nb_d(p)]
+                   s_d(p) = cos_rgb(x[p], x[nb_d])   颜色越像，邻居的响应越能传过来
+  → 全局读出       logits = Σ_p W_out · a_rel[p] + b_out
+```
+
+图与图之间也用颜色联系：`ColorRelation.channel_matrix(A, B)` 给出两图 R/G/B/A 四个通道的 4×4 相关矩阵（`relation_rgb` 把 16 个通道对各映射成一个色相）。零参数检索器 `PixelColorRetriever` 用「整图余弦 + 0.1 × 颜色关系指纹余弦」做领域路由，再在领域内取最近问法的回答。反向传播纯 numpy 手写 + Adam，梯度数值自检（`python -m ppn.pixel_net`）通过。
+
+评测（`scripts/eval_pixel_net.py`，7 领域 840 条测试，纯 CPU）：
+
+| 方法 | 参数 | 领域准确率 | 说明 |
+|---|---|---|---|
+| 零参数 · 整图余弦 | 0 | 68.6% | 纹理原型检索（DailyChat 同口径） |
+| 零参数 + 颜色关系指纹 | 0 | 68.8% | 4×4 通道自相关矩阵做域原型（+0.2pt） |
+| 共享权重 1×1 卷积 | 103 | 40.7% | 所有像素共用一套 4→8 权重 |
+| **每像素独立小网络** | **10,303** | **82.9%** | 256 个独立 4→8 小网络 + 颜色关系传播 |
+| 同上，关掉颜色关系传播 | 10,303 | 83.3% | 消融：干净准确率持平 |
+
+颜色关系传播的真实价值在**鲁棒性**：随机抹掉 20/40/60% 像素后，每像素独立网络 74.5% / 59.6% / 33.9%，不传播 72.7% / 57.0% / 31.8%（丢 40% 像素 +2.6pt）——它是"邻居补位"，不是准确率加成。颜色噪声下无优势（0.398/0.406、0.241/0.255、0.226/0.231）。
+
+**细粒度边界（35 意图，1044 训练）**：`DailyChat` 零参数 52.9% > `PixelNet` 37.4%（train 100% 过拟合）。样本少、类别多时，专用统计索引仍更强——复杂度不等于更强，照实写。
+
+![像素网络与颜色关系](experiments/textures/pixel_network.png)
+
+```bash
+python scripts/build_multi_dialogue.py          # 整理 7 领域语料（需先下载 data/external）
+python scripts/eval_pixel_net.py                # 5 方法对照 + 鲁棒性（约 70s）
+python scripts/make_pixelnet_visual.py          # 生成像素网络/颜色关系图
+python scripts/chat_multi.py "我想退货" "我失恋了"   # 多领域对话（零参数路由）
+python scripts/chat_multi.py --net "最近总是头晕"    # 用训练好的每像素网络路由
+```
+
+诚实结论：复杂度增益来自「每像素各有自己的颜色映射」（82.9% vs 共享权重 40.7%）；颜色关系传播只买到缺像素时的鲁棒性（+2.6pt），换不来干净准确率；颜色关系指纹在零参数路由里只 +0.2pt。
 
 ## 四则运算：能不能"学"会算术？
 
@@ -289,6 +345,7 @@ ppn/
   math_ops.py       图像算子精确算术（外积图 + 对角折叠 + 进位卷积 + 长除）
   penalty.py        RGB 惩罚纹理（R=预测 / G=真值 / B=误差幅度）
   router.py         门控路由 = 一个小 MoE（ops / mathnet / chat）
+  pixel_net.py      像素网络组：每像素 4→8 小网络 + 邻域颜色传播 + 跨图 4×4 关系矩阵 + 零参数检索
 scripts/
   prepare_data.py     数据整理
   benchmark.py        对比实验 + 后端基准
@@ -299,11 +356,14 @@ scripts/
   eval_math.py        三档 × 三方法评测（查表/算子/学习）
   eval_skip.py        跳过训练：leave-one-op-out + few-shot 曲线
   eval_penalty.py     算错惩罚训练：四则对照 + 强度扫描
-  make_*_visual.py    权重/梯度/算术/混淆矩阵/MoE/跳过/惩罚可视化
+  build_multi_dialogue.py 整理 7 领域公开对话语料 -> data/multi_dialogue.json
+  eval_pixel_net.py   多领域路由：零参数/共享/每像素独立 + 鲁棒性
+  chat_multi.py       多领域对话命令行（零参数路由 / --net）
+  make_*_visual.py    权重/梯度/算术/混淆矩阵/MoE/跳过/惩罚/像素网络可视化
   bench_npu*.py       NPU 基准（单发/批量）
   bench_gpu*.py       新老 GPU API 基准
   sync_modelscope.py  幂等同步到魔搭（只传改动文件）
-start.bat              纯英文菜单启动器（18 项，双击即用）
+start.bat              纯英文菜单启动器（21 项，双击即用）
 publish/            ModelScope / GitHub 发布材料
 ```
 
@@ -321,6 +381,10 @@ python scripts/eval_penalty.py        # 算错惩罚训练 + 强度扫描（约 
 python -m ppn.math_ops                # 算子式算术自检（0 失败）
 python scripts/make_training_visual.py # 权重/梯度图片
 python scripts/make_moe_visual.py     # 门控 + 冻结 + 可训练对比图
+python scripts/build_multi_dialogue.py # 多源对话语料（需 data/external）
+python scripts/eval_pixel_net.py      # 像素网络领域路由 + 鲁棒性（约 70s）
+python scripts/make_pixelnet_visual.py # 像素网络/颜色关系图
+python scripts/chat_multi.py "我想退货" # 多领域对话
 ```
 
 Windows 用户直接双击 `start.bat`，菜单里所有实验都能一键跑。
@@ -330,6 +394,13 @@ Windows 用户直接双击 `start.bat`，菜单里所有实验都能一键跑。
 已发布到 [GitHub](https://github.com/yxpil/PicturePointNet) 与 [魔搭社区](https://modelscope.cn/models/Yxpilow/PicturePointNet)，发布脚本见 `scripts/publish_modelscope.py`、`scripts/upload_now.py`。
 
 ## 更新日志
+
+### v0.6.0 — 2026-12-15
+- **多源对话语料**：新增 `scripts/build_multi_dialogue.py`，整理 ModelScope 上 6 个公开中文对话数据集（养老 ElderWell / 电商客服 / 心理 / 医疗 / 旅游 / 百科）+ 自建日常 = 7 领域 × 500 训练 / 120 测试（3500 / 840 条，`data/multi_dialogue.json`，来源与许可见"多源对话语料"表）。
+- **像素网络 `ppn/pixel_net.py`**：每个像素一个独立 4→8 小网络（256 个像素 × 独立参数，10,303 参数），手写反向传播 + Adam（梯度自检通过）；邻域颜色关系传播（输入 RGB 余弦定连接权重）；`ColorRelation` 给出跨图 4×4 通道相关矩阵（16 通道对各占一个色相）。
+- **评测 `scripts/eval_pixel_net.py`**：7 领域路由 零参数整图余弦 68.6% / 颜色关系指纹 68.8% → 每像素独立网络 82.9%（共享权重 1×1 卷积仅 40.7%）；颜色关系传播干净 82.9% vs 不传播 83.3%（持平），丢 40% 像素 59.6% vs 57.0%（+2.6pt 邻居补位）。35 意图任务 DailyChat 52.9% > PixelNet 37.4%（诚实边界）。
+- **多领域对话 `scripts/chat_multi.py`**：领域识别 + 域内最近问法检索；`--net` 用训练好的像素网络路由。`start.bat` 扩到 21 项。
+- 新图 `experiments/textures/pixel_network.png`、数据 `experiments/pixel_net_results.json`、权重 `experiments/pixel_net_model.npz`。
 
 ### v0.5.0 — 2026-12-15
 - **跳过训练实验 `scripts/eval_skip.py`**：leave-one-op-out 让被跳过运算 heldout 只有 0.4%–1.6%（见过的运算仍 52%–87%）；few-shot 曲线加法 80 题 8.6% → 800 题 73.7% → 2000 题 100%，乘法 8000 题仍 33.7%。结论：**自主启发 = 编码覆盖的关系 + 足够样本**。

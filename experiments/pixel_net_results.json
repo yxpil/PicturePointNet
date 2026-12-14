@@ -1,0 +1,705 @@
+{
+  "task_multi_domain": {
+    "n_domains": 7,
+    "n_train": 3500,
+    "n_test": 840,
+    "size": 16,
+    "methods": {
+      "zero_cosine": {
+        "acc": 0.6857,
+        "n_params": 0,
+        "seconds": 1.318,
+        "is_zero_shot": true,
+        "per_domain_acc": {
+          "elder": 0.8417,
+          "ecommerce": 0.5417,
+          "psychology": 0.7917,
+          "medical": 0.6833,
+          "travel": 0.8083,
+          "encyclopedia": 0.6083,
+          "daily_chat": 0.525
+        },
+        "confusion": [
+          [
+            101,
+            1,
+            2,
+            9,
+            2,
+            5,
+            0
+          ],
+          [
+            8,
+            65,
+            4,
+            16,
+            6,
+            9,
+            12
+          ],
+          [
+            5,
+            6,
+            95,
+            1,
+            0,
+            13,
+            0
+          ],
+          [
+            7,
+            12,
+            3,
+            82,
+            2,
+            12,
+            2
+          ],
+          [
+            7,
+            4,
+            2,
+            2,
+            97,
+            8,
+            0
+          ],
+          [
+            12,
+            13,
+            3,
+            15,
+            4,
+            73,
+            0
+          ],
+          [
+            0,
+            27,
+            8,
+            15,
+            3,
+            4,
+            63
+          ]
+        ]
+      },
+      "zero_fusion": {
+        "acc": 0.6881,
+        "n_params": 0,
+        "seconds": 1.318,
+        "is_zero_shot": true,
+        "per_domain_acc": {
+          "elder": 0.8417,
+          "ecommerce": 0.55,
+          "psychology": 0.7917,
+          "medical": 0.6833,
+          "travel": 0.8167,
+          "encyclopedia": 0.6083,
+          "daily_chat": 0.525
+        },
+        "confusion": [
+          [
+            101,
+            1,
+            2,
+            9,
+            2,
+            5,
+            0
+          ],
+          [
+            7,
+            66,
+            4,
+            16,
+            6,
+            9,
+            12
+          ],
+          [
+            5,
+            6,
+            95,
+            1,
+            0,
+            13,
+            0
+          ],
+          [
+            7,
+            12,
+            3,
+            82,
+            2,
+            12,
+            2
+          ],
+          [
+            7,
+            4,
+            2,
+            2,
+            98,
+            7,
+            0
+          ],
+          [
+            12,
+            13,
+            3,
+            15,
+            4,
+            73,
+            0
+          ],
+          [
+            0,
+            27,
+            8,
+            15,
+            3,
+            4,
+            63
+          ]
+        ]
+      },
+      "pixelnet_per_pixel": {
+        "acc": 0.8286,
+        "per_domain_acc": {
+          "elder": 0.875,
+          "ecommerce": 0.675,
+          "psychology": 0.9667,
+          "medical": 0.7833,
+          "travel": 0.9167,
+          "encyclopedia": 0.8333,
+          "daily_chat": 0.75
+        },
+        "train_acc": 0.9783,
+        "n_params": 10303,
+        "seconds": 19.38,
+        "loss_first": 1.7473,
+        "loss_last": 0.0842,
+        "val_history": [
+          0.5655,
+          0.6619,
+          0.7202,
+          0.7417,
+          0.769,
+          0.7619,
+          0.7845,
+          0.8036,
+          0.8071,
+          0.8226,
+          0.8131,
+          0.8024,
+          0.8167,
+          0.8202,
+          0.8226,
+          0.8298,
+          0.8167,
+          0.8095,
+          0.8226,
+          0.8393,
+          0.8298,
+          0.8226,
+          0.8274,
+          0.8167,
+          0.8179,
+          0.8202,
+          0.8274,
+          0.8226,
+          0.8131,
+          0.8286
+        ],
+        "mode": "per_pixel",
+        "gamma": 0.5,
+        "epochs": 30,
+        "seed": 0,
+        "confusion": [
+          [
+            105,
+            0,
+            1,
+            8,
+            2,
+            3,
+            1
+          ],
+          [
+            1,
+            81,
+            2,
+            10,
+            1,
+            8,
+            17
+          ],
+          [
+            0,
+            0,
+            116,
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            1,
+            8,
+            1,
+            94,
+            0,
+            16,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            2,
+            110,
+            7,
+            0
+          ],
+          [
+            1,
+            5,
+            1,
+            11,
+            2,
+            100,
+            0
+          ],
+          [
+            0,
+            21,
+            0,
+            0,
+            0,
+            9,
+            90
+          ]
+        ]
+      },
+      "pixelnet_shared": {
+        "acc": 0.4071,
+        "per_domain_acc": {
+          "elder": 0.7583,
+          "ecommerce": 0.4167,
+          "psychology": 0.7,
+          "medical": 0.1167,
+          "travel": 0.0,
+          "encyclopedia": 0.0,
+          "daily_chat": 0.8583
+        },
+        "train_acc": 0.45,
+        "n_params": 103,
+        "seconds": 16.62,
+        "loss_first": 5.6269,
+        "loss_last": 1.3306,
+        "val_history": [
+          0.3738,
+          0.4131,
+          0.4405,
+          0.4833,
+          0.4298,
+          0.469,
+          0.4155,
+          0.4762,
+          0.4429,
+          0.4679,
+          0.4298,
+          0.4226,
+          0.4298,
+          0.4512,
+          0.4488,
+          0.4369,
+          0.4369,
+          0.4369,
+          0.4083,
+          0.4488,
+          0.4667,
+          0.4631,
+          0.4845,
+          0.4571,
+          0.4595,
+          0.444,
+          0.4583,
+          0.444,
+          0.4512,
+          0.4071
+        ],
+        "mode": "shared",
+        "gamma": 0.5,
+        "epochs": 30,
+        "seed": 0,
+        "confusion": [
+          [
+            91,
+            7,
+            18,
+            3,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            50,
+            31,
+            7,
+            0,
+            0,
+            31
+          ],
+          [
+            20,
+            10,
+            84,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            61,
+            45,
+            14,
+            0,
+            0,
+            0
+          ],
+          [
+            18,
+            14,
+            79,
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            4,
+            17,
+            93,
+            5,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            17,
+            0,
+            0,
+            0,
+            0,
+            103
+          ]
+        ]
+      },
+      "pixelnet_norel": {
+        "acc": 0.8333,
+        "per_domain_acc": {
+          "elder": 0.8417,
+          "ecommerce": 0.7,
+          "psychology": 0.9833,
+          "medical": 0.7917,
+          "travel": 0.9083,
+          "encyclopedia": 0.825,
+          "daily_chat": 0.7833
+        },
+        "train_acc": 0.9803,
+        "n_params": 10303,
+        "seconds": 7.18,
+        "loss_first": 1.7085,
+        "loss_last": 0.0901,
+        "val_history": [
+          0.5786,
+          0.6655,
+          0.7321,
+          0.7464,
+          0.7667,
+          0.7786,
+          0.7893,
+          0.7964,
+          0.8036,
+          0.8131,
+          0.806,
+          0.7952,
+          0.8143,
+          0.8048,
+          0.8131,
+          0.8155,
+          0.8226,
+          0.8024,
+          0.8155,
+          0.8381,
+          0.831,
+          0.8262,
+          0.8321,
+          0.8167,
+          0.8179,
+          0.8238,
+          0.8179,
+          0.8036,
+          0.8202,
+          0.8333
+        ],
+        "mode": "per_pixel",
+        "gamma": 0.0,
+        "epochs": 30,
+        "seed": 0,
+        "confusion": [
+          [
+            101,
+            1,
+            0,
+            9,
+            2,
+            6,
+            1
+          ],
+          [
+            1,
+            84,
+            1,
+            7,
+            0,
+            9,
+            18
+          ],
+          [
+            0,
+            0,
+            118,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            11,
+            1,
+            95,
+            0,
+            12,
+            1
+          ],
+          [
+            0,
+            2,
+            0,
+            2,
+            109,
+            7,
+            0
+          ],
+          [
+            1,
+            7,
+            1,
+            11,
+            1,
+            99,
+            0
+          ],
+          [
+            0,
+            21,
+            0,
+            0,
+            0,
+            5,
+            94
+          ]
+        ]
+      }
+    },
+    "per_domain_table": {
+      "elder": {
+        "zero_cosine": 0.8417,
+        "zero_fusion": 0.8417,
+        "pixelnet_per_pixel": 0.875,
+        "pixelnet_shared": 0.7583
+      },
+      "ecommerce": {
+        "zero_cosine": 0.5417,
+        "zero_fusion": 0.55,
+        "pixelnet_per_pixel": 0.675,
+        "pixelnet_shared": 0.4167
+      },
+      "psychology": {
+        "zero_cosine": 0.7917,
+        "zero_fusion": 0.7917,
+        "pixelnet_per_pixel": 0.9667,
+        "pixelnet_shared": 0.7
+      },
+      "medical": {
+        "zero_cosine": 0.6833,
+        "zero_fusion": 0.6833,
+        "pixelnet_per_pixel": 0.7833,
+        "pixelnet_shared": 0.1167
+      },
+      "travel": {
+        "zero_cosine": 0.8083,
+        "zero_fusion": 0.8167,
+        "pixelnet_per_pixel": 0.9167,
+        "pixelnet_shared": 0.0
+      },
+      "encyclopedia": {
+        "zero_cosine": 0.6083,
+        "zero_fusion": 0.6083,
+        "pixelnet_per_pixel": 0.8333,
+        "pixelnet_shared": 0.0
+      },
+      "daily_chat": {
+        "zero_cosine": 0.525,
+        "zero_fusion": 0.525,
+        "pixelnet_per_pixel": 0.75,
+        "pixelnet_shared": 0.8583
+      }
+    },
+    "robustness": {
+      "pixel_dropout": {
+        "0.0": {
+          "rel": 0.8286,
+          "norel": 0.8333
+        },
+        "0.2": {
+          "rel": 0.7452,
+          "norel": 0.7274
+        },
+        "0.4": {
+          "rel": 0.5964,
+          "norel": 0.5702
+        },
+        "0.6": {
+          "rel": 0.3393,
+          "norel": 0.3179
+        }
+      },
+      "rgb_noise": {
+        "0.2": {
+          "rel": 0.3976,
+          "norel": 0.406
+        },
+        "0.4": {
+          "rel": 0.2405,
+          "norel": 0.2548
+        },
+        "0.6": {
+          "rel": 0.2262,
+          "norel": 0.231
+        }
+      }
+    }
+  },
+  "task_daily_intent": {
+    "n_intents": 35,
+    "n_train": 1044,
+    "n_test": 342,
+    "size": 24,
+    "methods": {
+      "daily_chat_zero_param": {
+        "acc": 0.5292,
+        "n_params": 0,
+        "seconds": 0.051
+      },
+      "pixelnet_per_pixel": {
+        "acc": 0.3743,
+        "per_domain_acc": null,
+        "train_acc": 1.0,
+        "n_params": 23355,
+        "seconds": 20.76,
+        "loss_first": 5.2329,
+        "loss_last": 0.0253,
+        "val_history": [
+          0.0439,
+          0.1111,
+          0.1491,
+          0.1813,
+          0.1725,
+          0.2573,
+          0.2895,
+          0.3392,
+          0.3012,
+          0.3129,
+          0.3187,
+          0.3333,
+          0.3158,
+          0.348,
+          0.3684,
+          0.3626,
+          0.3626,
+          0.3596,
+          0.3626,
+          0.3772,
+          0.3626,
+          0.3421,
+          0.3596,
+          0.3655,
+          0.3596,
+          0.3596,
+          0.3743,
+          0.3655,
+          0.3684,
+          0.3743
+        ],
+        "mode": "per_pixel",
+        "gamma": 0.5,
+        "epochs": 30,
+        "seed": 0,
+        "per_intent_acc": {
+          "greet": 0.5833,
+          "who_are_you": 0.9,
+          "self_intro": 1.0,
+          "how_are_you": 0.5,
+          "thanks": 0.6,
+          "apology": 0.9,
+          "goodbye": 0.5833,
+          "capability": 0.125,
+          "mood_happy": 0.4,
+          "mood_sad": 0.5,
+          "weather": 0.5,
+          "time": 0.875,
+          "praise": 0.5,
+          "help": 0.125,
+          "small_talk": 0.5,
+          "like": 0.5,
+          "name_user": 0.125,
+          "yes_no": 0.5,
+          "ask_direction": 0.5,
+          "lost": 0.1,
+          "ask_distance": 0.1,
+          "order_food": 0.1,
+          "ask_menu": 0.1,
+          "diet_request": 0.1,
+          "want_buy": 0.6,
+          "discount": 0.0,
+          "size_color": 0.0,
+          "comfort_breakup": 0.1,
+          "comfort_conflict": 0.1,
+          "comfort_fail": 0.1,
+          "comfort_hopeless": 0.1,
+          "call_taxi": 0.4,
+          "symptom": 0.1,
+          "complaint": 0.2,
+          "rent": 0.5
+        }
+      }
+    },
+    "note": "统一 24x24 纹理：DailyChat 零参数（test + test_paraphrase 合并口径） vs PixelNet 每像素独立网络（同数据训练 30 epochs）。"
+  },
+  "conclusion": [
+    "多源对话语料：7 个领域（养老/电商/心理/医疗/旅游/百科/自建日常），3500 训练 + 840 测试。",
+    "领域路由：零参数整图余弦 68.6% / 颜色关系指纹融合 68.8% -> 每像素独立小网络 82.9%（10303 参数）；共享权重 1x1 卷积仅 40.7%（103 参数）。",
+    "颜色关系传播（gamma=0.5）干净准确率与不传播持平（82.9% vs 83.3%），但在丢像素时更稳（丢 40% 像素 59.6% vs 57.0%）：关系传播是邻居补位，不是准确率加成。",
+    "35 意图细粒度任务：DailyChat 零参数 52.9% > PixelNet 37.4%（train 100% 过拟合）；样本少、类别多时，专用统计索引仍更强。",
+    "像素网络把'一张图'变成'一组各自有参数的小网络'，颜色（RGB 相似度/通道相关）既是连接权重也是可解释视图；域内回复仍用纹理最近邻检索。"
+  ]
+}

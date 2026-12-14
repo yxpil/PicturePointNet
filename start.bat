@@ -65,6 +65,11 @@ echo   --- misc -----------------------------------------------------------
 echo    [16] Rebuild chat dataset     35 intents in data\daily_chat.json
 echo    [17] Sync to ModelScope       upload changed files (needs token)
 echo    [18] Open online pages        ModelScope + GitHub
+echo.
+echo   --- pixel networks (new) -------------------------------------------
+echo    [19] Multi-domain chat        7 dialogue domains, zero-param routing
+echo    [20] Pixel network test       per-pixel micro nets vs zero-param
+echo    [21] Multi-domain chat        routed by trained per-pixel PixelNet
 echo    [0]  Exit
 echo.
 set "CHOICE="
@@ -88,6 +93,9 @@ if "%CHOICE%"=="15" goto bench_gpu
 if "%CHOICE%"=="16" goto build_chat
 if "%CHOICE%"=="17" goto sync_hub
 if "%CHOICE%"=="18" goto open_pages
+if "%CHOICE%"=="19" goto pixel_chat
+if "%CHOICE%"=="20" goto pixel_eval
+if "%CHOICE%"=="21" goto pixel_chat_net
 if "%CHOICE%"=="0"  goto done
 goto menu
 
@@ -235,18 +243,20 @@ goto menu
 :viz_all
 cls
 echo.
-echo   [1/6] weights and gradients
+echo   [1/7] weights and gradients
 %PY% scripts\make_training_visual.py
-echo   [2/6] arithmetic pictures
+echo   [2/7] arithmetic pictures
 %PY% scripts\make_math_visual.py
-echo   [3/6] chat confusion matrix
+echo   [3/7] chat confusion matrix
 %PY% scripts\make_chat_visual.py
-echo   [4/6] MoE and freezing
+echo   [4/7] MoE and freezing
 %PY% scripts\make_moe_visual.py
-echo   [5/6] skip / few-shot
+echo   [5/7] skip / few-shot
 %PY% scripts\make_skip_visual.py
-echo   [6/6] RGB penalty map
+echo   [6/7] RGB penalty map
 %PY% scripts\make_penalty_visual.py
+echo   [7/7] pixel networks and colour relations
+%PY% scripts\make_pixelnet_visual.py
 echo.
 echo   All images refreshed in experiments\textures
 start "" "%~dp0experiments\textures"
@@ -322,6 +332,49 @@ goto menu
 :open_pages
 start "" "https://modelscope.cn/models/Yxpilow/PicturePointNet"
 start "" "https://github.com/yxpil/PicturePointNet"
+goto menu
+
+
+rem ===================== pixel networks =====================
+
+:pixel_chat
+cls
+echo.
+echo   Multi-domain chat: elder / ecommerce / psychology / medical /
+echo   travel / encyclopedia / daily. Router picks a domain, then replies
+echo   by the nearest training question inside that domain.
+echo   Try: I want a refund / I feel dizzy / Forbidden City / I am sad
+echo   (type Chinese at the prompt)
+echo.
+%PY% scripts\chat_multi.py
+echo.
+pause
+goto menu
+
+:pixel_eval
+cls
+echo.
+echo   Multi-source dialogue routing: 7 domains, 3500 train / 840 test.
+echo   zero-param prototype vs shared 1x1 conv vs per-pixel micro nets.
+echo   Takes about 70s on CPU, then draws pixel_network.png
+echo.
+%PY% scripts\eval_pixel_net.py
+echo.
+%PY% scripts\make_pixelnet_visual.py
+echo.
+start "" "%~dp0experiments\textures"
+pause
+goto menu
+
+:pixel_chat_net
+cls
+echo.
+echo   Same multi-domain chat, but domain routing uses the trained PixelNet
+echo   (256 independent 4x8 micro networks plus colour relation propagation).
+echo.
+%PY% scripts\chat_multi.py --net
+echo.
+pause
 goto menu
 
 

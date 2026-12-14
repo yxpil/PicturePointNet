@@ -7,6 +7,7 @@ dist/
 venv/
 *.onnx
 data/qa_pairs.json
+data/external/
 data/sample_1000.json
 !data/.gitkeep
 publish/dist/
