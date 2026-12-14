@@ -7,7 +7,7 @@
 - **魔搭社区**：[Yxpilow/PicturePointNet](https://modelscope.cn/models/Yxpilow/PicturePointNet)
 - **GitHub**：[yxpil/PicturePointNet](https://github.com/yxpil/PicturePointNet)
 
-> 当前版本 **v0.7.0**：纹理问答 + 日常对话（35 意图）+ 图像算子精确算术（外推 100%）+ 门控 MoE + 冻结可视化 + 跳过训练/算错惩罚 + 7 领域多源对话 + 每像素一个小网络/颜色关系 + **多层 RGBA 图片网络与层间点对点关系解剖**，更新日志见文末。
+> 当前版本 **v0.8.0**：纹理问答 + 日常对话（35 意图）+ 图像算子精确算术（外推 100%）+ 门控 MoE + 冻结可视化 + 跳过训练/算错惩罚 + 7 领域多源对话 + 每像素一个小网络/颜色关系 + 多层 RGBA 图片网络 + **图片层抽象（前馈 / 共享前馈 / 颜色关系 / 平均·最大池化 / 读出，搭网络就是加几张图片）**，更新日志见文末。
 
 ## 核心映射
 
@@ -206,6 +206,63 @@ python scripts/chat_multi.py --layered "我想退货"  # 用 3 层图片网络�
 
 诚实结论：多层图片网络在"结构"上把每层真的做成了一张 RGBA 图，点对点关系可画、可量、可证伪；但在 16×16 固定四通道的分类任务上，它没有打败"每像素 4→8 的单层宽网络"。目前它更大的价值是解剖视图——同位置/任意点关系、上下层通道绑定、每层门控、影响扩散都能直接看。
 
+## 图片层抽象：前馈、池化……搭网络就是加几张图片（v0.8.0）
+
+v0.7.0 只有一种层（逐像素 4→4 前馈 + 颜色关系）叠几遍；这一版把"层"本身抽象出来（`ppn/picture_layers.py`）——统一接口 `forward(x) -> y` / `backward(dy, cache) -> (dx, grads)`，**每层吃一张 (h, w, 4) RGBA 图、吐一张 (h', w', 4) RGBA 图**，所以换层 = 换一张图：
+
+| 图片层 | 做什么 | 图的变化 | 参数 |
+|---|---|---|---|
+| `PixelFeedForward` 前馈层 | 每像素独立 4→4 小网络 + 邻居颜色关系（`s_d = cos_rgb`，常数权重） | h×w → h×w | h·w·20 |
+| `SharedFeedForward` 共享前馈 | 同一套 4→4 权重给所有像素（1×1 卷积） | h×w → h×w | 20 |
+| `ColorRelationLayer` 颜色关系层 | `y = (1-γ)x + γ/4·Σ_d s_d shift_d(x)`（凸组合，仍在 0..1） | h×w → h×w | 0 |
+| `AvgPool2d` / `MaxPool2d` 池化层 | 每 2×2 像素块逐通道求均值 / 最大值（A 通道一起池化） | h×w → (h/2)×(w/2) | 0 |
+| 读出 Readout | 求和池化 `Σ_{h,w} x_L[h,w] @ W_out + b_out` + softmax | 图 → C 类 | 4C+C |
+
+```python
+from ppn.picture_layers import PictureStack
+net = PictureStack([("ff", {}), ("maxpool", {}), ("ff", {}), ("maxpool", {}), ("ff", {})],
+                   size=16, n_classes=7)
+net.describe()
+# FF(γ=0.5) 16×16 → MaxPool 16×16→8×8 → FF(γ=0.5) 8×8 → MaxPool 8×8→4×4 → FF(γ=0.5) 4×4 → Readout 4×4
+pics, caches = net.forward_layers(x)   # 6 张图：输入 16×16 → 16×16 → 8×8 → 8×8 → 4×4 → 4×4
+```
+
+手写 forward / backward + Adam；六种层（ff γ>0、avgpool、ff γ=0、maxpool、rel、shared）数值梯度自检最大绝对误差 3.2e-4，小样本过拟合 100%（`python -m ppn.picture_layers`）。
+
+评测（`scripts/eval_picture_layers.py`，同一 7 领域 3500 训练 / 840 测试划分，16×16，30 epochs / batch 64 / lr 8e-3，纯 CPU）：
+
+| 配置（层栈 = 图片链） | 参数量 | 训练 acc | 测试 acc |
+|---|---|---|---|
+| `ff` | 5,155 | 73.9% | 69.3% |
+| `ff+avgpool` | 5,155 | 73.1% | 70.2% |
+| `ff+avgpool+ff` | 6,435 | 73.1% | 70.2% |
+| `ff+avgpool+ff+avgpool+ff` | 6,755 | 72.1% | 67.1% |
+| `ff+maxpool+ff` | 6,435 | 78.9% | **73.3%** |
+| `ff+maxpool+ff+maxpool+ff` | 6,755 | 78.1% | 71.2% |
+| `shared+avgpool+shared+avgpool+shared` | 95 | 47.6% | 47.3% |
+| `shared+shared+shared` | 95 | 48.1% | 46.7% |
+| `rel+avgpool+rel+avgpool+rel` | 35 | 47.1% | 45.2% |
+| 80ep + lr 1.5e-2：`ff+avgpool+ff+avgpool+ff` | 6,755 | 86.3% | 74.3% |
+| 80ep + lr 1.5e-2：`ff+maxpool+ff+maxpool+ff` | 6,755 | 93.9% | **76.2%** |
+| 参照：PixelNet 每像素 4→8 单层 | 10,303 | — | **82.9%** |
+| 参照：LayeredPixelNet 深度 3 · 80ep | 15,395 | 87.9% | 77.4% |
+
+诚实结论：
+- **池化 0 参数把图减半，把后面层砍到 1/4**：16×16 前馈 5120 参 → 8×8 前馈 1280 参 → 4×4 前馈 320 参；但 30ep 下平均池化几乎不涨点（69.3% → 70.2%），三级平均池化栈反而 67.1%（更吃优化预算，训练 72.1%）。
+- **池化方式有差**：同参数量、同图尺寸，最大池化比平均池化两级 +3.1pt（73.3% vs 70.2%）、三级 +4.0pt（71.2% vs 67.1%）——最大池化保留最亮响应，反向只回传胜出的那个像素。
+- **80ep 的三级 max 栈 76.2%**（训练 93.9%，已开始过拟合）用 44% 的参数量逼近 LayeredPixelNet 深度 3 的 77.4%（15,395 参），仍差 1.2pt，也没超过"一张图里塞更多参数"的单层 4→8 PixelNet 82.9%。
+- **共享前馈 95 参 47.3%、纯颜色关系 35 参 45.2%**，训练也只有 47~50%：不是过拟合，是这两类层只有共享线性变换 / 固定邻域颜色滤波，表达力不够。
+
+![图片层抽象：层的种类 / 架构对照 / 摊开的图片链 / 池化解剖](experiments/textures/picture_layers.png)
+
+```bash
+python -m ppn.picture_layers                  # 6 种图片层数值梯度自检 + 小样本过拟合自检
+python scripts/eval_picture_layers.py         # 9 个图片栈 + 4 个 80ep 长训练（约 6 分钟 CPU）
+python scripts/eval_picture_layers.py --reconclude  # 不训练，只按结果重算结论
+python scripts/make_picture_layers_visual.py  # 层的种类 / 图片链 / 池化解剖图
+python scripts/chat_multi.py --stack "我想退货"  # 用图片层栈（前馈+池化）路由
+```
+
 ## 四则运算：能不能"学"会算术？
 
 用代码批量生成 2.3 万道题（`scripts/build_math.py`），四则运算各自三档划分：
@@ -403,6 +460,7 @@ ppn/
   router.py         门控路由 = 一个小 MoE（ops / mathnet / chat）
   pixel_net.py      像素网络组：每像素 4→8 小网络 + 邻域颜色传播 + 跨图 4×4 关系矩阵 + 零参数检索
   layered_net.py    多层图片网络：每层一张 RGBA 图（逐像素 4→4 + 邻居颜色关系）+ LayerAnatomy 点对点关系解剖
+  picture_layers.py 图片层抽象：前馈 / 共享前馈 / 颜色关系 / 平均·最大池化 / 读出 + PictureStack（换层 = 换一张图）
 scripts/
   prepare_data.py     数据整理
   benchmark.py        对比实验 + 后端基准
@@ -416,12 +474,13 @@ scripts/
   build_multi_dialogue.py 整理 7 领域公开对话语料 -> data/multi_dialogue.json
   eval_pixel_net.py   多领域路由：零参数/共享/每像素独立 + 鲁棒性
   eval_layered_net.py 多层图片网络：深度 1-4 对照 + 颜色关系消融 + 点对点解剖
-  chat_multi.py       多领域对话命令行（零参数路由 / --net / --layered）
+  eval_picture_layers.py 图片层抽象：前馈/共享/颜色关系/平均·最大池化 对照 + 池化解剖
+  chat_multi.py       多领域对话命令行（零参数路由 / --net / --layered / --stack）
   make_*_visual.py    权重/梯度/算术/混淆矩阵/MoE/跳过/惩罚/像素网络可视化
   bench_npu*.py       NPU 基准（单发/批量）
   bench_gpu*.py       新老 GPU API 基准
   sync_modelscope.py  幂等同步到魔搭（只传改动文件）
-start.bat              纯英文菜单启动器（23 项，双击即用）
+start.bat              纯英文菜单启动器（25 项，双击即用）
 publish/            ModelScope / GitHub 发布材料
 ```
 
@@ -446,6 +505,10 @@ python scripts/chat_multi.py "我想退货" # 多领域对话
 python -m ppn.layered_net             # 多层图片网络自检（梯度 + 过拟合）
 python scripts/eval_layered_net.py    # 多层图片网络深度对照 + 点对点解剖（约 6 分钟）
 python scripts/make_layered_visual.py # 多层网络/点对点解剖图
+python -m ppn.picture_layers          # 图片层抽象自检（梯度 + 过拟合）
+python scripts/eval_picture_layers.py # 前馈/池化图片栈对照 + 池化解剖（约 6 分钟）
+python scripts/make_picture_layers_visual.py # 图片层图（层卡片/图片链/池化）
+python scripts/chat_multi.py --stack "我想退货" # 图片层栈路由
 ```
 
 Windows 用户直接双击 `start.bat`，菜单里所有实验都能一键跑。
@@ -455,6 +518,12 @@ Windows 用户直接双击 `start.bat`，菜单里所有实验都能一键跑。
 已发布到 [GitHub](https://github.com/yxpil/PicturePointNet) 与 [魔搭社区](https://modelscope.cn/models/Yxpilow/PicturePointNet)，发布脚本见 `scripts/publish_modelscope.py`、`scripts/upload_now.py`。
 
 ## 更新日志
+
+### v0.8.0 — 2026-12-15
+- **图片层抽象 `ppn/picture_layers.py`**：统一接口 `PictureLayer.forward/backward`，每层 (h,w,4) RGBA 图 → (h',w',4) RGBA 图。六种层：`PixelFeedForward`（逐像素 4→4 前馈 + 邻居颜色关系）、`SharedFeedForward`（1×1 卷积，20 参）、`ColorRelationLayer`（0 参凸组合传播）、`AvgPool2d` / `MaxPool2d`（2×2 块，0 参，图减半）、`Readout`；`PictureStack(spec)` 按顺序叠层 + 求和读出，`forward_layers` 返回每层一张图，`arch_summary` / `describe` 打印结构与参数。手写 backward + Adam，六种层数值梯度自检最大误差 3.2e-4，小样本过拟合 100%。
+- **评测 `scripts/eval_picture_layers.py`**（7 领域 3500/840，16×16）：30ep：ff 69.3%、ff+avgpool 70.2%、ff+avgpool+ff 70.2%、ff+avgpool×2+ff×2 67.1%、ff+maxpool+ff 73.3%、ff+maxpool×2+ff×2 71.2%、shared×3 池化栈 47.3%（95 参）、shared×3 46.7%、rel 池化栈 45.2%（35 参）；80ep + lr 1.5e-2：avg 三级 74.3%、**max 三级 76.2%**（6,755 参，训练 93.9%）。结论：池化 0 参数把后面层参数砍到 1/4，max 池化比 avg 高 3~4pt；但整体仍不及单层 4→8 PixelNet 82.9%，三级 max 栈用 44% 参数差 LayeredPixelNet depth3 80ep 1.2pt。
+- 新图 `experiments/textures/picture_layers.png`（层卡片 / 架构对照表 / 摊开的 6 张图片链 / 池化 2×2 块解剖 + 结论），数据 `experiments/picture_layers_results.json`，模型 `experiments/picture_stack_model.npz`（5 层，6,755 参数），样本 `experiments/textures/picture_layers_sample.npz`。
+- `chat_multi.py --stack` 用图片层栈路由；`start.bat` 扩到 25 项（24 图片层对话 / 25 图片层评测出图）；`ppn` 导出 `PictureStack` 等，版本 0.8.0。
 
 ### v0.7.0 — 2026-12-15
 - **多层图片网络 `ppn/layered_net.py`**：`LayeredPixelNet(depth, size, n_classes)`，每一层是一张 16×16 RGBA 图（RGB=特征，A=门控），图内每像素独立 4→4 小网络 + 邻域颜色关系传播，层输出用 0.5(tanh+1) 保持 0..1；手写反向传播 + Adam，数值梯度自检最大误差 7.6e-3，小样本过拟合 100%。

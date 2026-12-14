@@ -14,7 +14,7 @@ from .operators import (
 )
 from .backends import get_backend, list_backends
 
-__version__ = "0.7.0"
+__version__ = "0.8.0"
 def __getattr__(name):
     """惰性导出：避免 math_ops/router 在包导入时就被拉进来
     （否则 `python -m ppn.math_ops` 会触发 runpy 的重复导入警告）。"""
@@ -33,6 +33,11 @@ def __getattr__(name):
     if name in ("LayeredPixelNet", "LayerAnatomy"):
         from . import layered_net
         return getattr(layered_net, name)
+    if name in ("PictureLayer", "PixelFeedForward", "SharedFeedForward",
+                "ColorRelationLayer", "AvgPool2d", "MaxPool2d", "PictureStack",
+                "make_layer"):
+        from . import picture_layers
+        return getattr(picture_layers, name)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
@@ -43,4 +48,6 @@ __all__ = [
     "get_backend", "list_backends", "PictureArithmetic", "Router", "PenaltyTexture",
     "PixelNet", "PixelColorRetriever", "ColorRelation",
     "LayeredPixelNet", "LayerAnatomy",
+    "PictureLayer", "PixelFeedForward", "SharedFeedForward", "ColorRelationLayer",
+    "AvgPool2d", "MaxPool2d", "PictureStack", "make_layer",
 ]

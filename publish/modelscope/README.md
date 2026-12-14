@@ -216,6 +216,55 @@ python scripts/make_layered_visual.py            # 多层网络 / 点对点解�
 python scripts/chat_multi.py --layered "我想退货"  # 3 层图片网络路由
 ```
 
+## 图片层抽象：前馈、池化……搭网络就是加几张图片（v0.8.0）
+
+把"层"本身抽象出来（`ppn/picture_layers.py`）：每个层吃一张 (h, w, 4) RGBA 图片、吐一张 (h', w', 4) RGBA 图片，于是搭网络只是按顺序加几张图：
+
+```
+前馈层 PixelFeedForward     z = x[p]·W[p]+b[p] → a=tanh(z) → g = a + γ/4·Σ s_d shift_d(a) → y = 0.5(tanh(g)+1)   h×w，h·w·20 参
+共享前馈 SharedFeedForward  同一套 4→4 权重给所有像素（1×1 卷积）                                               h×w，20 参
+颜色关系层 ColorRelation     y = (1-γ)x + γ/4·Σ s_d shift_d(x)，s_d = cos_rgb(x[p], x[nb])                       h×w，0 参
+平均/最大池化 Avg/MaxPool2d  每 2×2 块逐通道求均值 / 最大值（A 通道一起池化）                                    h×w → (h/2)×(w/2)，0 参
+读出 Readout                logits = Σ_{h,w} x_L[h,w] · W_out + b_out                                          图 → C 类
+```
+
+```python
+from ppn.picture_layers import PictureStack
+net = PictureStack([("ff", {}), ("maxpool", {}), ("ff", {}), ("maxpool", {}), ("ff", {})],
+                   size=16, n_classes=7)
+# FF 16×16 → MaxPool 8×8 → FF 8×8 → MaxPool 4×4 → FF 4×4 → Readout
+```
+
+手写 forward/backward + Adam；六种层数值梯度自检最大误差 3.2e-4，小样本过拟合 100%（`python -m ppn.picture_layers`）。
+
+7 领域 3500/840 划分，16×16，30 epochs：
+
+| 配置（层栈） | 参数量 | 训练 acc | 测试 acc |
+|---|---|---|---|
+| `ff` | 5,155 | 73.9% | 69.3% |
+| `ff+avgpool` | 5,155 | 73.1% | 70.2% |
+| `ff+avgpool+ff` | 6,435 | 73.1% | 70.2% |
+| `ff+avgpool+ff+avgpool+ff` | 6,755 | 72.1% | 67.1% |
+| `ff+maxpool+ff` | 6,435 | 78.9% | **73.3%** |
+| `ff+maxpool+ff+maxpool+ff` | 6,755 | 78.1% | 71.2% |
+| `shared+avgpool+shared+avgpool+shared` | 95 | 47.6% | 47.3% |
+| `shared+shared+shared` | 95 | 48.1% | 46.7% |
+| `rel+avgpool+rel+avgpool+rel` | 35 | 47.1% | 45.2% |
+| 80ep + lr 1.5e-2：avg 三级 / max 三级 | 6,755 | 86.3% / 93.9% | 74.3% / **76.2%** |
+| 参照：PixelNet 每像素 4→8 单层 | 10,303 | — | 82.9% |
+| 参照：LayeredPixelNet 深度 3 80ep | 15,395 | 87.9% | 77.4% |
+
+诚实结论：池化 0 参数把图减半、把后面一层前馈的参数从 5120 砍到 1280 再到 320，但 30ep 下平均池化几乎不涨点（69.3→70.2%），三级栈反而 67.1%；**最大池化比平均池化高 3~4pt**（73.3 vs 70.2 / 71.2 vs 67.1，同参数同尺寸），因为它保留最亮响应、梯度只回传胜者；80ep 三级 max 栈 76.2% 用 44% 的参数逼近 LayeredPixelNet 深度 3 的 77.4%，仍不及单层 4→8 PixelNet 82.9%；共享前馈 95 参 47.3%、纯颜色关系 35 参 45.2%，训练也只有 47~50%，是表达力不够而不是过拟合。
+
+![图片层抽象：层卡片 / 架构对照 / 摊开的图片链 / 池化解剖](experiments/textures/picture_layers.png)
+
+```bash
+python -m ppn.picture_layers                   # 6 种图片层梯度 + 过拟合自检
+python scripts/eval_picture_layers.py          # 9 个图片栈 + 4 个长训练（约 6 分钟 CPU）
+python scripts/make_picture_layers_visual.py   # 图片层图
+python scripts/chat_multi.py --stack "我想退货"  # 图片层栈路由
+```
+
 ## 门控与 MoE：`1+2=？` 为什么会被答成安慰
 
 关掉门控时的真实输出（`python scripts/chat.py --no-route "1+2=？"`）：
@@ -297,13 +346,18 @@ MoE 不是玄学：它只是「这次用哪几张图」，冻结就是「这几�
 ## 项目结构
 
 ```
-ppn/       编码器/纹理层/关系算子/四后端/四套引擎（统计/混合/对话/算术）+ 算子算术 + 门控 MoE + 惩罚纹理 + 像素网络(pixel_net.py) + 多层图片网络(layered_net.py)
+ppn/       编码器/纹理层/关系算子/四后端/四套引擎（统计/混合/对话/算术）+ 算子算术 + 门控 MoE + 惩罚纹理 + 像素网络(pixel_net.py) + 多层图片网络(layered_net.py) + 图片层抽象(picture_layers.py)
 scripts/   数据准备/多源语料/对比实验/NPU与GPU基准/对话与算术/像素网络/可视化/上传脚本
 experiments/  纹理图片 + 全部实验 JSON 数据
 publish/   GitHub 与 ModelScope 发布材料
 ```
 
 ## 更新日志
+
+### v0.8.0 — 2026-12-15
+- **图片层抽象 `ppn/picture_layers.py`**：统一 `PictureLayer.forward/backward`，每层 (h,w,4) RGBA 图 → (h',w',4) RGBA 图。层：`PixelFeedForward`（逐像素 4→4 + 邻居颜色关系）、`SharedFeedForward`（1×1 卷积，20 参）、`ColorRelationLayer`（0 参凸组合）、`AvgPool2d` / `MaxPool2d`（2×2 块，0 参，图减半）、读出；`PictureStack(spec)` 顺序叠层 + 求和读出，`forward_layers` 返回每层一张图。六种层数值梯度自检最大误差 3.2e-4，小样本过拟合 100%。
+- **评测 `scripts/eval_picture_layers.py`**（7 领域 3500/840）：30ep：ff 69.3%、+avgpool 70.2%、ff+avgpool+ff 70.2%、三级 avg 67.1%、ff+maxpool+ff 73.3%、三级 max 71.2%、shared 池化栈 47.3%（95 参）、rel 栈 45.2%（35 参）；80ep：三级 avg 74.3%、max 76.2%（6,755 参）。结论：池化省参数、max 比 avg 高 3~4pt，整体仍不及单层 4→8 PixelNet 82.9%。
+- 新图 `picture_layers.png`、数据 `picture_layers_results.json`、模型 `picture_stack_model.npz`（6,755 参）；`chat_multi.py --stack`；`start.bat` 扩到 25 项。
 
 ### v0.7.0 — 2026-12-15
 - **多层图片网络 `ppn/layered_net.py`**：每层一张 16×16 RGBA 图，图内每像素 4→4 小网络 + 邻域颜色关系，层间同位置对齐；手写反向传播 + Adam（梯度自检通过，小样本过拟合 100%）。

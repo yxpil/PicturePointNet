@@ -4,6 +4,7 @@
     python scripts/chat_multi.py "最近总是头晕" "我想退货"  # 批量试
     python scripts/chat_multi.py --net                 # 用训练好的每像素小网络路由
     python scripts/chat_multi.py --layered             # 用训练好的多层图片网络路由（每层一张 RGBA 图）
+    python scripts/chat_multi.py --stack               # 用图片层抽象栈（前馈 + 池化 + 前馈）路由
     python scripts/chat_multi.py --top 3               # 打印 top-3 领域分数
 
 数据：data/multi_dialogue.json（7 领域 × 500 训练 / 120 测试）
@@ -24,6 +25,7 @@ sys.path.insert(0, str(ROOT))
 
 from ppn.codec import HybridCodec
 from ppn.layered_net import LayeredPixelNet
+from ppn.picture_layers import PictureStack
 from ppn.pixel_net import PixelColorRetriever, PixelNet
 
 DOM_NAME = {"elder": "养老", "ecommerce": "电商客服", "psychology": "心理", "medical": "医疗",
@@ -67,11 +69,14 @@ def main() -> None:
     ap.add_argument("utterances", nargs="*", help="中文句子（不填则交互）")
     ap.add_argument("--net", action="store_true", help="用训练好的像素小网络做领域路由")
     ap.add_argument("--layered", action="store_true", help="用训练好的多层图片网络做领域路由")
+    ap.add_argument("--stack", action="store_true", help="用图片层抽象栈（前馈+池化）做领域路由")
     ap.add_argument("--top", type=int, default=3)
     args = ap.parse_args()
 
     net_path, cls = None, PixelNet
-    if args.layered:
+    if args.stack:
+        net_path, cls = ROOT / "experiments" / "picture_stack_model.npz", PictureStack
+    elif args.layered:
         net_path, cls = ROOT / "experiments" / "layered_net_model.npz", LayeredPixelNet
     elif args.net:
         net_path = ROOT / "experiments" / "pixel_net_model.npz"
@@ -79,6 +84,8 @@ def main() -> None:
     ds = ret.stats()
     if isinstance(net, LayeredPixelNet):
         route_txt = f"{net.depth} 层图片网络 {net.n_params:,} 参数（每层一张 16×16 RGBA 图）"
+    elif isinstance(net, PictureStack):
+        route_txt = f"图片层栈 {len(net.layers)} 层 {net.n_params:,} 参数（前馈 + 池化，每层一张图）"
     elif net is not None:
         route_txt = f"每像素小网络 {net.n_params:,} 参数"
     else:

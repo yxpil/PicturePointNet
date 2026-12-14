@@ -72,6 +72,10 @@ echo    [20] Pixel network test       per-pixel micro nets vs zero-param
 echo    [21] Multi-domain chat        routed by trained per-pixel PixelNet
 echo    [22] Layered picture net      chat routed by 3-layer RGBA image net
 echo    [23] Layered net test         depth sweep + point-to-point anatomy
+echo.
+echo   --- picture layers (new) -------------------------------------------
+echo    [24] Picture-layer chat       routed by FF + pool picture stack
+echo    [25] Picture-layer test       feedforward / pooling stack + visual
 echo    [0]  Exit
 echo.
 set "CHOICE="
@@ -100,6 +104,8 @@ if "%CHOICE%"=="20" goto pixel_eval
 if "%CHOICE%"=="21" goto pixel_chat_net
 if "%CHOICE%"=="22" goto layered_chat
 if "%CHOICE%"=="23" goto layered_eval
+if "%CHOICE%"=="24" goto stack_chat
+if "%CHOICE%"=="25" goto stack_eval
 if "%CHOICE%"=="0"  goto done
 goto menu
 
@@ -407,6 +413,36 @@ echo.
 %PY% scripts\eval_layered_net.py
 echo.
 %PY% scripts\make_layered_visual.py
+echo.
+start "" "%~dp0experiments\textures"
+pause
+goto menu
+
+
+rem ===================== picture layers (FF + pooling) =====================
+
+:stack_chat
+cls
+echo.
+echo   Multi-domain chat routed by a picture stack:
+echo   every layer maps one RGBA image to another RGBA image.
+echo   stack = FF -> MaxPool -> FF -> MaxPool -> FF -> readout
+echo.
+%PY% scripts\chat_multi.py --stack
+echo.
+pause
+goto menu
+
+:stack_eval
+cls
+echo.
+echo   Picture-layer abstraction: feedforward, shared FF, colour relation,
+echo   avg/max pooling stacks plus long runs (about 6 min on CPU),
+echo   then the layer cards / pipeline / pooling anatomy picture is drawn.
+echo.
+%PY% scripts\eval_picture_layers.py
+echo.
+%PY% scripts\make_picture_layers_visual.py
 echo.
 start "" "%~dp0experiments\textures"
 pause
