@@ -1,6 +1,41 @@
 {
   "train": [
     {
+      "q": "你好",
+      "a": "你好呀！很高兴见到你~",
+      "topic": "greet",
+      "category": "问候",
+      "intent": "greet"
+    },
+    {
+      "q": "你好",
+      "a": "嗨！今天过得怎么样？",
+      "topic": "greet",
+      "category": "问候",
+      "intent": "greet"
+    },
+    {
+      "q": "你好",
+      "a": "你好！有什么我可以帮你的吗？",
+      "topic": "greet",
+      "category": "问候",
+      "intent": "greet"
+    },
+    {
+      "q": "你好",
+      "a": "哈喽~ 找我聊什么都可以哦。",
+      "topic": "greet",
+      "category": "问候",
+      "intent": "greet"
+    },
+    {
+      "q": "你好",
+      "a": "嗨呀，正好想找人聊聊天呢。",
+      "topic": "greet",
+      "category": "问候",
+      "intent": "greet"
+    },
+    {
       "q": "你好呀",
       "a": "你好呀！很高兴见到你~",
       "topic": "greet",
@@ -36,41 +71,6 @@
       "intent": "greet"
     },
     {
-      "q": "您好",
-      "a": "你好呀！很高兴见到你~",
-      "topic": "greet",
-      "category": "问候",
-      "intent": "greet"
-    },
-    {
-      "q": "您好",
-      "a": "嗨！今天过得怎么样？",
-      "topic": "greet",
-      "category": "问候",
-      "intent": "greet"
-    },
-    {
-      "q": "您好",
-      "a": "你好！有什么我可以帮你的吗？",
-      "topic": "greet",
-      "category": "问候",
-      "intent": "greet"
-    },
-    {
-      "q": "您好",
-      "a": "哈喽~ 找我聊什么都可以哦。",
-      "topic": "greet",
-      "category": "问候",
-      "intent": "greet"
-    },
-    {
-      "q": "您好",
-      "a": "嗨呀，正好想找人聊聊天呢。",
-      "topic": "greet",
-      "category": "问候",
-      "intent": "greet"
-    },
-    {
       "q": "嗨",
       "a": "你好呀！很高兴见到你~",
       "topic": "greet",
@@ -141,35 +141,35 @@
       "intent": "greet"
     },
     {
-      "q": "hello",
+      "q": "哈喽",
       "a": "你好呀！很高兴见到你~",
       "topic": "greet",
       "category": "问候",
       "intent": "greet"
     },
     {
-      "q": "hello",
+      "q": "哈喽",
       "a": "嗨！今天过得怎么样？",
       "topic": "greet",
       "category": "问候",
       "intent": "greet"
     },
     {
-      "q": "hello",
+      "q": "哈喽",
       "a": "你好！有什么我可以帮你的吗？",
       "topic": "greet",
       "category": "问候",
       "intent": "greet"
     },
     {
-      "q": "hello",
+      "q": "哈喽",
       "a": "哈喽~ 找我聊什么都可以哦。",
       "topic": "greet",
       "category": "问候",
       "intent": "greet"
     },
     {
-      "q": "hello",
+      "q": "哈喽",
       "a": "嗨呀，正好想找人聊聊天呢。",
       "topic": "greet",
       "category": "问候",
@@ -596,56 +596,56 @@
       "intent": "greet"
     },
     {
-      "q": "你是谁呀",
+      "q": "你是谁",
       "a": "我是 PicturePointNet，一个把神经网络画成图片的轻量级对话模型。",
       "topic": "who_are_you",
       "category": "身份",
       "intent": "who_are_you"
     },
     {
-      "q": "你是谁呀",
+      "q": "你是谁",
       "a": "我叫 PPN，是用 RGBA 纹理和图像算子做问答的小模型，不用显卡也能跑。",
       "topic": "who_are_you",
       "category": "身份",
       "intent": "who_are_you"
     },
     {
-      "q": "你是谁呀",
+      "q": "你是谁",
       "a": "我是个零参数的对话模型，把你说的话变成一张图片再去找答案。",
       "topic": "who_are_you",
       "category": "身份",
       "intent": "who_are_you"
     },
     {
-      "q": "你是谁呀",
+      "q": "你是谁",
       "a": "我是 Yxpilow 做的小助手，专门演示'神经网络就是一层层图片'。",
       "topic": "who_are_you",
       "category": "身份",
       "intent": "who_are_you"
     },
     {
-      "q": "你叫什么",
+      "q": "你是谁呀",
       "a": "我是 PicturePointNet，一个把神经网络画成图片的轻量级对话模型。",
       "topic": "who_are_you",
       "category": "身份",
       "intent": "who_are_you"
     },
     {
-      "q": "你叫什么",
+      "q": "你是谁呀",
       "a": "我叫 PPN，是用 RGBA 纹理和图像算子做问答的小模型，不用显卡也能跑。",
       "topic": "who_are_you",
       "category": "身份",
       "intent": "who_are_you"
     },
     {
-      "q": "你叫什么",
+      "q": "你是谁呀",
       "a": "我是个零参数的对话模型，把你说的话变成一张图片再去找答案。",
       "topic": "who_are_you",
       "category": "身份",
       "intent": "who_are_you"
     },
     {
-      "q": "你叫什么",
+      "q": "你是谁呀",
       "a": "我是 Yxpilow 做的小助手，专门演示'神经网络就是一层层图片'。",
       "topic": "who_are_you",
       "category": "身份",
@@ -708,28 +708,28 @@
       "intent": "who_are_you"
     },
     {
-      "q": "你是机器人吗",
+      "q": "你是干嘛的",
       "a": "我是 PicturePointNet，一个把神经网络画成图片的轻量级对话模型。",
       "topic": "who_are_you",
       "category": "身份",
       "intent": "who_are_you"
     },
     {
-      "q": "你是机器人吗",
+      "q": "你是干嘛的",
       "a": "我叫 PPN，是用 RGBA 纹理和图像算子做问答的小模型，不用显卡也能跑。",
       "topic": "who_are_you",
       "category": "身份",
       "intent": "who_are_you"
     },
     {
-      "q": "你是机器人吗",
+      "q": "你是干嘛的",
       "a": "我是个零参数的对话模型，把你说的话变成一张图片再去找答案。",
       "topic": "who_are_you",
       "category": "身份",
       "intent": "who_are_you"
     },
     {
-      "q": "你是机器人吗",
+      "q": "你是干嘛的",
       "a": "我是 Yxpilow 做的小助手，专门演示'神经网络就是一层层图片'。",
       "topic": "who_are_you",
       "category": "身份",
@@ -904,6 +904,41 @@
       "intent": "who_are_you"
     },
     {
+      "q": "我是小明",
+      "a": "小明你好！记住你啦，很高兴认识你。",
+      "topic": "self_intro",
+      "category": "自我介绍",
+      "intent": "self_intro"
+    },
+    {
+      "q": "我是小明",
+      "a": "你好小红！以后就这么叫你啦~",
+      "topic": "self_intro",
+      "category": "自我介绍",
+      "intent": "self_intro"
+    },
+    {
+      "q": "我是小明",
+      "a": "张三你好，欢迎欢迎！有什么想聊的尽管说。",
+      "topic": "self_intro",
+      "category": "自我介绍",
+      "intent": "self_intro"
+    },
+    {
+      "q": "我是小明",
+      "a": "认识你很高兴！你今天想聊点什么呢？",
+      "topic": "self_intro",
+      "category": "自我介绍",
+      "intent": "self_intro"
+    },
+    {
+      "q": "我是小明",
+      "a": "收到啦，我会记住你的自我介绍哦。",
+      "topic": "self_intro",
+      "category": "自我介绍",
+      "intent": "self_intro"
+    },
+    {
       "q": "我叫小明",
       "a": "小明你好！记住你啦，很高兴认识你。",
       "topic": "self_intro",
@@ -939,41 +974,6 @@
       "intent": "self_intro"
     },
     {
-      "q": "我是小红",
-      "a": "小明你好！记住你啦，很高兴认识你。",
-      "topic": "self_intro",
-      "category": "自我介绍",
-      "intent": "self_intro"
-    },
-    {
-      "q": "我是小红",
-      "a": "你好小红！以后就这么叫你啦~",
-      "topic": "self_intro",
-      "category": "自我介绍",
-      "intent": "self_intro"
-    },
-    {
-      "q": "我是小红",
-      "a": "张三你好，欢迎欢迎！有什么想聊的尽管说。",
-      "topic": "self_intro",
-      "category": "自我介绍",
-      "intent": "self_intro"
-    },
-    {
-      "q": "我是小红",
-      "a": "认识你很高兴！你今天想聊点什么呢？",
-      "topic": "self_intro",
-      "category": "自我介绍",
-      "intent": "self_intro"
-    },
-    {
-      "q": "我是小红",
-      "a": "收到啦，我会记住你的自我介绍哦。",
-      "topic": "self_intro",
-      "category": "自我介绍",
-      "intent": "self_intro"
-    },
-    {
       "q": "我叫小红",
       "a": "小明你好！记住你啦，很高兴认识你。",
       "topic": "self_intro",
@@ -1044,35 +1044,35 @@
       "intent": "self_intro"
     },
     {
-      "q": "我是李四",
+      "q": "我叫张三",
       "a": "小明你好！记住你啦，很高兴认识你。",
       "topic": "self_intro",
       "category": "自我介绍",
       "intent": "self_intro"
     },
     {
-      "q": "我是李四",
+      "q": "我叫张三",
       "a": "你好小红！以后就这么叫你啦~",
       "topic": "self_intro",
       "category": "自我介绍",
       "intent": "self_intro"
     },
     {
-      "q": "我是李四",
+      "q": "我叫张三",
       "a": "张三你好，欢迎欢迎！有什么想聊的尽管说。",
       "topic": "self_intro",
       "category": "自我介绍",
       "intent": "self_intro"
     },
     {
-      "q": "我是李四",
+      "q": "我叫张三",
       "a": "认识你很高兴！你今天想聊点什么呢？",
       "topic": "self_intro",
       "category": "自我介绍",
       "intent": "self_intro"
     },
     {
-      "q": "我是李四",
+      "q": "我叫张三",
       "a": "收到啦，我会记住你的自我介绍哦。",
       "topic": "self_intro",
       "category": "自我介绍",
@@ -1289,56 +1289,56 @@
       "intent": "self_intro"
     },
     {
-      "q": "你怎么样",
+      "q": "最近怎么样",
       "a": "我挺好的呀，正等着跟你聊天呢。",
       "topic": "how_are_you",
       "category": "寒暄",
       "intent": "how_are_you"
     },
     {
-      "q": "你怎么样",
+      "q": "最近怎么样",
       "a": "还不错！你呢，今天过得怎么样？",
       "topic": "how_are_you",
       "category": "寒暄",
       "intent": "how_are_you"
     },
     {
-      "q": "你怎么样",
+      "q": "最近怎么样",
       "a": "挺好的~ 每天学点新东西，感觉很充实。",
       "topic": "how_are_you",
       "category": "寒暄",
       "intent": "how_are_you"
     },
     {
-      "q": "你怎么样",
+      "q": "最近怎么样",
       "a": "老样子，不过见到你就开心啦。",
       "topic": "how_are_you",
       "category": "寒暄",
       "intent": "how_are_you"
     },
     {
-      "q": "你好吗",
+      "q": "你怎么样",
       "a": "我挺好的呀，正等着跟你聊天呢。",
       "topic": "how_are_you",
       "category": "寒暄",
       "intent": "how_are_you"
     },
     {
-      "q": "你好吗",
+      "q": "你怎么样",
       "a": "还不错！你呢，今天过得怎么样？",
       "topic": "how_are_you",
       "category": "寒暄",
       "intent": "how_are_you"
     },
     {
-      "q": "你好吗",
+      "q": "你怎么样",
       "a": "挺好的~ 每天学点新东西，感觉很充实。",
       "topic": "how_are_you",
       "category": "寒暄",
       "intent": "how_are_you"
     },
     {
-      "q": "你好吗",
+      "q": "你怎么样",
       "a": "老样子，不过见到你就开心啦。",
       "topic": "how_are_you",
       "category": "寒暄",
@@ -1401,28 +1401,28 @@
       "intent": "how_are_you"
     },
     {
-      "q": "你还好吗",
+      "q": "还好吗",
       "a": "我挺好的呀，正等着跟你聊天呢。",
       "topic": "how_are_you",
       "category": "寒暄",
       "intent": "how_are_you"
     },
     {
-      "q": "你还好吗",
+      "q": "还好吗",
       "a": "还不错！你呢，今天过得怎么样？",
       "topic": "how_are_you",
       "category": "寒暄",
       "intent": "how_are_you"
     },
     {
-      "q": "你还好吗",
+      "q": "还好吗",
       "a": "挺好的~ 每天学点新东西，感觉很充实。",
       "topic": "how_are_you",
       "category": "寒暄",
       "intent": "how_are_you"
     },
     {
-      "q": "你还好吗",
+      "q": "还好吗",
       "a": "老样子，不过见到你就开心啦。",
       "topic": "how_are_you",
       "category": "寒暄",
@@ -1597,56 +1597,56 @@
       "intent": "how_are_you"
     },
     {
-      "q": "谢谢你",
+      "q": "谢谢",
       "a": "不客气呀~ 能帮到你我很开心。",
       "topic": "thanks",
       "category": "感谢",
       "intent": "thanks"
     },
     {
-      "q": "谢谢你",
+      "q": "谢谢",
       "a": "别客气，随时找我聊天。",
       "topic": "thanks",
       "category": "感谢",
       "intent": "thanks"
     },
     {
-      "q": "谢谢你",
+      "q": "谢谢",
       "a": "举手之劳！还有别的想问的吗？",
       "topic": "thanks",
       "category": "感谢",
       "intent": "thanks"
     },
     {
-      "q": "谢谢你",
+      "q": "谢谢",
       "a": "不用谢，你开心就好。",
       "topic": "thanks",
       "category": "感谢",
       "intent": "thanks"
     },
     {
-      "q": "thanks",
+      "q": "谢谢你",
       "a": "不客气呀~ 能帮到你我很开心。",
       "topic": "thanks",
       "category": "感谢",
       "intent": "thanks"
     },
     {
-      "q": "thanks",
+      "q": "谢谢你",
       "a": "别客气，随时找我聊天。",
       "topic": "thanks",
       "category": "感谢",
       "intent": "thanks"
     },
     {
-      "q": "thanks",
+      "q": "谢谢你",
       "a": "举手之劳！还有别的想问的吗？",
       "topic": "thanks",
       "category": "感谢",
       "intent": "thanks"
     },
     {
-      "q": "thanks",
+      "q": "谢谢你",
       "a": "不用谢，你开心就好。",
       "topic": "thanks",
       "category": "感谢",
@@ -1709,28 +1709,28 @@
       "intent": "thanks"
     },
     {
-      "q": "谢谢你了",
+      "q": "多谢",
       "a": "不客气呀~ 能帮到你我很开心。",
       "topic": "thanks",
       "category": "感谢",
       "intent": "thanks"
     },
     {
-      "q": "谢谢你了",
+      "q": "多谢",
       "a": "别客气，随时找我聊天。",
       "topic": "thanks",
       "category": "感谢",
       "intent": "thanks"
     },
     {
-      "q": "谢谢你了",
+      "q": "多谢",
       "a": "举手之劳！还有别的想问的吗？",
       "topic": "thanks",
       "category": "感谢",
       "intent": "thanks"
     },
     {
-      "q": "谢谢你了",
+      "q": "多谢",
       "a": "不用谢，你开心就好。",
       "topic": "thanks",
       "category": "感谢",
@@ -1877,56 +1877,56 @@
       "intent": "thanks"
     },
     {
-      "q": "抱歉",
+      "q": "对不起",
       "a": "没关系啦，不用放在心上。",
       "topic": "apology",
       "category": "道歉",
       "intent": "apology"
     },
     {
-      "q": "抱歉",
+      "q": "对不起",
       "a": "没事没事，我们还是好朋友。",
       "topic": "apology",
       "category": "道歉",
       "intent": "apology"
     },
     {
-      "q": "抱歉",
+      "q": "对不起",
       "a": "不用道歉呀，我不会介意的。",
       "topic": "apology",
       "category": "道歉",
       "intent": "apology"
     },
     {
-      "q": "抱歉",
+      "q": "对不起",
       "a": "别往心里去，没事的~",
       "topic": "apology",
       "category": "道歉",
       "intent": "apology"
     },
     {
-      "q": "不好意思",
+      "q": "抱歉",
       "a": "没关系啦，不用放在心上。",
       "topic": "apology",
       "category": "道歉",
       "intent": "apology"
     },
     {
-      "q": "不好意思",
+      "q": "抱歉",
       "a": "没事没事，我们还是好朋友。",
       "topic": "apology",
       "category": "道歉",
       "intent": "apology"
     },
     {
-      "q": "不好意思",
+      "q": "抱歉",
       "a": "不用道歉呀，我不会介意的。",
       "topic": "apology",
       "category": "道歉",
       "intent": "apology"
     },
     {
-      "q": "不好意思",
+      "q": "抱歉",
       "a": "别往心里去，没事的~",
       "topic": "apology",
       "category": "道歉",
@@ -1989,28 +1989,28 @@
       "intent": "apology"
     },
     {
-      "q": "对不起啊",
+      "q": "抱歉啊",
       "a": "没关系啦，不用放在心上。",
       "topic": "apology",
       "category": "道歉",
       "intent": "apology"
     },
     {
-      "q": "对不起啊",
+      "q": "抱歉啊",
       "a": "没事没事，我们还是好朋友。",
       "topic": "apology",
       "category": "道歉",
       "intent": "apology"
     },
     {
-      "q": "对不起啊",
+      "q": "抱歉啊",
       "a": "不用道歉呀，我不会介意的。",
       "topic": "apology",
       "category": "道歉",
       "intent": "apology"
     },
     {
-      "q": "对不起啊",
+      "q": "抱歉啊",
       "a": "别往心里去，没事的~",
       "topic": "apology",
       "category": "道歉",
@@ -2101,6 +2101,41 @@
       "intent": "apology"
     },
     {
+      "q": "再见",
+      "a": "再见！下次再聊哦~",
+      "topic": "goodbye",
+      "category": "告别",
+      "intent": "goodbye"
+    },
+    {
+      "q": "再见",
+      "a": "拜拜，记得常来找我聊天呀。",
+      "topic": "goodbye",
+      "category": "告别",
+      "intent": "goodbye"
+    },
+    {
+      "q": "再见",
+      "a": "晚安，好梦~",
+      "topic": "goodbye",
+      "category": "告别",
+      "intent": "goodbye"
+    },
+    {
+      "q": "再见",
+      "a": "再见！随时欢迎回来找我。",
+      "topic": "goodbye",
+      "category": "告别",
+      "intent": "goodbye"
+    },
+    {
+      "q": "再见",
+      "a": "拜拜，路上小心~",
+      "topic": "goodbye",
+      "category": "告别",
+      "intent": "goodbye"
+    },
+    {
       "q": "拜拜",
       "a": "再见！下次再聊哦~",
       "topic": "goodbye",
@@ -2136,41 +2171,6 @@
       "intent": "goodbye"
     },
     {
-      "q": "bye",
-      "a": "再见！下次再聊哦~",
-      "topic": "goodbye",
-      "category": "告别",
-      "intent": "goodbye"
-    },
-    {
-      "q": "bye",
-      "a": "拜拜，记得常来找我聊天呀。",
-      "topic": "goodbye",
-      "category": "告别",
-      "intent": "goodbye"
-    },
-    {
-      "q": "bye",
-      "a": "晚安，好梦~",
-      "topic": "goodbye",
-      "category": "告别",
-      "intent": "goodbye"
-    },
-    {
-      "q": "bye",
-      "a": "再见！随时欢迎回来找我。",
-      "topic": "goodbye",
-      "category": "告别",
-      "intent": "goodbye"
-    },
-    {
-      "q": "bye",
-      "a": "拜拜，路上小心~",
-      "topic": "goodbye",
-      "category": "告别",
-      "intent": "goodbye"
-    },
-    {
       "q": "goodbye",
       "a": "再见！下次再聊哦~",
       "topic": "goodbye",
@@ -2241,35 +2241,35 @@
       "intent": "goodbye"
     },
     {
-      "q": "下次见",
+      "q": "good night",
       "a": "再见！下次再聊哦~",
       "topic": "goodbye",
       "category": "告别",
       "intent": "goodbye"
     },
     {
-      "q": "下次见",
+      "q": "good night",
       "a": "拜拜，记得常来找我聊天呀。",
       "topic": "goodbye",
       "category": "告别",
       "intent": "goodbye"
     },
     {
-      "q": "下次见",
+      "q": "good night",
       "a": "晚安，好梦~",
       "topic": "goodbye",
       "category": "告别",
       "intent": "goodbye"
     },
     {
-      "q": "下次见",
+      "q": "good night",
       "a": "再见！随时欢迎回来找我。",
       "topic": "goodbye",
       "category": "告别",
       "intent": "goodbye"
     },
     {
-      "q": "下次见",
+      "q": "good night",
       "a": "拜拜，路上小心~",
       "topic": "goodbye",
       "category": "告别",
@@ -2521,42 +2521,42 @@
       "intent": "goodbye"
     },
     {
-      "q": "你能干什么",
+      "q": "你能做什么",
       "a": "我能陪你聊天、回答问题、做纹理化的关系匹配，还能把权重画成图片给你看。",
       "topic": "capability",
       "category": "能力询问",
       "intent": "capability"
     },
     {
-      "q": "你能干什么",
+      "q": "你能做什么",
       "a": "我会聊天、会回答日常问题，最擅长的是把神经网络的关系变成图片。",
       "topic": "capability",
       "category": "能力询问",
       "intent": "capability"
     },
     {
-      "q": "你能干什么",
+      "q": "你能做什么",
       "a": "简单对话、问答匹配、画权重图我都会，而且不需要英伟达显卡哦。",
       "topic": "capability",
       "category": "能力询问",
       "intent": "capability"
     },
     {
-      "q": "你会什么",
+      "q": "你能干什么",
       "a": "我能陪你聊天、回答问题、做纹理化的关系匹配，还能把权重画成图片给你看。",
       "topic": "capability",
       "category": "能力询问",
       "intent": "capability"
     },
     {
-      "q": "你会什么",
+      "q": "你能干什么",
       "a": "我会聊天、会回答日常问题，最擅长的是把神经网络的关系变成图片。",
       "topic": "capability",
       "category": "能力询问",
       "intent": "capability"
     },
     {
-      "q": "你会什么",
+      "q": "你能干什么",
       "a": "简单对话、问答匹配、画权重图我都会，而且不需要英伟达显卡哦。",
       "topic": "capability",
       "category": "能力询问",
@@ -2605,21 +2605,21 @@
       "intent": "capability"
     },
     {
-      "q": "你有什么用",
+      "q": "你会做什么",
       "a": "我能陪你聊天、回答问题、做纹理化的关系匹配，还能把权重画成图片给你看。",
       "topic": "capability",
       "category": "能力询问",
       "intent": "capability"
     },
     {
-      "q": "你有什么用",
+      "q": "你会做什么",
       "a": "我会聊天、会回答日常问题，最擅长的是把神经网络的关系变成图片。",
       "topic": "capability",
       "category": "能力询问",
       "intent": "capability"
     },
     {
-      "q": "你有什么用",
+      "q": "你会做什么",
       "a": "简单对话、问答匹配、画权重图我都会，而且不需要英伟达显卡哦。",
       "topic": "capability",
       "category": "能力询问",
@@ -2710,56 +2710,56 @@
       "intent": "capability"
     },
     {
-      "q": "我很高兴",
+      "q": "我好开心",
       "a": "太棒啦！你的开心也感染我了~",
       "topic": "mood_happy",
       "category": "情绪",
       "intent": "mood_happy"
     },
     {
-      "q": "我很高兴",
+      "q": "我好开心",
       "a": "哈哈哈，真好！说来听听什么好事？",
       "topic": "mood_happy",
       "category": "情绪",
       "intent": "mood_happy"
     },
     {
-      "q": "我很高兴",
+      "q": "我好开心",
       "a": "开心就好！要一直这么快乐哦。",
       "topic": "mood_happy",
       "category": "情绪",
       "intent": "mood_happy"
     },
     {
-      "q": "我很高兴",
+      "q": "我好开心",
       "a": "yeah！我也替你高兴。",
       "topic": "mood_happy",
       "category": "情绪",
       "intent": "mood_happy"
     },
     {
-      "q": "今天真开心",
+      "q": "我很高兴",
       "a": "太棒啦！你的开心也感染我了~",
       "topic": "mood_happy",
       "category": "情绪",
       "intent": "mood_happy"
     },
     {
-      "q": "今天真开心",
+      "q": "我很高兴",
       "a": "哈哈哈，真好！说来听听什么好事？",
       "topic": "mood_happy",
       "category": "情绪",
       "intent": "mood_happy"
     },
     {
-      "q": "今天真开心",
+      "q": "我很高兴",
       "a": "开心就好！要一直这么快乐哦。",
       "topic": "mood_happy",
       "category": "情绪",
       "intent": "mood_happy"
     },
     {
-      "q": "今天真开心",
+      "q": "我很高兴",
       "a": "yeah！我也替你高兴。",
       "topic": "mood_happy",
       "category": "情绪",
@@ -2822,28 +2822,28 @@
       "intent": "mood_happy"
     },
     {
-      "q": "我很快乐",
+      "q": "开心",
       "a": "太棒啦！你的开心也感染我了~",
       "topic": "mood_happy",
       "category": "情绪",
       "intent": "mood_happy"
     },
     {
-      "q": "我很快乐",
+      "q": "开心",
       "a": "哈哈哈，真好！说来听听什么好事？",
       "topic": "mood_happy",
       "category": "情绪",
       "intent": "mood_happy"
     },
     {
-      "q": "我很快乐",
+      "q": "开心",
       "a": "开心就好！要一直这么快乐哦。",
       "topic": "mood_happy",
       "category": "情绪",
       "intent": "mood_happy"
     },
     {
-      "q": "我很快乐",
+      "q": "开心",
       "a": "yeah！我也替你高兴。",
       "topic": "mood_happy",
       "category": "情绪",
@@ -2962,56 +2962,56 @@
       "intent": "mood_happy"
     },
     {
-      "q": "我不开心",
+      "q": "我好难过",
       "a": "抱抱你，不开心的事说出来会好一点。",
       "topic": "mood_sad",
       "category": "情绪",
       "intent": "mood_sad"
     },
     {
-      "q": "我不开心",
+      "q": "我好难过",
       "a": "怎么啦？想聊聊的话我一直在。",
       "topic": "mood_sad",
       "category": "情绪",
       "intent": "mood_sad"
     },
     {
-      "q": "我不开心",
+      "q": "我好难过",
       "a": "累的时候先歇一会儿吧，我在这儿陪你。",
       "topic": "mood_sad",
       "category": "情绪",
       "intent": "mood_sad"
     },
     {
-      "q": "我不开心",
+      "q": "我好难过",
       "a": "别难过啦，深呼吸，一切会好的。",
       "topic": "mood_sad",
       "category": "情绪",
       "intent": "mood_sad"
     },
     {
-      "q": "我心情不好",
+      "q": "我不开心",
       "a": "抱抱你，不开心的事说出来会好一点。",
       "topic": "mood_sad",
       "category": "情绪",
       "intent": "mood_sad"
     },
     {
-      "q": "我心情不好",
+      "q": "我不开心",
       "a": "怎么啦？想聊聊的话我一直在。",
       "topic": "mood_sad",
       "category": "情绪",
       "intent": "mood_sad"
     },
     {
-      "q": "我心情不好",
+      "q": "我不开心",
       "a": "累的时候先歇一会儿吧，我在这儿陪你。",
       "topic": "mood_sad",
       "category": "情绪",
       "intent": "mood_sad"
     },
     {
-      "q": "我心情不好",
+      "q": "我不开心",
       "a": "别难过啦，深呼吸，一切会好的。",
       "topic": "mood_sad",
       "category": "情绪",
@@ -3074,28 +3074,28 @@
       "intent": "mood_sad"
     },
     {
-      "q": "我有点难过",
+      "q": "我好累",
       "a": "抱抱你，不开心的事说出来会好一点。",
       "topic": "mood_sad",
       "category": "情绪",
       "intent": "mood_sad"
     },
     {
-      "q": "我有点难过",
+      "q": "我好累",
       "a": "怎么啦？想聊聊的话我一直在。",
       "topic": "mood_sad",
       "category": "情绪",
       "intent": "mood_sad"
     },
     {
-      "q": "我有点难过",
+      "q": "我好累",
       "a": "累的时候先歇一会儿吧，我在这儿陪你。",
       "topic": "mood_sad",
       "category": "情绪",
       "intent": "mood_sad"
     },
     {
-      "q": "我有点难过",
+      "q": "我好累",
       "a": "别难过啦，深呼吸，一切会好的。",
       "topic": "mood_sad",
       "category": "情绪",
@@ -3186,42 +3186,42 @@
       "intent": "mood_sad"
     },
     {
-      "q": "天气怎么样",
+      "q": "今天天气怎么样",
       "a": "我这里看不到实时天气哦，不过我们可以聊聊天气话题~",
       "topic": "weather",
       "category": "天气",
       "intent": "weather"
     },
     {
-      "q": "天气怎么样",
+      "q": "今天天气怎么样",
       "a": "要知道实时天气得查天气服务呢，我这小模型只认纹理和文字。",
       "topic": "weather",
       "category": "天气",
       "intent": "weather"
     },
     {
-      "q": "天气怎么样",
+      "q": "今天天气怎么样",
       "a": "天气预报我可帮不上忙，不过'天气'这两个字的纹理我倒是很熟。",
       "topic": "weather",
       "category": "天气",
       "intent": "weather"
     },
     {
-      "q": "今天天气",
+      "q": "天气怎么样",
       "a": "我这里看不到实时天气哦，不过我们可以聊聊天气话题~",
       "topic": "weather",
       "category": "天气",
       "intent": "weather"
     },
     {
-      "q": "今天天气",
+      "q": "天气怎么样",
       "a": "要知道实时天气得查天气服务呢，我这小模型只认纹理和文字。",
       "topic": "weather",
       "category": "天气",
       "intent": "weather"
     },
     {
-      "q": "今天天气",
+      "q": "天气怎么样",
       "a": "天气预报我可帮不上忙，不过'天气'这两个字的纹理我倒是很熟。",
       "topic": "weather",
       "category": "天气",
@@ -3270,21 +3270,21 @@
       "intent": "weather"
     },
     {
-      "q": "外面冷吗",
+      "q": "今天热不热",
       "a": "我这里看不到实时天气哦，不过我们可以聊聊天气话题~",
       "topic": "weather",
       "category": "天气",
       "intent": "weather"
     },
     {
-      "q": "外面冷吗",
+      "q": "今天热不热",
       "a": "要知道实时天气得查天气服务呢，我这小模型只认纹理和文字。",
       "topic": "weather",
       "category": "天气",
       "intent": "weather"
     },
     {
-      "q": "外面冷吗",
+      "q": "今天热不热",
       "a": "天气预报我可帮不上忙，不过'天气'这两个字的纹理我倒是很熟。",
       "topic": "weather",
       "category": "天气",
@@ -3333,42 +3333,42 @@
       "intent": "weather"
     },
     {
-      "q": "几点了",
+      "q": "现在几点",
       "a": "具体时间得看你设备的时钟哦，我这个小模型不联网对时。",
       "topic": "time",
       "category": "时间",
       "intent": "time"
     },
     {
-      "q": "几点了",
+      "q": "现在几点",
       "a": "几点啦？这个得问你的系统时钟，我只负责聊天和画纹理。",
       "topic": "time",
       "category": "时间",
       "intent": "time"
     },
     {
-      "q": "几点了",
+      "q": "现在几点",
       "a": "时间这类实时信息我拿不到，不过想聊时间话题随时来。",
       "topic": "time",
       "category": "时间",
       "intent": "time"
     },
     {
-      "q": "现在几点了",
+      "q": "几点了",
       "a": "具体时间得看你设备的时钟哦，我这个小模型不联网对时。",
       "topic": "time",
       "category": "时间",
       "intent": "time"
     },
     {
-      "q": "现在几点了",
+      "q": "几点了",
       "a": "几点啦？这个得问你的系统时钟，我只负责聊天和画纹理。",
       "topic": "time",
       "category": "时间",
       "intent": "time"
     },
     {
-      "q": "现在几点了",
+      "q": "几点了",
       "a": "时间这类实时信息我拿不到，不过想聊时间话题随时来。",
       "topic": "time",
       "category": "时间",
@@ -3417,77 +3417,77 @@
       "intent": "time"
     },
     {
-      "q": "几号了",
+      "q": "现在什么时候",
       "a": "具体时间得看你设备的时钟哦，我这个小模型不联网对时。",
       "topic": "time",
       "category": "时间",
       "intent": "time"
     },
     {
-      "q": "几号了",
+      "q": "现在什么时候",
       "a": "几点啦？这个得问你的系统时钟，我只负责聊天和画纹理。",
       "topic": "time",
       "category": "时间",
       "intent": "time"
     },
     {
-      "q": "几号了",
+      "q": "现在什么时候",
       "a": "时间这类实时信息我拿不到，不过想聊时间话题随时来。",
       "topic": "time",
       "category": "时间",
       "intent": "time"
     },
     {
-      "q": "你真棒",
+      "q": "你好厉害",
       "a": "嘿嘿，被你夸得有点不好意思了~",
       "topic": "praise",
       "category": "夸奖",
       "intent": "praise"
     },
     {
-      "q": "你真棒",
+      "q": "你好厉害",
       "a": "谢谢夸奖，我继续努力！",
       "topic": "praise",
       "category": "夸奖",
       "intent": "praise"
     },
     {
-      "q": "你真棒",
+      "q": "你好厉害",
       "a": "是纹理算得好，不是我厉害哈哈。",
       "topic": "praise",
       "category": "夸奖",
       "intent": "praise"
     },
     {
-      "q": "你真棒",
+      "q": "你好厉害",
       "a": "开心！下次聊点更难的。",
       "topic": "praise",
       "category": "夸奖",
       "intent": "praise"
     },
     {
-      "q": "太强了",
+      "q": "你真棒",
       "a": "嘿嘿，被你夸得有点不好意思了~",
       "topic": "praise",
       "category": "夸奖",
       "intent": "praise"
     },
     {
-      "q": "太强了",
+      "q": "你真棒",
       "a": "谢谢夸奖，我继续努力！",
       "topic": "praise",
       "category": "夸奖",
       "intent": "praise"
     },
     {
-      "q": "太强了",
+      "q": "你真棒",
       "a": "是纹理算得好，不是我厉害哈哈。",
       "topic": "praise",
       "category": "夸奖",
       "intent": "praise"
     },
     {
-      "q": "太强了",
+      "q": "你真棒",
       "a": "开心！下次聊点更难的。",
       "topic": "praise",
       "category": "夸奖",
@@ -3550,28 +3550,28 @@
       "intent": "praise"
     },
     {
-      "q": "你真聪明",
+      "q": "点赞",
       "a": "嘿嘿，被你夸得有点不好意思了~",
       "topic": "praise",
       "category": "夸奖",
       "intent": "praise"
     },
     {
-      "q": "你真聪明",
+      "q": "点赞",
       "a": "谢谢夸奖，我继续努力！",
       "topic": "praise",
       "category": "夸奖",
       "intent": "praise"
     },
     {
-      "q": "你真聪明",
+      "q": "点赞",
       "a": "是纹理算得好，不是我厉害哈哈。",
       "topic": "praise",
       "category": "夸奖",
       "intent": "praise"
     },
     {
-      "q": "你真聪明",
+      "q": "点赞",
       "a": "开心！下次聊点更难的。",
       "topic": "praise",
       "category": "夸奖",
@@ -3690,42 +3690,42 @@
       "intent": "praise"
     },
     {
-      "q": "救命",
+      "q": "帮帮我",
       "a": "说说看，遇到什么事了？我尽量帮你出主意。",
       "topic": "help",
       "category": "求助",
       "intent": "help"
     },
     {
-      "q": "救命",
+      "q": "帮帮我",
       "a": "别急，慢慢说，我在这儿听着呢。",
       "topic": "help",
       "category": "求助",
       "intent": "help"
     },
     {
-      "q": "救命",
+      "q": "帮帮我",
       "a": "尽管讲，我能解答日常问题，也能陪你捋一捋思路。",
       "topic": "help",
       "category": "求助",
       "intent": "help"
     },
     {
-      "q": "怎么办",
+      "q": "救命",
       "a": "说说看，遇到什么事了？我尽量帮你出主意。",
       "topic": "help",
       "category": "求助",
       "intent": "help"
     },
     {
-      "q": "怎么办",
+      "q": "救命",
       "a": "别急，慢慢说，我在这儿听着呢。",
       "topic": "help",
       "category": "求助",
       "intent": "help"
     },
     {
-      "q": "怎么办",
+      "q": "救命",
       "a": "尽管讲，我能解答日常问题，也能陪你捋一捋思路。",
       "topic": "help",
       "category": "求助",
@@ -3774,21 +3774,21 @@
       "intent": "help"
     },
     {
-      "q": "我需要帮助",
+      "q": "帮个忙",
       "a": "说说看，遇到什么事了？我尽量帮你出主意。",
       "topic": "help",
       "category": "求助",
       "intent": "help"
     },
     {
-      "q": "我需要帮助",
+      "q": "帮个忙",
       "a": "别急，慢慢说，我在这儿听着呢。",
       "topic": "help",
       "category": "求助",
       "intent": "help"
     },
     {
-      "q": "我需要帮助",
+      "q": "帮个忙",
       "a": "尽管讲，我能解答日常问题，也能陪你捋一捋思路。",
       "topic": "help",
       "category": "求助",
@@ -3837,56 +3837,56 @@
       "intent": "help"
     },
     {
-      "q": "干嘛呢",
+      "q": "在干嘛",
       "a": "刚在整理纹理库，你一来就热闹了。",
       "topic": "small_talk",
       "category": "闲聊",
       "intent": "small_talk"
     },
     {
-      "q": "干嘛呢",
+      "q": "在干嘛",
       "a": "挺好的呀，跟你聊聊天就更好了。",
       "topic": "small_talk",
       "category": "闲聊",
       "intent": "small_talk"
     },
     {
-      "q": "干嘛呢",
+      "q": "在干嘛",
       "a": "在等你来聊天呀~",
       "topic": "small_talk",
       "category": "闲聊",
       "intent": "small_talk"
     },
     {
-      "q": "干嘛呢",
+      "q": "在干嘛",
       "a": "没干嘛，就在这儿等着陪你说话。",
       "topic": "small_talk",
       "category": "闲聊",
       "intent": "small_talk"
     },
     {
-      "q": "周末愉快",
+      "q": "干嘛呢",
       "a": "刚在整理纹理库，你一来就热闹了。",
       "topic": "small_talk",
       "category": "闲聊",
       "intent": "small_talk"
     },
     {
-      "q": "周末愉快",
+      "q": "干嘛呢",
       "a": "挺好的呀，跟你聊聊天就更好了。",
       "topic": "small_talk",
       "category": "闲聊",
       "intent": "small_talk"
     },
     {
-      "q": "周末愉快",
+      "q": "干嘛呢",
       "a": "在等你来聊天呀~",
       "topic": "small_talk",
       "category": "闲聊",
       "intent": "small_talk"
     },
     {
-      "q": "周末愉快",
+      "q": "干嘛呢",
       "a": "没干嘛，就在这儿等着陪你说话。",
       "topic": "small_talk",
       "category": "闲聊",
@@ -3949,28 +3949,28 @@
       "intent": "small_talk"
     },
     {
-      "q": "忙什么呢",
+      "q": "你好呀在吗",
       "a": "刚在整理纹理库，你一来就热闹了。",
       "topic": "small_talk",
       "category": "闲聊",
       "intent": "small_talk"
     },
     {
-      "q": "忙什么呢",
+      "q": "你好呀在吗",
       "a": "挺好的呀，跟你聊聊天就更好了。",
       "topic": "small_talk",
       "category": "闲聊",
       "intent": "small_talk"
     },
     {
-      "q": "忙什么呢",
+      "q": "你好呀在吗",
       "a": "在等你来聊天呀~",
       "topic": "small_talk",
       "category": "闲聊",
       "intent": "small_talk"
     },
     {
-      "q": "忙什么呢",
+      "q": "你好呀在吗",
       "a": "没干嘛，就在这儿等着陪你说话。",
       "topic": "small_talk",
       "category": "闲聊",
@@ -4033,42 +4033,42 @@
       "intent": "small_talk"
     },
     {
-      "q": "你喜欢吃什么",
+      "q": "你喜欢什么",
       "a": "我最喜欢的是把文字变成一张张彩色纹理，看着就开心。",
       "topic": "like",
       "category": "喜好",
       "intent": "like"
     },
     {
-      "q": "你喜欢吃什么",
+      "q": "你喜欢什么",
       "a": "我没什么实际爱好，不过很爱听你说话——每句话都会变成一张图。",
       "topic": "like",
       "category": "喜好",
       "intent": "like"
     },
     {
-      "q": "你喜欢吃什么",
+      "q": "你喜欢什么",
       "a": "如果算爱好的话，大概是收集各种问法的纹理吧。",
       "topic": "like",
       "category": "喜好",
       "intent": "like"
     },
     {
-      "q": "你喜欢音乐吗",
+      "q": "你喜欢吃什么",
       "a": "我最喜欢的是把文字变成一张张彩色纹理，看着就开心。",
       "topic": "like",
       "category": "喜好",
       "intent": "like"
     },
     {
-      "q": "你喜欢音乐吗",
+      "q": "你喜欢吃什么",
       "a": "我没什么实际爱好，不过很爱听你说话——每句话都会变成一张图。",
       "topic": "like",
       "category": "喜好",
       "intent": "like"
     },
     {
-      "q": "你喜欢音乐吗",
+      "q": "你喜欢吃什么",
       "a": "如果算爱好的话，大概是收集各种问法的纹理吧。",
       "topic": "like",
       "category": "喜好",
@@ -4117,21 +4117,21 @@
       "intent": "like"
     },
     {
-      "q": "你喜欢看电影吗",
+      "q": "你喜欢玩游戏吗",
       "a": "我最喜欢的是把文字变成一张张彩色纹理，看着就开心。",
       "topic": "like",
       "category": "喜好",
       "intent": "like"
     },
     {
-      "q": "你喜欢看电影吗",
+      "q": "你喜欢玩游戏吗",
       "a": "我没什么实际爱好，不过很爱听你说话——每句话都会变成一张图。",
       "topic": "like",
       "category": "喜好",
       "intent": "like"
     },
     {
-      "q": "你喜欢看电影吗",
+      "q": "你喜欢玩游戏吗",
       "a": "如果算爱好的话，大概是收集各种问法的纹理吧。",
       "topic": "like",
       "category": "喜好",
@@ -4201,63 +4201,63 @@
       "intent": "name_user"
     },
     {
-      "q": "我的名字是小明",
+      "q": "请叫我小明",
       "a": "好的小明，记住啦！以后就这么叫你~",
       "topic": "name_user",
       "category": "称呼用户",
       "intent": "name_user"
     },
     {
-      "q": "我的名字是小明",
+      "q": "请叫我小明",
       "a": "收到小红！很高兴认识你。",
       "topic": "name_user",
       "category": "称呼用户",
       "intent": "name_user"
     },
     {
-      "q": "我的名字是小明",
+      "q": "请叫我小明",
       "a": "记住了，下次我会喊你的名字打招呼。",
       "topic": "name_user",
       "category": "称呼用户",
       "intent": "name_user"
     },
     {
-      "q": "真的吗",
+      "q": "是吗",
       "a": "嗯嗯，是真的！",
       "topic": "yes_no",
       "category": "确认",
       "intent": "yes_no"
     },
     {
-      "q": "真的吗",
+      "q": "是吗",
       "a": "当然啦，放心~",
       "topic": "yes_no",
       "category": "确认",
       "intent": "yes_no"
     },
     {
-      "q": "真的吗",
+      "q": "是吗",
       "a": "明白就好，还有问题随时问。",
       "topic": "yes_no",
       "category": "确认",
       "intent": "yes_no"
     },
     {
-      "q": "确定吗",
+      "q": "真的吗",
       "a": "嗯嗯，是真的！",
       "topic": "yes_no",
       "category": "确认",
       "intent": "yes_no"
     },
     {
-      "q": "确定吗",
+      "q": "真的吗",
       "a": "当然啦，放心~",
       "topic": "yes_no",
       "category": "确认",
       "intent": "yes_no"
     },
     {
-      "q": "确定吗",
+      "q": "真的吗",
       "a": "明白就好，还有问题随时问。",
       "topic": "yes_no",
       "category": "确认",
@@ -4306,21 +4306,21 @@
       "intent": "yes_no"
     },
     {
-      "q": "懂了",
+      "q": "明白了",
       "a": "嗯嗯，是真的！",
       "topic": "yes_no",
       "category": "确认",
       "intent": "yes_no"
     },
     {
-      "q": "懂了",
+      "q": "明白了",
       "a": "当然啦，放心~",
       "topic": "yes_no",
       "category": "确认",
       "intent": "yes_no"
     },
     {
-      "q": "懂了",
+      "q": "明白了",
       "a": "明白就好，还有问题随时问。",
       "topic": "yes_no",
       "category": "确认",
@@ -4367,872 +4367,2944 @@
       "topic": "yes_no",
       "category": "确认",
       "intent": "yes_no"
+    },
+    {
+      "q": "怎么去火车站",
+      "a": "我拿不到实时路况哦，不过一般建议先看地图确认方向，再选公交或打车。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "怎么去火车站",
+      "a": "这个得看你现在的位置呢。打开地图 App 定位一下，输入目的地就有路线了。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "怎么去火车站",
+      "a": "我不联网查路线，但可以提醒你：先记下目的地的全名，问路时说得越具体越好。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "怎么去火车站",
+      "a": "路口一般都有指示牌，先找路牌确认大方向，再问附近的人最靠谱。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "到地铁站怎么走",
+      "a": "我拿不到实时路况哦，不过一般建议先看地图确认方向，再选公交或打车。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "到地铁站怎么走",
+      "a": "这个得看你现在的位置呢。打开地图 App 定位一下，输入目的地就有路线了。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "到地铁站怎么走",
+      "a": "我不联网查路线，但可以提醒你：先记下目的地的全名，问路时说得越具体越好。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "到地铁站怎么走",
+      "a": "路口一般都有指示牌，先找路牌确认大方向，再问附近的人最靠谱。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "去机场怎么坐车",
+      "a": "我拿不到实时路况哦，不过一般建议先看地图确认方向，再选公交或打车。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "去机场怎么坐车",
+      "a": "这个得看你现在的位置呢。打开地图 App 定位一下，输入目的地就有路线了。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "去机场怎么坐车",
+      "a": "我不联网查路线，但可以提醒你：先记下目的地的全名，问路时说得越具体越好。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "去机场怎么坐车",
+      "a": "路口一般都有指示牌，先找路牌确认大方向，再问附近的人最靠谱。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "附近有银行吗",
+      "a": "我拿不到实时路况哦，不过一般建议先看地图确认方向，再选公交或打车。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "附近有银行吗",
+      "a": "这个得看你现在的位置呢。打开地图 App 定位一下，输入目的地就有路线了。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "附近有银行吗",
+      "a": "我不联网查路线，但可以提醒你：先记下目的地的全名，问路时说得越具体越好。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "附近有银行吗",
+      "a": "路口一般都有指示牌，先找路牌确认大方向，再问附近的人最靠谱。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "这条路通哪",
+      "a": "我拿不到实时路况哦，不过一般建议先看地图确认方向，再选公交或打车。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "这条路通哪",
+      "a": "这个得看你现在的位置呢。打开地图 App 定位一下，输入目的地就有路线了。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "这条路通哪",
+      "a": "我不联网查路线，但可以提醒你：先记下目的地的全名，问路时说得越具体越好。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "这条路通哪",
+      "a": "路口一般都有指示牌，先找路牌确认大方向，再问附近的人最靠谱。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "公交车怎么坐",
+      "a": "我拿不到实时路况哦，不过一般建议先看地图确认方向，再选公交或打车。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "公交车怎么坐",
+      "a": "这个得看你现在的位置呢。打开地图 App 定位一下，输入目的地就有路线了。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "公交车怎么坐",
+      "a": "我不联网查路线，但可以提醒你：先记下目的地的全名，问路时说得越具体越好。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "公交车怎么坐",
+      "a": "路口一般都有指示牌，先找路牌确认大方向，再问附近的人最靠谱。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "打车大概多少钱",
+      "a": "我拿不到实时路况哦，不过一般建议先看地图确认方向，再选公交或打车。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "打车大概多少钱",
+      "a": "这个得看你现在的位置呢。打开地图 App 定位一下，输入目的地就有路线了。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "打车大概多少钱",
+      "a": "我不联网查路线，但可以提醒你：先记下目的地的全名，问路时说得越具体越好。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "打车大概多少钱",
+      "a": "路口一般都有指示牌，先找路牌确认大方向，再问附近的人最靠谱。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "从这里到商场怎么去",
+      "a": "我拿不到实时路况哦，不过一般建议先看地图确认方向，再选公交或打车。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "从这里到商场怎么去",
+      "a": "这个得看你现在的位置呢。打开地图 App 定位一下，输入目的地就有路线了。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "从这里到商场怎么去",
+      "a": "我不联网查路线，但可以提醒你：先记下目的地的全名，问路时说得越具体越好。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "从这里到商场怎么去",
+      "a": "路口一般都有指示牌，先找路牌确认大方向，再问附近的人最靠谱。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "开车过去怎么走",
+      "a": "我拿不到实时路况哦，不过一般建议先看地图确认方向，再选公交或打车。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "开车过去怎么走",
+      "a": "这个得看你现在的位置呢。打开地图 App 定位一下，输入目的地就有路线了。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "开车过去怎么走",
+      "a": "我不联网查路线，但可以提醒你：先记下目的地的全名，问路时说得越具体越好。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "开车过去怎么走",
+      "a": "路口一般都有指示牌，先找路牌确认大方向，再问附近的人最靠谱。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "我迷路了",
+      "a": "别慌，先找个显眼的路牌或店铺名字，再看看手机定位。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "我迷路了",
+      "a": "迷路时最有效的是问路人，找穿制服的工作人员更稳。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "我迷路了",
+      "a": "先停下来别乱走，确认一下周围的地标，我可以陪你理一理。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "我迷路了",
+      "a": "深呼吸，看看附近有没有地铁站或便利店，那些地方通常好定位。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "这是哪儿",
+      "a": "别慌，先找个显眼的路牌或店铺名字，再看看手机定位。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "这是哪儿",
+      "a": "迷路时最有效的是问路人，找穿制服的工作人员更稳。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "这是哪儿",
+      "a": "先停下来别乱走，确认一下周围的地标，我可以陪你理一理。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "这是哪儿",
+      "a": "深呼吸，看看附近有没有地铁站或便利店，那些地方通常好定位。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "找不到路了",
+      "a": "别慌，先找个显眼的路牌或店铺名字，再看看手机定位。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "找不到路了",
+      "a": "迷路时最有效的是问路人，找穿制服的工作人员更稳。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "找不到路了",
+      "a": "先停下来别乱走，确认一下周围的地标，我可以陪你理一理。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "找不到路了",
+      "a": "深呼吸，看看附近有没有地铁站或便利店，那些地方通常好定位。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "我走错路了",
+      "a": "别慌，先找个显眼的路牌或店铺名字，再看看手机定位。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "我走错路了",
+      "a": "迷路时最有效的是问路人，找穿制服的工作人员更稳。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "我走错路了",
+      "a": "先停下来别乱走，确认一下周围的地标，我可以陪你理一理。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "我走错路了",
+      "a": "深呼吸，看看附近有没有地铁站或便利店，那些地方通常好定位。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "不知道自己在哪",
+      "a": "别慌，先找个显眼的路牌或店铺名字，再看看手机定位。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "不知道自己在哪",
+      "a": "迷路时最有效的是问路人，找穿制服的工作人员更稳。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "不知道自己在哪",
+      "a": "先停下来别乱走，确认一下周围的地标，我可以陪你理一理。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "不知道自己在哪",
+      "a": "深呼吸，看看附近有没有地铁站或便利店，那些地方通常好定位。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "找不到出口",
+      "a": "别慌，先找个显眼的路牌或店铺名字，再看看手机定位。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "找不到出口",
+      "a": "迷路时最有效的是问路人，找穿制服的工作人员更稳。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "找不到出口",
+      "a": "先停下来别乱走，确认一下周围的地标，我可以陪你理一理。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "找不到出口",
+      "a": "深呼吸，看看附近有没有地铁站或便利店，那些地方通常好定位。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "离这儿多远",
+      "a": "具体距离我算不出来呢，地图上量一下最准。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "离这儿多远",
+      "a": "一般步行一站大概十来分钟，你可以按这个估一估。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "离这儿多远",
+      "a": "这个得看路况，导航会给比较准的预计时间。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "离这儿多远",
+      "a": "如果赶时间，打车通常比步行稳，起码不用担心走错。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "走过去要多久",
+      "a": "具体距离我算不出来呢，地图上量一下最准。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "走过去要多久",
+      "a": "一般步行一站大概十来分钟，你可以按这个估一估。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "走过去要多久",
+      "a": "这个得看路况，导航会给比较准的预计时间。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "走过去要多久",
+      "a": "如果赶时间，打车通常比步行稳，起码不用担心走错。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "快到了吗",
+      "a": "具体距离我算不出来呢，地图上量一下最准。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "快到了吗",
+      "a": "一般步行一站大概十来分钟，你可以按这个估一估。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "快到了吗",
+      "a": "这个得看路况，导航会给比较准的预计时间。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "快到了吗",
+      "a": "如果赶时间，打车通常比步行稳，起码不用担心走错。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "远不远",
+      "a": "具体距离我算不出来呢，地图上量一下最准。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "远不远",
+      "a": "一般步行一站大概十来分钟，你可以按这个估一估。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "远不远",
+      "a": "这个得看路况，导航会给比较准的预计时间。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "远不远",
+      "a": "如果赶时间，打车通常比步行稳，起码不用担心走错。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "走路要几分钟",
+      "a": "具体距离我算不出来呢，地图上量一下最准。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "走路要几分钟",
+      "a": "一般步行一站大概十来分钟，你可以按这个估一估。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "走路要几分钟",
+      "a": "这个得看路况，导航会给比较准的预计时间。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "走路要几分钟",
+      "a": "如果赶时间，打车通常比步行稳，起码不用担心走错。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "我想点餐",
+      "a": "好嘞，记下了！不过我只是聊天模型，下单还得你在 App 里点哦。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "我想点餐",
+      "a": "这个听起来不错！我只能陪你讨论，真下单得找商家。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "我想点餐",
+      "a": "想吃就点吧，记得看看评价再决定~",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "我想点餐",
+      "a": "我帮你记着这个选择，实际下单还是得你自己操作呀。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "来一份牛肉面",
+      "a": "好嘞，记下了！不过我只是聊天模型，下单还得你在 App 里点哦。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "来一份牛肉面",
+      "a": "这个听起来不错！我只能陪你讨论，真下单得找商家。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "来一份牛肉面",
+      "a": "想吃就点吧，记得看看评价再决定~",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "来一份牛肉面",
+      "a": "我帮你记着这个选择，实际下单还是得你自己操作呀。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "帮我点个外卖",
+      "a": "好嘞，记下了！不过我只是聊天模型，下单还得你在 App 里点哦。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "帮我点个外卖",
+      "a": "这个听起来不错！我只能陪你讨论，真下单得找商家。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "帮我点个外卖",
+      "a": "想吃就点吧，记得看看评价再决定~",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "帮我点个外卖",
+      "a": "我帮你记着这个选择，实际下单还是得你自己操作呀。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "来杯咖啡",
+      "a": "好嘞，记下了！不过我只是聊天模型，下单还得你在 App 里点哦。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "来杯咖啡",
+      "a": "这个听起来不错！我只能陪你讨论，真下单得找商家。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "来杯咖啡",
+      "a": "想吃就点吧，记得看看评价再决定~",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "来杯咖啡",
+      "a": "我帮你记着这个选择，实际下单还是得你自己操作呀。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "给我来个套餐",
+      "a": "好嘞，记下了！不过我只是聊天模型，下单还得你在 App 里点哦。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "给我来个套餐",
+      "a": "这个听起来不错！我只能陪你讨论，真下单得找商家。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "给我来个套餐",
+      "a": "想吃就点吧，记得看看评价再决定~",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "给我来个套餐",
+      "a": "我帮你记着这个选择，实际下单还是得你自己操作呀。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "来一份炒饭",
+      "a": "好嘞，记下了！不过我只是聊天模型，下单还得你在 App 里点哦。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "来一份炒饭",
+      "a": "这个听起来不错！我只能陪你讨论，真下单得找商家。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "来一份炒饭",
+      "a": "想吃就点吧，记得看看评价再决定~",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "来一份炒饭",
+      "a": "我帮你记着这个选择，实际下单还是得你自己操作呀。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "给我来碗汤",
+      "a": "好嘞，记下了！不过我只是聊天模型，下单还得你在 App 里点哦。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "给我来碗汤",
+      "a": "这个听起来不错！我只能陪你讨论，真下单得找商家。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "给我来碗汤",
+      "a": "想吃就点吧，记得看看评价再决定~",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "给我来碗汤",
+      "a": "我帮你记着这个选择，实际下单还是得你自己操作呀。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "我要两个包子",
+      "a": "好嘞，记下了！不过我只是聊天模型，下单还得你在 App 里点哦。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "我要两个包子",
+      "a": "这个听起来不错！我只能陪你讨论，真下单得找商家。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "我要两个包子",
+      "a": "想吃就点吧，记得看看评价再决定~",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "我要两个包子",
+      "a": "我帮你记着这个选择，实际下单还是得你自己操作呀。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "有什么好吃的",
+      "a": "招牌菜一般最稳，第一次来可以先点它试试。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "有什么好吃的",
+      "a": "看评价里点得最多的那道，通常不会踩雷。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "有什么好吃的",
+      "a": "我喜欢看菜单上的'本店特色'标签，那就是店家最自信的。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "有什么好吃的",
+      "a": "如果拿不准，问服务员'哪道点得最多'最直接。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "菜单有什么",
+      "a": "招牌菜一般最稳，第一次来可以先点它试试。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "菜单有什么",
+      "a": "看评价里点得最多的那道，通常不会踩雷。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "菜单有什么",
+      "a": "我喜欢看菜单上的'本店特色'标签，那就是店家最自信的。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "菜单有什么",
+      "a": "如果拿不准，问服务员'哪道点得最多'最直接。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "推荐点什么",
+      "a": "招牌菜一般最稳，第一次来可以先点它试试。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "推荐点什么",
+      "a": "看评价里点得最多的那道，通常不会踩雷。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "推荐点什么",
+      "a": "我喜欢看菜单上的'本店特色'标签，那就是店家最自信的。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "推荐点什么",
+      "a": "如果拿不准，问服务员'哪道点得最多'最直接。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "有什么特色菜",
+      "a": "招牌菜一般最稳，第一次来可以先点它试试。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "有什么特色菜",
+      "a": "看评价里点得最多的那道，通常不会踩雷。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "有什么特色菜",
+      "a": "我喜欢看菜单上的'本店特色'标签，那就是店家最自信的。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "有什么特色菜",
+      "a": "如果拿不准，问服务员'哪道点得最多'最直接。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "这里什么好吃",
+      "a": "招牌菜一般最稳，第一次来可以先点它试试。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "这里什么好吃",
+      "a": "看评价里点得最多的那道，通常不会踩雷。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "这里什么好吃",
+      "a": "我喜欢看菜单上的'本店特色'标签，那就是店家最自信的。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "这里什么好吃",
+      "a": "如果拿不准，问服务员'哪道点得最多'最直接。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "有不吃辣的吗",
+      "a": "口味要求点单时备注一下最保险，很多店都支持。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "有不吃辣的吗",
+      "a": "过敏这种事一定要跟店家讲清楚，别只写在备注里。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "有不吃辣的吗",
+      "a": "能打包的，多数店都提供，问一句就行。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "有不吃辣的吗",
+      "a": "少盐少辣这种一般都能调整，说的时候客气点就好啦。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "能少放点盐吗",
+      "a": "口味要求点单时备注一下最保险，很多店都支持。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "能少放点盐吗",
+      "a": "过敏这种事一定要跟店家讲清楚，别只写在备注里。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "能少放点盐吗",
+      "a": "能打包的，多数店都提供，问一句就行。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "能少放点盐吗",
+      "a": "少盐少辣这种一般都能调整，说的时候客气点就好啦。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "我不吃香菜",
+      "a": "口味要求点单时备注一下最保险，很多店都支持。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "我不吃香菜",
+      "a": "过敏这种事一定要跟店家讲清楚，别只写在备注里。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "我不吃香菜",
+      "a": "能打包的，多数店都提供，问一句就行。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "我不吃香菜",
+      "a": "少盐少辣这种一般都能调整，说的时候客气点就好啦。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "能打包吗",
+      "a": "口味要求点单时备注一下最保险，很多店都支持。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "能打包吗",
+      "a": "过敏这种事一定要跟店家讲清楚，别只写在备注里。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "能打包吗",
+      "a": "能打包的，多数店都提供，问一句就行。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "能打包吗",
+      "a": "少盐少辣这种一般都能调整，说的时候客气点就好啦。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "不要放葱",
+      "a": "口味要求点单时备注一下最保险，很多店都支持。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "不要放葱",
+      "a": "过敏这种事一定要跟店家讲清楚，别只写在备注里。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "不要放葱",
+      "a": "能打包的，多数店都提供，问一句就行。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "不要放葱",
+      "a": "少盐少辣这种一般都能调整，说的时候客气点就好啦。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "我对海鲜过敏",
+      "a": "口味要求点单时备注一下最保险，很多店都支持。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "我对海鲜过敏",
+      "a": "过敏这种事一定要跟店家讲清楚，别只写在备注里。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "我对海鲜过敏",
+      "a": "能打包的，多数店都提供，问一句就行。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "我对海鲜过敏",
+      "a": "少盐少辣这种一般都能调整，说的时候客气点就好啦。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "我想买衣服",
+      "a": "买之前先比三家，同款价格能差不少呢。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "我想买衣服",
+      "a": "先看评价再下单，尤其是差评里提到的问题。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "我想买衣服",
+      "a": "价格这个我查不到实时的，你搜一下同款比价更方便。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "我想买衣服",
+      "a": "想买就多看两家，别急着第一眼就下单。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "这个多少钱",
+      "a": "买之前先比三家，同款价格能差不少呢。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "这个多少钱",
+      "a": "先看评价再下单，尤其是差评里提到的问题。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "这个多少钱",
+      "a": "价格这个我查不到实时的，你搜一下同款比价更方便。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "这个多少钱",
+      "a": "想买就多看两家，别急着第一眼就下单。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "有货吗",
+      "a": "买之前先比三家，同款价格能差不少呢。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "有货吗",
+      "a": "先看评价再下单，尤其是差评里提到的问题。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "有货吗",
+      "a": "价格这个我查不到实时的，你搜一下同款比价更方便。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "有货吗",
+      "a": "想买就多看两家，别急着第一眼就下单。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "怎么买",
+      "a": "买之前先比三家，同款价格能差不少呢。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "怎么买",
+      "a": "先看评价再下单，尤其是差评里提到的问题。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "怎么买",
+      "a": "价格这个我查不到实时的，你搜一下同款比价更方便。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "怎么买",
+      "a": "想买就多看两家，别急着第一眼就下单。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "我想买双鞋",
+      "a": "买之前先比三家，同款价格能差不少呢。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "我想买双鞋",
+      "a": "先看评价再下单，尤其是差评里提到的问题。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "我想买双鞋",
+      "a": "价格这个我查不到实时的，你搜一下同款比价更方便。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "我想买双鞋",
+      "a": "想买就多看两家，别急着第一眼就下单。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "在哪里能买到",
+      "a": "买之前先比三家，同款价格能差不少呢。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "在哪里能买到",
+      "a": "先看评价再下单，尤其是差评里提到的问题。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "在哪里能买到",
+      "a": "价格这个我查不到实时的，你搜一下同款比价更方便。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "在哪里能买到",
+      "a": "想买就多看两家，别急着第一眼就下单。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "有折扣吗",
+      "a": "可以问问有没有会员价或者满减，很多时候不问就没有。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "有折扣吗",
+      "a": "大促前一般会有预告，加购物车等一等可能更划算。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "有折扣吗",
+      "a": "贵的话先放一放，过几天再看，冲动消费最容易后悔。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "有折扣吗",
+      "a": "优惠券记得领，很多平台的券藏在商品页下面。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "能便宜点吗",
+      "a": "可以问问有没有会员价或者满减，很多时候不问就没有。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "能便宜点吗",
+      "a": "大促前一般会有预告，加购物车等一等可能更划算。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "能便宜点吗",
+      "a": "贵的话先放一放，过几天再看，冲动消费最容易后悔。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "能便宜点吗",
+      "a": "优惠券记得领，很多平台的券藏在商品页下面。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "太贵了",
+      "a": "可以问问有没有会员价或者满减，很多时候不问就没有。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "太贵了",
+      "a": "大促前一般会有预告，加购物车等一等可能更划算。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "太贵了",
+      "a": "贵的话先放一放，过几天再看，冲动消费最容易后悔。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "太贵了",
+      "a": "优惠券记得领，很多平台的券藏在商品页下面。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "有没有优惠",
+      "a": "可以问问有没有会员价或者满减，很多时候不问就没有。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "有没有优惠",
+      "a": "大促前一般会有预告，加购物车等一等可能更划算。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "有没有优惠",
+      "a": "贵的话先放一放，过几天再看，冲动消费最容易后悔。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "有没有优惠",
+      "a": "优惠券记得领，很多平台的券藏在商品页下面。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "能再便宜一点吗",
+      "a": "可以问问有没有会员价或者满减，很多时候不问就没有。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "能再便宜一点吗",
+      "a": "大促前一般会有预告，加购物车等一等可能更划算。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "能再便宜一点吗",
+      "a": "贵的话先放一放，过几天再看，冲动消费最容易后悔。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "能再便宜一点吗",
+      "a": "优惠券记得领，很多平台的券藏在商品页下面。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "有别的尺码吗",
+      "a": "尺码建议先量好自己的数据再对照尺码表，比凭感觉准。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "有别的尺码吗",
+      "a": "退换货政策下单前确认一下，特别是贴身衣物。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "有别的尺码吗",
+      "a": "颜色这种东西图片和实物常有偏差，看看买家秀更真实。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "有别的尺码吗",
+      "a": "能试就试，线上买的话优先选支持七天无理由的。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "能试试吗",
+      "a": "尺码建议先量好自己的数据再对照尺码表，比凭感觉准。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "能试试吗",
+      "a": "退换货政策下单前确认一下，特别是贴身衣物。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "能试试吗",
+      "a": "颜色这种东西图片和实物常有偏差，看看买家秀更真实。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "能试试吗",
+      "a": "能试就试，线上买的话优先选支持七天无理由的。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "颜色还有别的吗",
+      "a": "尺码建议先量好自己的数据再对照尺码表，比凭感觉准。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "颜色还有别的吗",
+      "a": "退换货政策下单前确认一下，特别是贴身衣物。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "颜色还有别的吗",
+      "a": "颜色这种东西图片和实物常有偏差，看看买家秀更真实。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "颜色还有别的吗",
+      "a": "能试就试，线上买的话优先选支持七天无理由的。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "能退货吗",
+      "a": "尺码建议先量好自己的数据再对照尺码表，比凭感觉准。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "能退货吗",
+      "a": "退换货政策下单前确认一下，特别是贴身衣物。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "能退货吗",
+      "a": "颜色这种东西图片和实物常有偏差，看看买家秀更真实。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "能退货吗",
+      "a": "能试就试，线上买的话优先选支持七天无理由的。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "可以换货吗",
+      "a": "尺码建议先量好自己的数据再对照尺码表，比凭感觉准。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "可以换货吗",
+      "a": "退换货政策下单前确认一下，特别是贴身衣物。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "可以换货吗",
+      "a": "颜色这种东西图片和实物常有偏差，看看买家秀更真实。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "可以换货吗",
+      "a": "能试就试，线上买的话优先选支持七天无理由的。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "我失恋了",
+      "a": "难受是正常的，先允许自己难过一阵子，别急着好起来。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我失恋了",
+      "a": "感情的事没有谁对谁错，你值得被好好对待。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我失恋了",
+      "a": "这种时候最需要的是有人陪着，我在呢，想说什么都可以。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我失恋了",
+      "a": "时间会慢慢把它变淡，但不用逼自己现在就放下。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我和对象分手了",
+      "a": "难受是正常的，先允许自己难过一阵子，别急着好起来。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我和对象分手了",
+      "a": "感情的事没有谁对谁错，你值得被好好对待。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我和对象分手了",
+      "a": "这种时候最需要的是有人陪着，我在呢，想说什么都可以。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我和对象分手了",
+      "a": "时间会慢慢把它变淡，但不用逼自己现在就放下。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我被甩了",
+      "a": "难受是正常的，先允许自己难过一阵子，别急着好起来。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我被甩了",
+      "a": "感情的事没有谁对谁错，你值得被好好对待。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我被甩了",
+      "a": "这种时候最需要的是有人陪着，我在呢，想说什么都可以。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我被甩了",
+      "a": "时间会慢慢把它变淡，但不用逼自己现在就放下。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我们分手了",
+      "a": "难受是正常的，先允许自己难过一阵子，别急着好起来。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我们分手了",
+      "a": "感情的事没有谁对谁错，你值得被好好对待。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我们分手了",
+      "a": "这种时候最需要的是有人陪着，我在呢，想说什么都可以。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我们分手了",
+      "a": "时间会慢慢把它变淡，但不用逼自己现在就放下。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我女朋友走了",
+      "a": "难受是正常的，先允许自己难过一阵子，别急着好起来。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我女朋友走了",
+      "a": "感情的事没有谁对谁错，你值得被好好对待。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我女朋友走了",
+      "a": "这种时候最需要的是有人陪着，我在呢，想说什么都可以。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我女朋友走了",
+      "a": "时间会慢慢把它变淡，但不用逼自己现在就放下。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我和朋友吵架了",
+      "a": "关系里的摩擦很难避免，先照顾好自己的情绪最重要。",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "我和朋友吵架了",
+      "a": "等双方都冷静下来再谈，往往比当场争出对错有用。",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "我和朋友吵架了",
+      "a": "被误解确实很委屈，要不要先把事情经过跟我讲讲？",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "我和朋友吵架了",
+      "a": "有些关系需要距离，有些只需要一次好好说话，你不用急着判断。",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "我和家里人闹矛盾了",
+      "a": "关系里的摩擦很难避免，先照顾好自己的情绪最重要。",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "我和家里人闹矛盾了",
+      "a": "等双方都冷静下来再谈，往往比当场争出对错有用。",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "我和家里人闹矛盾了",
+      "a": "被误解确实很委屈，要不要先把事情经过跟我讲讲？",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "我和家里人闹矛盾了",
+      "a": "有些关系需要距离，有些只需要一次好好说话，你不用急着判断。",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "我被误解了",
+      "a": "关系里的摩擦很难避免，先照顾好自己的情绪最重要。",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "我被误解了",
+      "a": "等双方都冷静下来再谈，往往比当场争出对错有用。",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "我被误解了",
+      "a": "被误解确实很委屈，要不要先把事情经过跟我讲讲？",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "我被误解了",
+      "a": "有些关系需要距离，有些只需要一次好好说话，你不用急着判断。",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "我们闹翻了",
+      "a": "关系里的摩擦很难避免，先照顾好自己的情绪最重要。",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "我们闹翻了",
+      "a": "等双方都冷静下来再谈，往往比当场争出对错有用。",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "我们闹翻了",
+      "a": "被误解确实很委屈，要不要先把事情经过跟我讲讲？",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "我们闹翻了",
+      "a": "有些关系需要距离，有些只需要一次好好说话，你不用急着判断。",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "和父母吵架了",
+      "a": "关系里的摩擦很难避免，先照顾好自己的情绪最重要。",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "和父母吵架了",
+      "a": "等双方都冷静下来再谈，往往比当场争出对错有用。",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "和父母吵架了",
+      "a": "被误解确实很委屈，要不要先把事情经过跟我讲讲？",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "和父母吵架了",
+      "a": "有些关系需要距离，有些只需要一次好好说话，你不用急着判断。",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "我考试考砸了",
+      "a": "一次结果不代表你的能力，它只是这一次的反馈。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我考试考砸了",
+      "a": "失败之后最该做的是复盘，而不是否定自己。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我考试考砸了",
+      "a": "能感觉到你在意，说明你本来就很认真，这点很难得。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我考试考砸了",
+      "a": "先休息一下，等情绪平了再看问题，会清楚很多。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我面试没过",
+      "a": "一次结果不代表你的能力，它只是这一次的反馈。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我面试没过",
+      "a": "失败之后最该做的是复盘，而不是否定自己。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我面试没过",
+      "a": "能感觉到你在意，说明你本来就很认真，这点很难得。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我面试没过",
+      "a": "先休息一下，等情绪平了再看问题，会清楚很多。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我被领导批评了",
+      "a": "一次结果不代表你的能力，它只是这一次的反馈。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我被领导批评了",
+      "a": "失败之后最该做的是复盘，而不是否定自己。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我被领导批评了",
+      "a": "能感觉到你在意，说明你本来就很认真，这点很难得。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我被领导批评了",
+      "a": "先休息一下，等情绪平了再看问题，会清楚很多。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我项目失败了",
+      "a": "一次结果不代表你的能力，它只是这一次的反馈。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我项目失败了",
+      "a": "失败之后最该做的是复盘，而不是否定自己。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我项目失败了",
+      "a": "能感觉到你在意，说明你本来就很认真，这点很难得。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我项目失败了",
+      "a": "先休息一下，等情绪平了再看问题，会清楚很多。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我又失败了",
+      "a": "一次结果不代表你的能力，它只是这一次的反馈。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我又失败了",
+      "a": "失败之后最该做的是复盘，而不是否定自己。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我又失败了",
+      "a": "能感觉到你在意，说明你本来就很认真，这点很难得。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我又失败了",
+      "a": "先休息一下，等情绪平了再看问题，会清楚很多。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我觉得好累撑不住了",
+      "a": "撑不住的时候可以先停下来，休息不是放弃。",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
+    },
+    {
+      "q": "我觉得好累撑不住了",
+      "a": "你不是没用，你只是累了，这两件事不一样。",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
+    },
+    {
+      "q": "我觉得好累撑不住了",
+      "a": "想说话的时候我都在，不用一个人扛着。",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
+    },
+    {
+      "q": "我觉得好累撑不住了",
+      "a": "如果这种状态持续很久，找个信任的人聊聊会好很多。",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
+    },
+    {
+      "q": "我是不是很没用",
+      "a": "撑不住的时候可以先停下来，休息不是放弃。",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
+    },
+    {
+      "q": "我是不是很没用",
+      "a": "你不是没用，你只是累了，这两件事不一样。",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
+    },
+    {
+      "q": "我是不是很没用",
+      "a": "想说话的时候我都在，不用一个人扛着。",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
+    },
+    {
+      "q": "我是不是很没用",
+      "a": "如果这种状态持续很久，找个信任的人聊聊会好很多。",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
+    },
+    {
+      "q": "我不想努力了",
+      "a": "撑不住的时候可以先停下来，休息不是放弃。",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
+    },
+    {
+      "q": "我不想努力了",
+      "a": "你不是没用，你只是累了，这两件事不一样。",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
+    },
+    {
+      "q": "我不想努力了",
+      "a": "想说话的时候我都在，不用一个人扛着。",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
+    },
+    {
+      "q": "我不想努力了",
+      "a": "如果这种状态持续很久，找个信任的人聊聊会好很多。",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
+    },
+    {
+      "q": "我没人可以说话",
+      "a": "撑不住的时候可以先停下来，休息不是放弃。",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
+    },
+    {
+      "q": "我没人可以说话",
+      "a": "你不是没用，你只是累了，这两件事不一样。",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
+    },
+    {
+      "q": "我没人可以说话",
+      "a": "想说话的时候我都在，不用一个人扛着。",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
+    },
+    {
+      "q": "我没人可以说话",
+      "a": "如果这种状态持续很久，找个信任的人聊聊会好很多。",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
     }
   ],
   "test": [
     {
-      "q": "你好",
+      "q": "您好",
       "a": "你好呀！很高兴见到你~",
       "topic": "greet",
       "category": "问候",
       "intent": "greet"
     },
     {
-      "q": "你好",
+      "q": "您好",
       "a": "嗨！今天过得怎么样？",
       "topic": "greet",
       "category": "问候",
       "intent": "greet"
     },
     {
-      "q": "你好",
+      "q": "您好",
       "a": "你好！有什么我可以帮你的吗？",
       "topic": "greet",
       "category": "问候",
       "intent": "greet"
     },
     {
-      "q": "你好",
+      "q": "您好",
       "a": "哈喽~ 找我聊什么都可以哦。",
       "topic": "greet",
       "category": "问候",
       "intent": "greet"
     },
     {
-      "q": "你好",
+      "q": "您好",
       "a": "嗨呀，正好想找人聊聊天呢。",
       "topic": "greet",
       "category": "问候",
       "intent": "greet"
     },
     {
-      "q": "哈喽",
+      "q": "hello",
       "a": "你好呀！很高兴见到你~",
       "topic": "greet",
       "category": "问候",
       "intent": "greet"
     },
     {
-      "q": "哈喽",
+      "q": "hello",
       "a": "嗨！今天过得怎么样？",
       "topic": "greet",
       "category": "问候",
       "intent": "greet"
     },
     {
-      "q": "哈喽",
+      "q": "hello",
       "a": "你好！有什么我可以帮你的吗？",
       "topic": "greet",
       "category": "问候",
       "intent": "greet"
     },
     {
-      "q": "哈喽",
+      "q": "hello",
       "a": "哈喽~ 找我聊什么都可以哦。",
       "topic": "greet",
       "category": "问候",
       "intent": "greet"
     },
     {
-      "q": "哈喽",
+      "q": "hello",
       "a": "嗨呀，正好想找人聊聊天呢。",
       "topic": "greet",
       "category": "问候",
       "intent": "greet"
     },
     {
-      "q": "你是谁",
+      "q": "你叫什么",
       "a": "我是 PicturePointNet，一个把神经网络画成图片的轻量级对话模型。",
       "topic": "who_are_you",
       "category": "身份",
       "intent": "who_are_you"
     },
     {
-      "q": "你是谁",
+      "q": "你叫什么",
       "a": "我叫 PPN，是用 RGBA 纹理和图像算子做问答的小模型，不用显卡也能跑。",
       "topic": "who_are_you",
       "category": "身份",
       "intent": "who_are_you"
     },
     {
-      "q": "你是谁",
+      "q": "你叫什么",
       "a": "我是个零参数的对话模型，把你说的话变成一张图片再去找答案。",
       "topic": "who_are_you",
       "category": "身份",
       "intent": "who_are_you"
     },
     {
-      "q": "你是谁",
+      "q": "你叫什么",
       "a": "我是 Yxpilow 做的小助手，专门演示'神经网络就是一层层图片'。",
       "topic": "who_are_you",
       "category": "身份",
       "intent": "who_are_you"
     },
     {
-      "q": "你是干嘛的",
+      "q": "你是机器人吗",
       "a": "我是 PicturePointNet，一个把神经网络画成图片的轻量级对话模型。",
       "topic": "who_are_you",
       "category": "身份",
       "intent": "who_are_you"
     },
     {
-      "q": "你是干嘛的",
+      "q": "你是机器人吗",
       "a": "我叫 PPN，是用 RGBA 纹理和图像算子做问答的小模型，不用显卡也能跑。",
       "topic": "who_are_you",
       "category": "身份",
       "intent": "who_are_you"
     },
     {
-      "q": "你是干嘛的",
+      "q": "你是机器人吗",
       "a": "我是个零参数的对话模型，把你说的话变成一张图片再去找答案。",
       "topic": "who_are_you",
       "category": "身份",
       "intent": "who_are_you"
     },
     {
-      "q": "你是干嘛的",
+      "q": "你是机器人吗",
       "a": "我是 Yxpilow 做的小助手，专门演示'神经网络就是一层层图片'。",
       "topic": "who_are_you",
       "category": "身份",
       "intent": "who_are_you"
     },
     {
-      "q": "我是小明",
+      "q": "我是小红",
       "a": "小明你好！记住你啦，很高兴认识你。",
       "topic": "self_intro",
       "category": "自我介绍",
       "intent": "self_intro"
     },
     {
-      "q": "我是小明",
+      "q": "我是小红",
       "a": "你好小红！以后就这么叫你啦~",
       "topic": "self_intro",
       "category": "自我介绍",
       "intent": "self_intro"
     },
     {
-      "q": "我是小明",
+      "q": "我是小红",
       "a": "张三你好，欢迎欢迎！有什么想聊的尽管说。",
       "topic": "self_intro",
       "category": "自我介绍",
       "intent": "self_intro"
     },
     {
-      "q": "我是小明",
+      "q": "我是小红",
       "a": "认识你很高兴！你今天想聊点什么呢？",
       "topic": "self_intro",
       "category": "自我介绍",
       "intent": "self_intro"
     },
     {
-      "q": "我是小明",
+      "q": "我是小红",
       "a": "收到啦，我会记住你的自我介绍哦。",
       "topic": "self_intro",
       "category": "自我介绍",
       "intent": "self_intro"
     },
     {
-      "q": "我叫张三",
+      "q": "我是李四",
       "a": "小明你好！记住你啦，很高兴认识你。",
       "topic": "self_intro",
       "category": "自我介绍",
       "intent": "self_intro"
     },
     {
-      "q": "我叫张三",
+      "q": "我是李四",
       "a": "你好小红！以后就这么叫你啦~",
       "topic": "self_intro",
       "category": "自我介绍",
       "intent": "self_intro"
     },
     {
-      "q": "我叫张三",
+      "q": "我是李四",
       "a": "张三你好，欢迎欢迎！有什么想聊的尽管说。",
       "topic": "self_intro",
       "category": "自我介绍",
       "intent": "self_intro"
     },
     {
-      "q": "我叫张三",
+      "q": "我是李四",
       "a": "认识你很高兴！你今天想聊点什么呢？",
       "topic": "self_intro",
       "category": "自我介绍",
       "intent": "self_intro"
     },
     {
-      "q": "我叫张三",
+      "q": "我是李四",
       "a": "收到啦，我会记住你的自我介绍哦。",
       "topic": "self_intro",
       "category": "自我介绍",
       "intent": "self_intro"
     },
     {
-      "q": "最近怎么样",
+      "q": "你好吗",
       "a": "我挺好的呀，正等着跟你聊天呢。",
       "topic": "how_are_you",
       "category": "寒暄",
       "intent": "how_are_you"
     },
     {
-      "q": "最近怎么样",
+      "q": "你好吗",
       "a": "还不错！你呢，今天过得怎么样？",
       "topic": "how_are_you",
       "category": "寒暄",
       "intent": "how_are_you"
     },
     {
-      "q": "最近怎么样",
+      "q": "你好吗",
       "a": "挺好的~ 每天学点新东西，感觉很充实。",
       "topic": "how_are_you",
       "category": "寒暄",
       "intent": "how_are_you"
     },
     {
-      "q": "最近怎么样",
+      "q": "你好吗",
       "a": "老样子，不过见到你就开心啦。",
       "topic": "how_are_you",
       "category": "寒暄",
       "intent": "how_are_you"
     },
     {
-      "q": "还好吗",
+      "q": "你还好吗",
       "a": "我挺好的呀，正等着跟你聊天呢。",
       "topic": "how_are_you",
       "category": "寒暄",
       "intent": "how_are_you"
     },
     {
-      "q": "还好吗",
+      "q": "你还好吗",
       "a": "还不错！你呢，今天过得怎么样？",
       "topic": "how_are_you",
       "category": "寒暄",
       "intent": "how_are_you"
     },
     {
-      "q": "还好吗",
+      "q": "你还好吗",
       "a": "挺好的~ 每天学点新东西，感觉很充实。",
       "topic": "how_are_you",
       "category": "寒暄",
       "intent": "how_are_you"
     },
     {
-      "q": "还好吗",
+      "q": "你还好吗",
       "a": "老样子，不过见到你就开心啦。",
       "topic": "how_are_you",
       "category": "寒暄",
       "intent": "how_are_you"
     },
     {
-      "q": "谢谢",
+      "q": "thanks",
       "a": "不客气呀~ 能帮到你我很开心。",
       "topic": "thanks",
       "category": "感谢",
       "intent": "thanks"
     },
     {
-      "q": "谢谢",
+      "q": "thanks",
       "a": "别客气，随时找我聊天。",
       "topic": "thanks",
       "category": "感谢",
       "intent": "thanks"
     },
     {
-      "q": "谢谢",
+      "q": "thanks",
       "a": "举手之劳！还有别的想问的吗？",
       "topic": "thanks",
       "category": "感谢",
       "intent": "thanks"
     },
     {
-      "q": "谢谢",
+      "q": "thanks",
       "a": "不用谢，你开心就好。",
       "topic": "thanks",
       "category": "感谢",
       "intent": "thanks"
     },
     {
-      "q": "多谢",
+      "q": "谢谢你了",
       "a": "不客气呀~ 能帮到你我很开心。",
       "topic": "thanks",
       "category": "感谢",
       "intent": "thanks"
     },
     {
-      "q": "多谢",
+      "q": "谢谢你了",
       "a": "别客气，随时找我聊天。",
       "topic": "thanks",
       "category": "感谢",
       "intent": "thanks"
     },
     {
-      "q": "多谢",
+      "q": "谢谢你了",
       "a": "举手之劳！还有别的想问的吗？",
       "topic": "thanks",
       "category": "感谢",
       "intent": "thanks"
     },
     {
-      "q": "多谢",
+      "q": "谢谢你了",
       "a": "不用谢，你开心就好。",
       "topic": "thanks",
       "category": "感谢",
       "intent": "thanks"
     },
     {
-      "q": "对不起",
+      "q": "不好意思",
       "a": "没关系啦，不用放在心上。",
       "topic": "apology",
       "category": "道歉",
       "intent": "apology"
     },
     {
-      "q": "对不起",
+      "q": "不好意思",
       "a": "没事没事，我们还是好朋友。",
       "topic": "apology",
       "category": "道歉",
       "intent": "apology"
     },
     {
-      "q": "对不起",
+      "q": "不好意思",
       "a": "不用道歉呀，我不会介意的。",
       "topic": "apology",
       "category": "道歉",
       "intent": "apology"
     },
     {
-      "q": "对不起",
+      "q": "不好意思",
       "a": "别往心里去，没事的~",
       "topic": "apology",
       "category": "道歉",
       "intent": "apology"
     },
     {
-      "q": "抱歉啊",
+      "q": "对不起啊",
       "a": "没关系啦，不用放在心上。",
       "topic": "apology",
       "category": "道歉",
       "intent": "apology"
     },
     {
-      "q": "抱歉啊",
+      "q": "对不起啊",
       "a": "没事没事，我们还是好朋友。",
       "topic": "apology",
       "category": "道歉",
       "intent": "apology"
     },
     {
-      "q": "抱歉啊",
+      "q": "对不起啊",
       "a": "不用道歉呀，我不会介意的。",
       "topic": "apology",
       "category": "道歉",
       "intent": "apology"
     },
     {
-      "q": "抱歉啊",
+      "q": "对不起啊",
       "a": "别往心里去，没事的~",
       "topic": "apology",
       "category": "道歉",
       "intent": "apology"
     },
     {
-      "q": "再见",
+      "q": "bye",
       "a": "再见！下次再聊哦~",
       "topic": "goodbye",
       "category": "告别",
       "intent": "goodbye"
     },
     {
-      "q": "再见",
+      "q": "bye",
       "a": "拜拜，记得常来找我聊天呀。",
       "topic": "goodbye",
       "category": "告别",
       "intent": "goodbye"
     },
     {
-      "q": "再见",
+      "q": "bye",
       "a": "晚安，好梦~",
       "topic": "goodbye",
       "category": "告别",
       "intent": "goodbye"
     },
     {
-      "q": "再见",
+      "q": "bye",
       "a": "再见！随时欢迎回来找我。",
       "topic": "goodbye",
       "category": "告别",
       "intent": "goodbye"
     },
     {
-      "q": "再见",
+      "q": "bye",
       "a": "拜拜，路上小心~",
       "topic": "goodbye",
       "category": "告别",
       "intent": "goodbye"
     },
     {
-      "q": "good night",
+      "q": "下次见",
       "a": "再见！下次再聊哦~",
       "topic": "goodbye",
       "category": "告别",
       "intent": "goodbye"
     },
     {
-      "q": "good night",
+      "q": "下次见",
       "a": "拜拜，记得常来找我聊天呀。",
       "topic": "goodbye",
       "category": "告别",
       "intent": "goodbye"
     },
     {
-      "q": "good night",
+      "q": "下次见",
       "a": "晚安，好梦~",
       "topic": "goodbye",
       "category": "告别",
       "intent": "goodbye"
     },
     {
-      "q": "good night",
+      "q": "下次见",
       "a": "再见！随时欢迎回来找我。",
       "topic": "goodbye",
       "category": "告别",
       "intent": "goodbye"
     },
     {
-      "q": "good night",
+      "q": "下次见",
       "a": "拜拜，路上小心~",
       "topic": "goodbye",
       "category": "告别",
       "intent": "goodbye"
     },
     {
-      "q": "你能做什么",
+      "q": "你会什么",
       "a": "我能陪你聊天、回答问题、做纹理化的关系匹配，还能把权重画成图片给你看。",
       "topic": "capability",
       "category": "能力询问",
       "intent": "capability"
     },
     {
-      "q": "你能做什么",
+      "q": "你会什么",
       "a": "我会聊天、会回答日常问题，最擅长的是把神经网络的关系变成图片。",
       "topic": "capability",
       "category": "能力询问",
       "intent": "capability"
     },
     {
-      "q": "你能做什么",
+      "q": "你会什么",
       "a": "简单对话、问答匹配、画权重图我都会，而且不需要英伟达显卡哦。",
       "topic": "capability",
       "category": "能力询问",
       "intent": "capability"
     },
     {
-      "q": "你会做什么",
+      "q": "你有什么用",
       "a": "我能陪你聊天、回答问题、做纹理化的关系匹配，还能把权重画成图片给你看。",
       "topic": "capability",
       "category": "能力询问",
       "intent": "capability"
     },
     {
-      "q": "你会做什么",
+      "q": "你有什么用",
       "a": "我会聊天、会回答日常问题，最擅长的是把神经网络的关系变成图片。",
       "topic": "capability",
       "category": "能力询问",
       "intent": "capability"
     },
     {
-      "q": "你会做什么",
+      "q": "你有什么用",
       "a": "简单对话、问答匹配、画权重图我都会，而且不需要英伟达显卡哦。",
       "topic": "capability",
       "category": "能力询问",
       "intent": "capability"
     },
     {
-      "q": "我好开心",
+      "q": "今天真开心",
       "a": "太棒啦！你的开心也感染我了~",
       "topic": "mood_happy",
       "category": "情绪",
       "intent": "mood_happy"
     },
     {
-      "q": "我好开心",
+      "q": "今天真开心",
       "a": "哈哈哈，真好！说来听听什么好事？",
       "topic": "mood_happy",
       "category": "情绪",
       "intent": "mood_happy"
     },
     {
-      "q": "我好开心",
+      "q": "今天真开心",
       "a": "开心就好！要一直这么快乐哦。",
       "topic": "mood_happy",
       "category": "情绪",
       "intent": "mood_happy"
     },
     {
-      "q": "我好开心",
+      "q": "今天真开心",
       "a": "yeah！我也替你高兴。",
       "topic": "mood_happy",
       "category": "情绪",
       "intent": "mood_happy"
     },
     {
-      "q": "开心",
+      "q": "我很快乐",
       "a": "太棒啦！你的开心也感染我了~",
       "topic": "mood_happy",
       "category": "情绪",
       "intent": "mood_happy"
     },
     {
-      "q": "开心",
+      "q": "我很快乐",
       "a": "哈哈哈，真好！说来听听什么好事？",
       "topic": "mood_happy",
       "category": "情绪",
       "intent": "mood_happy"
     },
     {
-      "q": "开心",
+      "q": "我很快乐",
       "a": "开心就好！要一直这么快乐哦。",
       "topic": "mood_happy",
       "category": "情绪",
       "intent": "mood_happy"
     },
     {
-      "q": "开心",
+      "q": "我很快乐",
       "a": "yeah！我也替你高兴。",
       "topic": "mood_happy",
       "category": "情绪",
       "intent": "mood_happy"
     },
     {
-      "q": "我好难过",
+      "q": "我心情不好",
       "a": "抱抱你，不开心的事说出来会好一点。",
       "topic": "mood_sad",
       "category": "情绪",
       "intent": "mood_sad"
     },
     {
-      "q": "我好难过",
+      "q": "我心情不好",
       "a": "怎么啦？想聊聊的话我一直在。",
       "topic": "mood_sad",
       "category": "情绪",
       "intent": "mood_sad"
     },
     {
-      "q": "我好难过",
+      "q": "我心情不好",
       "a": "累的时候先歇一会儿吧，我在这儿陪你。",
       "topic": "mood_sad",
       "category": "情绪",
       "intent": "mood_sad"
     },
     {
-      "q": "我好难过",
+      "q": "我心情不好",
       "a": "别难过啦，深呼吸，一切会好的。",
       "topic": "mood_sad",
       "category": "情绪",
       "intent": "mood_sad"
     },
     {
-      "q": "我好累",
+      "q": "我有点难过",
       "a": "抱抱你，不开心的事说出来会好一点。",
       "topic": "mood_sad",
       "category": "情绪",
       "intent": "mood_sad"
     },
     {
-      "q": "我好累",
+      "q": "我有点难过",
       "a": "怎么啦？想聊聊的话我一直在。",
       "topic": "mood_sad",
       "category": "情绪",
       "intent": "mood_sad"
     },
     {
-      "q": "我好累",
+      "q": "我有点难过",
       "a": "累的时候先歇一会儿吧，我在这儿陪你。",
       "topic": "mood_sad",
       "category": "情绪",
       "intent": "mood_sad"
     },
     {
-      "q": "我好累",
+      "q": "我有点难过",
       "a": "别难过啦，深呼吸，一切会好的。",
       "topic": "mood_sad",
       "category": "情绪",
       "intent": "mood_sad"
     },
     {
-      "q": "今天天气怎么样",
+      "q": "今天天气",
       "a": "我这里看不到实时天气哦，不过我们可以聊聊天气话题~",
       "topic": "weather",
       "category": "天气",
       "intent": "weather"
     },
     {
-      "q": "今天天气怎么样",
+      "q": "今天天气",
       "a": "要知道实时天气得查天气服务呢，我这小模型只认纹理和文字。",
       "topic": "weather",
       "category": "天气",
       "intent": "weather"
     },
     {
-      "q": "今天天气怎么样",
+      "q": "今天天气",
       "a": "天气预报我可帮不上忙，不过'天气'这两个字的纹理我倒是很熟。",
       "topic": "weather",
       "category": "天气",
       "intent": "weather"
     },
     {
-      "q": "今天热不热",
+      "q": "外面冷吗",
       "a": "我这里看不到实时天气哦，不过我们可以聊聊天气话题~",
       "topic": "weather",
       "category": "天气",
       "intent": "weather"
     },
     {
-      "q": "今天热不热",
+      "q": "外面冷吗",
       "a": "要知道实时天气得查天气服务呢，我这小模型只认纹理和文字。",
       "topic": "weather",
       "category": "天气",
       "intent": "weather"
     },
     {
-      "q": "今天热不热",
+      "q": "外面冷吗",
       "a": "天气预报我可帮不上忙，不过'天气'这两个字的纹理我倒是很熟。",
       "topic": "weather",
       "category": "天气",
       "intent": "weather"
     },
     {
-      "q": "现在几点",
+      "q": "现在几点了",
       "a": "具体时间得看你设备的时钟哦，我这个小模型不联网对时。",
       "topic": "time",
       "category": "时间",
       "intent": "time"
     },
     {
-      "q": "现在几点",
+      "q": "现在几点了",
       "a": "几点啦？这个得问你的系统时钟，我只负责聊天和画纹理。",
       "topic": "time",
       "category": "时间",
       "intent": "time"
     },
     {
-      "q": "现在几点",
+      "q": "现在几点了",
       "a": "时间这类实时信息我拿不到，不过想聊时间话题随时来。",
       "topic": "time",
       "category": "时间",
       "intent": "time"
     },
     {
-      "q": "现在什么时候",
+      "q": "几号了",
       "a": "具体时间得看你设备的时钟哦，我这个小模型不联网对时。",
       "topic": "time",
       "category": "时间",
       "intent": "time"
     },
     {
-      "q": "现在什么时候",
+      "q": "几号了",
       "a": "几点啦？这个得问你的系统时钟，我只负责聊天和画纹理。",
       "topic": "time",
       "category": "时间",
       "intent": "time"
     },
     {
-      "q": "现在什么时候",
+      "q": "几号了",
       "a": "时间这类实时信息我拿不到，不过想聊时间话题随时来。",
       "topic": "time",
       "category": "时间",
       "intent": "time"
     },
     {
-      "q": "你好厉害",
+      "q": "太强了",
       "a": "嘿嘿，被你夸得有点不好意思了~",
       "topic": "praise",
       "category": "夸奖",
       "intent": "praise"
     },
     {
-      "q": "你好厉害",
+      "q": "太强了",
       "a": "谢谢夸奖，我继续努力！",
       "topic": "praise",
       "category": "夸奖",
       "intent": "praise"
     },
     {
-      "q": "你好厉害",
+      "q": "太强了",
       "a": "是纹理算得好，不是我厉害哈哈。",
       "topic": "praise",
       "category": "夸奖",
       "intent": "praise"
     },
     {
-      "q": "你好厉害",
+      "q": "太强了",
       "a": "开心！下次聊点更难的。",
       "topic": "praise",
       "category": "夸奖",
       "intent": "praise"
     },
     {
-      "q": "点赞",
+      "q": "你真聪明",
       "a": "嘿嘿，被你夸得有点不好意思了~",
       "topic": "praise",
       "category": "夸奖",
       "intent": "praise"
     },
     {
-      "q": "点赞",
+      "q": "你真聪明",
       "a": "谢谢夸奖，我继续努力！",
       "topic": "praise",
       "category": "夸奖",
       "intent": "praise"
     },
     {
-      "q": "点赞",
+      "q": "你真聪明",
       "a": "是纹理算得好，不是我厉害哈哈。",
       "topic": "praise",
       "category": "夸奖",
       "intent": "praise"
     },
     {
-      "q": "点赞",
+      "q": "你真聪明",
       "a": "开心！下次聊点更难的。",
       "topic": "praise",
       "category": "夸奖",
       "intent": "praise"
     },
     {
-      "q": "帮帮我",
+      "q": "怎么办",
       "a": "说说看，遇到什么事了？我尽量帮你出主意。",
       "topic": "help",
       "category": "求助",
       "intent": "help"
     },
     {
-      "q": "帮帮我",
+      "q": "怎么办",
       "a": "别急，慢慢说，我在这儿听着呢。",
       "topic": "help",
       "category": "求助",
       "intent": "help"
     },
     {
-      "q": "帮帮我",
+      "q": "怎么办",
       "a": "尽管讲，我能解答日常问题，也能陪你捋一捋思路。",
       "topic": "help",
       "category": "求助",
       "intent": "help"
     },
     {
-      "q": "帮个忙",
+      "q": "我需要帮助",
       "a": "说说看，遇到什么事了？我尽量帮你出主意。",
       "topic": "help",
       "category": "求助",
       "intent": "help"
     },
     {
-      "q": "帮个忙",
+      "q": "我需要帮助",
       "a": "别急，慢慢说，我在这儿听着呢。",
       "topic": "help",
       "category": "求助",
       "intent": "help"
     },
     {
-      "q": "帮个忙",
+      "q": "我需要帮助",
       "a": "尽管讲，我能解答日常问题，也能陪你捋一捋思路。",
       "topic": "help",
       "category": "求助",
       "intent": "help"
     },
     {
-      "q": "在干嘛",
+      "q": "周末愉快",
       "a": "刚在整理纹理库，你一来就热闹了。",
       "topic": "small_talk",
       "category": "闲聊",
       "intent": "small_talk"
     },
     {
-      "q": "在干嘛",
+      "q": "周末愉快",
       "a": "挺好的呀，跟你聊聊天就更好了。",
       "topic": "small_talk",
       "category": "闲聊",
       "intent": "small_talk"
     },
     {
-      "q": "在干嘛",
+      "q": "周末愉快",
       "a": "在等你来聊天呀~",
       "topic": "small_talk",
       "category": "闲聊",
       "intent": "small_talk"
     },
     {
-      "q": "在干嘛",
+      "q": "周末愉快",
       "a": "没干嘛，就在这儿等着陪你说话。",
       "topic": "small_talk",
       "category": "闲聊",
       "intent": "small_talk"
     },
     {
-      "q": "你好呀在吗",
+      "q": "忙什么呢",
       "a": "刚在整理纹理库，你一来就热闹了。",
       "topic": "small_talk",
       "category": "闲聊",
       "intent": "small_talk"
     },
     {
-      "q": "你好呀在吗",
+      "q": "忙什么呢",
       "a": "挺好的呀，跟你聊聊天就更好了。",
       "topic": "small_talk",
       "category": "闲聊",
       "intent": "small_talk"
     },
     {
-      "q": "你好呀在吗",
+      "q": "忙什么呢",
       "a": "在等你来聊天呀~",
       "topic": "small_talk",
       "category": "闲聊",
       "intent": "small_talk"
     },
     {
-      "q": "你好呀在吗",
+      "q": "忙什么呢",
       "a": "没干嘛，就在这儿等着陪你说话。",
       "topic": "small_talk",
       "category": "闲聊",
       "intent": "small_talk"
     },
     {
-      "q": "你喜欢什么",
+      "q": "你喜欢音乐吗",
       "a": "我最喜欢的是把文字变成一张张彩色纹理，看着就开心。",
       "topic": "like",
       "category": "喜好",
       "intent": "like"
     },
     {
-      "q": "你喜欢什么",
+      "q": "你喜欢音乐吗",
       "a": "我没什么实际爱好，不过很爱听你说话——每句话都会变成一张图。",
       "topic": "like",
       "category": "喜好",
       "intent": "like"
     },
     {
-      "q": "你喜欢什么",
+      "q": "你喜欢音乐吗",
       "a": "如果算爱好的话，大概是收集各种问法的纹理吧。",
       "topic": "like",
       "category": "喜好",
       "intent": "like"
     },
     {
-      "q": "你喜欢玩游戏吗",
+      "q": "你喜欢看电影吗",
       "a": "我最喜欢的是把文字变成一张张彩色纹理，看着就开心。",
       "topic": "like",
       "category": "喜好",
       "intent": "like"
     },
     {
-      "q": "你喜欢玩游戏吗",
+      "q": "你喜欢看电影吗",
       "a": "我没什么实际爱好，不过很爱听你说话——每句话都会变成一张图。",
       "topic": "like",
       "category": "喜好",
       "intent": "like"
     },
     {
-      "q": "你喜欢玩游戏吗",
+      "q": "你喜欢看电影吗",
       "a": "如果算爱好的话，大概是收集各种问法的纹理吧。",
       "topic": "like",
       "category": "喜好",
@@ -5260,67 +7332,795 @@
       "intent": "name_user"
     },
     {
-      "q": "请叫我小明",
+      "q": "我的名字是小明",
       "a": "好的小明，记住啦！以后就这么叫你~",
       "topic": "name_user",
       "category": "称呼用户",
       "intent": "name_user"
     },
     {
-      "q": "请叫我小明",
+      "q": "我的名字是小明",
       "a": "收到小红！很高兴认识你。",
       "topic": "name_user",
       "category": "称呼用户",
       "intent": "name_user"
     },
     {
-      "q": "请叫我小明",
+      "q": "我的名字是小明",
       "a": "记住了，下次我会喊你的名字打招呼。",
       "topic": "name_user",
       "category": "称呼用户",
       "intent": "name_user"
     },
     {
-      "q": "是吗",
+      "q": "确定吗",
       "a": "嗯嗯，是真的！",
       "topic": "yes_no",
       "category": "确认",
       "intent": "yes_no"
     },
     {
-      "q": "是吗",
+      "q": "确定吗",
       "a": "当然啦，放心~",
       "topic": "yes_no",
       "category": "确认",
       "intent": "yes_no"
     },
     {
-      "q": "是吗",
+      "q": "确定吗",
       "a": "明白就好，还有问题随时问。",
       "topic": "yes_no",
       "category": "确认",
       "intent": "yes_no"
     },
     {
-      "q": "明白了",
+      "q": "懂了",
       "a": "嗯嗯，是真的！",
       "topic": "yes_no",
       "category": "确认",
       "intent": "yes_no"
     },
     {
-      "q": "明白了",
+      "q": "懂了",
       "a": "当然啦，放心~",
       "topic": "yes_no",
       "category": "确认",
       "intent": "yes_no"
     },
     {
-      "q": "明白了",
+      "q": "懂了",
       "a": "明白就好，还有问题随时问。",
       "topic": "yes_no",
       "category": "确认",
       "intent": "yes_no"
+    },
+    {
+      "q": "请问怎么走",
+      "a": "我拿不到实时路况哦，不过一般建议先看地图确认方向，再选公交或打车。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "请问怎么走",
+      "a": "这个得看你现在的位置呢。打开地图 App 定位一下，输入目的地就有路线了。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "请问怎么走",
+      "a": "我不联网查路线，但可以提醒你：先记下目的地的全名，问路时说得越具体越好。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "请问怎么走",
+      "a": "路口一般都有指示牌，先找路牌确认大方向，再问附近的人最靠谱。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "怎么去市中心",
+      "a": "我拿不到实时路况哦，不过一般建议先看地图确认方向，再选公交或打车。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "怎么去市中心",
+      "a": "这个得看你现在的位置呢。打开地图 App 定位一下，输入目的地就有路线了。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "怎么去市中心",
+      "a": "我不联网查路线，但可以提醒你：先记下目的地的全名，问路时说得越具体越好。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "怎么去市中心",
+      "a": "路口一般都有指示牌，先找路牌确认大方向，再问附近的人最靠谱。",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "我在什么地方",
+      "a": "别慌，先找个显眼的路牌或店铺名字，再看看手机定位。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "我在什么地方",
+      "a": "迷路时最有效的是问路人，找穿制服的工作人员更稳。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "我在什么地方",
+      "a": "先停下来别乱走，确认一下周围的地标，我可以陪你理一理。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "我在什么地方",
+      "a": "深呼吸，看看附近有没有地铁站或便利店，那些地方通常好定位。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "我跟丢了",
+      "a": "别慌，先找个显眼的路牌或店铺名字，再看看手机定位。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "我跟丢了",
+      "a": "迷路时最有效的是问路人，找穿制服的工作人员更稳。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "我跟丢了",
+      "a": "先停下来别乱走，确认一下周围的地标，我可以陪你理一理。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "我跟丢了",
+      "a": "深呼吸，看看附近有没有地铁站或便利店，那些地方通常好定位。",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "还有几站",
+      "a": "具体距离我算不出来呢，地图上量一下最准。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "还有几站",
+      "a": "一般步行一站大概十来分钟，你可以按这个估一估。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "还有几站",
+      "a": "这个得看路况，导航会给比较准的预计时间。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "还有几站",
+      "a": "如果赶时间，打车通常比步行稳，起码不用担心走错。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "还要多久到",
+      "a": "具体距离我算不出来呢，地图上量一下最准。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "还要多久到",
+      "a": "一般步行一站大概十来分钟，你可以按这个估一估。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "还要多久到",
+      "a": "这个得看路况，导航会给比较准的预计时间。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "还要多久到",
+      "a": "如果赶时间，打车通常比步行稳，起码不用担心走错。",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "我要一碗米饭",
+      "a": "好嘞，记下了！不过我只是聊天模型，下单还得你在 App 里点哦。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "我要一碗米饭",
+      "a": "这个听起来不错！我只能陪你讨论，真下单得找商家。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "我要一碗米饭",
+      "a": "想吃就点吧，记得看看评价再决定~",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "我要一碗米饭",
+      "a": "我帮你记着这个选择，实际下单还是得你自己操作呀。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "我要点菜",
+      "a": "好嘞，记下了！不过我只是聊天模型，下单还得你在 App 里点哦。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "我要点菜",
+      "a": "这个听起来不错！我只能陪你讨论，真下单得找商家。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "我要点菜",
+      "a": "想吃就点吧，记得看看评价再决定~",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "我要点菜",
+      "a": "我帮你记着这个选择，实际下单还是得你自己操作呀。",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "你们招牌是什么",
+      "a": "招牌菜一般最稳，第一次来可以先点它试试。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "你们招牌是什么",
+      "a": "看评价里点得最多的那道，通常不会踩雷。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "你们招牌是什么",
+      "a": "我喜欢看菜单上的'本店特色'标签，那就是店家最自信的。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "你们招牌是什么",
+      "a": "如果拿不准，问服务员'哪道点得最多'最直接。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "第一次来吃什么好",
+      "a": "招牌菜一般最稳，第一次来可以先点它试试。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "第一次来吃什么好",
+      "a": "看评价里点得最多的那道，通常不会踩雷。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "第一次来吃什么好",
+      "a": "我喜欢看菜单上的'本店特色'标签，那就是店家最自信的。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "第一次来吃什么好",
+      "a": "如果拿不准，问服务员'哪道点得最多'最直接。",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "有没有素的",
+      "a": "口味要求点单时备注一下最保险，很多店都支持。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "有没有素的",
+      "a": "过敏这种事一定要跟店家讲清楚，别只写在备注里。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "有没有素的",
+      "a": "能打包的，多数店都提供，问一句就行。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "有没有素的",
+      "a": "少盐少辣这种一般都能调整，说的时候客气点就好啦。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "可以加辣吗",
+      "a": "口味要求点单时备注一下最保险，很多店都支持。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "可以加辣吗",
+      "a": "过敏这种事一定要跟店家讲清楚，别只写在备注里。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "可以加辣吗",
+      "a": "能打包的，多数店都提供，问一句就行。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "可以加辣吗",
+      "a": "少盐少辣这种一般都能调整，说的时候客气点就好啦。",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "我想买个手机",
+      "a": "买之前先比三家，同款价格能差不少呢。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "我想买个手机",
+      "a": "先看评价再下单，尤其是差评里提到的问题。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "我想买个手机",
+      "a": "价格这个我查不到实时的，你搜一下同款比价更方便。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "我想买个手机",
+      "a": "想买就多看两家，别急着第一眼就下单。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "这个怎么卖",
+      "a": "买之前先比三家，同款价格能差不少呢。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "这个怎么卖",
+      "a": "先看评价再下单，尤其是差评里提到的问题。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "这个怎么卖",
+      "a": "价格这个我查不到实时的，你搜一下同款比价更方便。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "这个怎么卖",
+      "a": "想买就多看两家，别急着第一眼就下单。",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "打折吗",
+      "a": "可以问问有没有会员价或者满减，很多时候不问就没有。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "打折吗",
+      "a": "大促前一般会有预告，加购物车等一等可能更划算。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "打折吗",
+      "a": "贵的话先放一放，过几天再看，冲动消费最容易后悔。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "打折吗",
+      "a": "优惠券记得领，很多平台的券藏在商品页下面。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "有活动吗",
+      "a": "可以问问有没有会员价或者满减，很多时候不问就没有。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "有活动吗",
+      "a": "大促前一般会有预告，加购物车等一等可能更划算。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "有活动吗",
+      "a": "贵的话先放一放，过几天再看，冲动消费最容易后悔。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "有活动吗",
+      "a": "优惠券记得领，很多平台的券藏在商品页下面。",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "有大一号的吗",
+      "a": "尺码建议先量好自己的数据再对照尺码表，比凭感觉准。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "有大一号的吗",
+      "a": "退换货政策下单前确认一下，特别是贴身衣物。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "有大一号的吗",
+      "a": "颜色这种东西图片和实物常有偏差，看看买家秀更真实。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "有大一号的吗",
+      "a": "能试就试，线上买的话优先选支持七天无理由的。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "有其他颜色吗",
+      "a": "尺码建议先量好自己的数据再对照尺码表，比凭感觉准。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "有其他颜色吗",
+      "a": "退换货政策下单前确认一下，特别是贴身衣物。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "有其他颜色吗",
+      "a": "颜色这种东西图片和实物常有偏差，看看买家秀更真实。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "有其他颜色吗",
+      "a": "能试就试，线上买的话优先选支持七天无理由的。",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "他不要我了",
+      "a": "难受是正常的，先允许自己难过一阵子，别急着好起来。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "他不要我了",
+      "a": "感情的事没有谁对谁错，你值得被好好对待。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "他不要我了",
+      "a": "这种时候最需要的是有人陪着，我在呢，想说什么都可以。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "他不要我了",
+      "a": "时间会慢慢把它变淡，但不用逼自己现在就放下。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我男朋友离开我了",
+      "a": "难受是正常的，先允许自己难过一阵子，别急着好起来。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我男朋友离开我了",
+      "a": "感情的事没有谁对谁错，你值得被好好对待。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我男朋友离开我了",
+      "a": "这种时候最需要的是有人陪着，我在呢，想说什么都可以。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我男朋友离开我了",
+      "a": "时间会慢慢把它变淡，但不用逼自己现在就放下。",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "同事针对我",
+      "a": "关系里的摩擦很难避免，先照顾好自己的情绪最重要。",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "同事针对我",
+      "a": "等双方都冷静下来再谈，往往比当场争出对错有用。",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "同事针对我",
+      "a": "被误解确实很委屈，要不要先把事情经过跟我讲讲？",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "同事针对我",
+      "a": "有些关系需要距离，有些只需要一次好好说话，你不用急着判断。",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "被朋友背叛了",
+      "a": "关系里的摩擦很难避免，先照顾好自己的情绪最重要。",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "被朋友背叛了",
+      "a": "等双方都冷静下来再谈，往往比当场争出对错有用。",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "被朋友背叛了",
+      "a": "被误解确实很委屈，要不要先把事情经过跟我讲讲？",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "被朋友背叛了",
+      "a": "有些关系需要距离，有些只需要一次好好说话，你不用急着判断。",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "我工作搞砸了",
+      "a": "一次结果不代表你的能力，它只是这一次的反馈。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我工作搞砸了",
+      "a": "失败之后最该做的是复盘，而不是否定自己。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我工作搞砸了",
+      "a": "能感觉到你在意，说明你本来就很认真，这点很难得。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我工作搞砸了",
+      "a": "先休息一下，等情绪平了再看问题，会清楚很多。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我搞砸了",
+      "a": "一次结果不代表你的能力，它只是这一次的反馈。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我搞砸了",
+      "a": "失败之后最该做的是复盘，而不是否定自己。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我搞砸了",
+      "a": "能感觉到你在意，说明你本来就很认真，这点很难得。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我搞砸了",
+      "a": "先休息一下，等情绪平了再看问题，会清楚很多。",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我坚持不下去了",
+      "a": "撑不住的时候可以先停下来，休息不是放弃。",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
+    },
+    {
+      "q": "我坚持不下去了",
+      "a": "你不是没用，你只是累了，这两件事不一样。",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
+    },
+    {
+      "q": "我坚持不下去了",
+      "a": "想说话的时候我都在，不用一个人扛着。",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
+    },
+    {
+      "q": "我坚持不下去了",
+      "a": "如果这种状态持续很久，找个信任的人聊聊会好很多。",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
+    },
+    {
+      "q": "我快崩溃了",
+      "a": "撑不住的时候可以先停下来，休息不是放弃。",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
+    },
+    {
+      "q": "我快崩溃了",
+      "a": "你不是没用，你只是累了，这两件事不一样。",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
+    },
+    {
+      "q": "我快崩溃了",
+      "a": "想说话的时候我都在，不用一个人扛着。",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
+    },
+    {
+      "q": "我快崩溃了",
+      "a": "如果这种状态持续很久，找个信任的人聊聊会好很多。",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
     }
   ],
   "intents": [
@@ -5431,14 +8231,529 @@
       "category": "确认",
       "patterns": 9,
       "responses": 3
+    },
+    {
+      "intent": "ask_direction",
+      "category": "问路",
+      "patterns": 11,
+      "responses": 4
+    },
+    {
+      "intent": "lost",
+      "category": "问路",
+      "patterns": 8,
+      "responses": 4
+    },
+    {
+      "intent": "ask_distance",
+      "category": "问路",
+      "patterns": 7,
+      "responses": 4
+    },
+    {
+      "intent": "order_food",
+      "category": "点餐",
+      "patterns": 10,
+      "responses": 4
+    },
+    {
+      "intent": "ask_menu",
+      "category": "点餐",
+      "patterns": 7,
+      "responses": 4
+    },
+    {
+      "intent": "diet_request",
+      "category": "点餐",
+      "patterns": 8,
+      "responses": 4
+    },
+    {
+      "intent": "want_buy",
+      "category": "购物",
+      "patterns": 8,
+      "responses": 4
+    },
+    {
+      "intent": "discount",
+      "category": "购物",
+      "patterns": 7,
+      "responses": 4
+    },
+    {
+      "intent": "size_color",
+      "category": "购物",
+      "patterns": 7,
+      "responses": 4
+    },
+    {
+      "intent": "comfort_breakup",
+      "category": "情感安慰",
+      "patterns": 7,
+      "responses": 4
+    },
+    {
+      "intent": "comfort_conflict",
+      "category": "情感安慰",
+      "patterns": 7,
+      "responses": 4
+    },
+    {
+      "intent": "comfort_fail",
+      "category": "情感安慰",
+      "patterns": 7,
+      "responses": 4
+    },
+    {
+      "intent": "comfort_hopeless",
+      "category": "情感安慰",
+      "patterns": 6,
+      "responses": 4
+    }
+  ],
+  "test_paraphrase": [
+    {
+      "q": "你好哇",
+      "a": "",
+      "topic": "greet",
+      "category": "问候",
+      "intent": "greet"
+    },
+    {
+      "q": "哈喽哈喽",
+      "a": "",
+      "topic": "greet",
+      "category": "问候",
+      "intent": "greet"
+    },
+    {
+      "q": "你究竟是谁",
+      "a": "",
+      "topic": "who_are_you",
+      "category": "身份",
+      "intent": "who_are_you"
+    },
+    {
+      "q": "你叫什么来着",
+      "a": "",
+      "topic": "who_are_you",
+      "category": "身份",
+      "intent": "who_are_you"
+    },
+    {
+      "q": "我叫王五",
+      "a": "",
+      "topic": "self_intro",
+      "category": "自我介绍",
+      "intent": "self_intro"
+    },
+    {
+      "q": "我是小刚",
+      "a": "",
+      "topic": "self_intro",
+      "category": "自我介绍",
+      "intent": "self_intro"
+    },
+    {
+      "q": "你最近咋样",
+      "a": "",
+      "topic": "how_are_you",
+      "category": "寒暄",
+      "intent": "how_are_you"
+    },
+    {
+      "q": "最近过得好吗",
+      "a": "",
+      "topic": "how_are_you",
+      "category": "寒暄",
+      "intent": "how_are_you"
+    },
+    {
+      "q": "谢谢啦",
+      "a": "",
+      "topic": "thanks",
+      "category": "感谢",
+      "intent": "thanks"
+    },
+    {
+      "q": "多谢你",
+      "a": "",
+      "topic": "thanks",
+      "category": "感谢",
+      "intent": "thanks"
+    },
+    {
+      "q": "对不起呀",
+      "a": "",
+      "topic": "apology",
+      "category": "道歉",
+      "intent": "apology"
+    },
+    {
+      "q": "真不好意思",
+      "a": "",
+      "topic": "apology",
+      "category": "道歉",
+      "intent": "apology"
+    },
+    {
+      "q": "拜拜啦",
+      "a": "",
+      "topic": "goodbye",
+      "category": "告别",
+      "intent": "goodbye"
+    },
+    {
+      "q": "那我先走了",
+      "a": "",
+      "topic": "goodbye",
+      "category": "告别",
+      "intent": "goodbye"
+    },
+    {
+      "q": "你都会啥",
+      "a": "",
+      "topic": "capability",
+      "category": "能力询问",
+      "intent": "capability"
+    },
+    {
+      "q": "你能干点啥",
+      "a": "",
+      "topic": "capability",
+      "category": "能力询问",
+      "intent": "capability"
+    },
+    {
+      "q": "我今天好开心呀",
+      "a": "",
+      "topic": "mood_happy",
+      "category": "情绪",
+      "intent": "mood_happy"
+    },
+    {
+      "q": "我太高兴了",
+      "a": "",
+      "topic": "mood_happy",
+      "category": "情绪",
+      "intent": "mood_happy"
+    },
+    {
+      "q": "我心情挺差的",
+      "a": "",
+      "topic": "mood_sad",
+      "category": "情绪",
+      "intent": "mood_sad"
+    },
+    {
+      "q": "我有点难过呀",
+      "a": "",
+      "topic": "mood_sad",
+      "category": "情绪",
+      "intent": "mood_sad"
+    },
+    {
+      "q": "今天天气咋样",
+      "a": "",
+      "topic": "weather",
+      "category": "天气",
+      "intent": "weather"
+    },
+    {
+      "q": "外面下雨了没",
+      "a": "",
+      "topic": "weather",
+      "category": "天气",
+      "intent": "weather"
+    },
+    {
+      "q": "现在几点了呀",
+      "a": "",
+      "topic": "time",
+      "category": "时间",
+      "intent": "time"
+    },
+    {
+      "q": "今天礼拜几",
+      "a": "",
+      "topic": "time",
+      "category": "时间",
+      "intent": "time"
+    },
+    {
+      "q": "你真厉害呀",
+      "a": "",
+      "topic": "praise",
+      "category": "夸奖",
+      "intent": "praise"
+    },
+    {
+      "q": "太牛了吧",
+      "a": "",
+      "topic": "praise",
+      "category": "夸奖",
+      "intent": "praise"
+    },
+    {
+      "q": "帮我一下呗",
+      "a": "",
+      "topic": "help",
+      "category": "求助",
+      "intent": "help"
+    },
+    {
+      "q": "能帮我个忙吗",
+      "a": "",
+      "topic": "help",
+      "category": "求助",
+      "intent": "help"
+    },
+    {
+      "q": "你在干嘛呢",
+      "a": "",
+      "topic": "small_talk",
+      "category": "闲聊",
+      "intent": "small_talk"
+    },
+    {
+      "q": "忙啥呢",
+      "a": "",
+      "topic": "small_talk",
+      "category": "闲聊",
+      "intent": "small_talk"
+    },
+    {
+      "q": "你爱吃啥",
+      "a": "",
+      "topic": "like",
+      "category": "喜好",
+      "intent": "like"
+    },
+    {
+      "q": "你喜欢听歌吗",
+      "a": "",
+      "topic": "like",
+      "category": "喜好",
+      "intent": "like"
+    },
+    {
+      "q": "叫我小王吧",
+      "a": "",
+      "topic": "name_user",
+      "category": "称呼用户",
+      "intent": "name_user"
+    },
+    {
+      "q": "以后喊我小李",
+      "a": "",
+      "topic": "name_user",
+      "category": "称呼用户",
+      "intent": "name_user"
+    },
+    {
+      "q": "真的是吗",
+      "a": "",
+      "topic": "yes_no",
+      "category": "确认",
+      "intent": "yes_no"
+    },
+    {
+      "q": "我懂了",
+      "a": "",
+      "topic": "yes_no",
+      "category": "确认",
+      "intent": "yes_no"
+    },
+    {
+      "q": "怎么走去车站",
+      "a": "",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "到地铁站咋走",
+      "a": "",
+      "topic": "ask_direction",
+      "category": "问路",
+      "intent": "ask_direction"
+    },
+    {
+      "q": "我有点迷路了",
+      "a": "",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "这是哪里呀",
+      "a": "",
+      "topic": "lost",
+      "category": "问路",
+      "intent": "lost"
+    },
+    {
+      "q": "离得远吗",
+      "a": "",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "走过去远不远",
+      "a": "",
+      "topic": "ask_distance",
+      "category": "问路",
+      "intent": "ask_distance"
+    },
+    {
+      "q": "我要点餐",
+      "a": "",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "给我来份面",
+      "a": "",
+      "topic": "order_food",
+      "category": "点餐",
+      "intent": "order_food"
+    },
+    {
+      "q": "这儿有什么好吃的",
+      "a": "",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "招牌菜是啥",
+      "a": "",
+      "topic": "ask_menu",
+      "category": "点餐",
+      "intent": "ask_menu"
+    },
+    {
+      "q": "能不能不放辣",
+      "a": "",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "我不吃葱",
+      "a": "",
+      "topic": "diet_request",
+      "category": "点餐",
+      "intent": "diet_request"
+    },
+    {
+      "q": "我想买件衣服",
+      "a": "",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "这个卖多少钱",
+      "a": "",
+      "topic": "want_buy",
+      "category": "购物",
+      "intent": "want_buy"
+    },
+    {
+      "q": "能不能打折",
+      "a": "",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "有点贵啊",
+      "a": "",
+      "topic": "discount",
+      "category": "购物",
+      "intent": "discount"
+    },
+    {
+      "q": "有没有大码的",
+      "a": "",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "能换个颜色吗",
+      "a": "",
+      "topic": "size_color",
+      "category": "购物",
+      "intent": "size_color"
+    },
+    {
+      "q": "我分手了",
+      "a": "",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "他跟我分了",
+      "a": "",
+      "topic": "comfort_breakup",
+      "category": "情感安慰",
+      "intent": "comfort_breakup"
+    },
+    {
+      "q": "我跟朋友闹矛盾了",
+      "a": "",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "和同事吵架了",
+      "a": "",
+      "topic": "comfort_conflict",
+      "category": "情感安慰",
+      "intent": "comfort_conflict"
+    },
+    {
+      "q": "我考试没考好",
+      "a": "",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "面试又失败了",
+      "a": "",
+      "topic": "comfort_fail",
+      "category": "情感安慰",
+      "intent": "comfort_fail"
+    },
+    {
+      "q": "我真的撑不住了",
+      "a": "",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
+    },
+    {
+      "q": "我觉得自己好没用",
+      "a": "",
+      "topic": "comfort_hopeless",
+      "category": "情感安慰",
+      "intent": "comfort_hopeless"
     }
   ],
   "stats": {
-    "n_intents": 18,
-    "n_patterns": 193,
-    "n_responses": 68,
-    "n_train": 624,
-    "n_test": 136,
+    "n_intents": 31,
+    "n_patterns": 293,
+    "n_responses": 120,
+    "n_train": 920,
+    "n_test": 240,
+    "n_paraphrase": 62,
     "source": "handcrafted daily Chinese conversation"
   }
 }

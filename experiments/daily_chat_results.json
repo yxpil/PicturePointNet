@@ -1,37 +1,52 @@
 {
   "dataset": {
-    "n_intents": 18,
-    "n_patterns": 193,
-    "n_responses": 68,
-    "n_train": 624,
-    "n_test": 136,
+    "n_intents": 31,
+    "n_patterns": 293,
+    "n_responses": 120,
+    "n_train": 920,
+    "n_test": 240,
+    "n_paraphrase": 62,
     "source": "handcrafted daily Chinese conversation"
   },
   "intent_accuracy": {
-    "daily_chat(意图聚合)": 0.7941,
-    "statistical(逐条索引)": 0.7132
+    "daily_chat(意图聚合)": 0.4875,
+    "statistical(逐条索引)": 0.4833,
+    "daily_chat(同义改写)": 0.7581
   },
-  "confusion_diagonal": 108,
-  "confusion_total": 136,
+  "confusion_diagonal": 117,
+  "confusion_total": 240,
   "intents": [
     "apology",
+    "ask_direction",
+    "ask_distance",
+    "ask_menu",
     "capability",
+    "comfort_breakup",
+    "comfort_conflict",
+    "comfort_fail",
+    "comfort_hopeless",
+    "diet_request",
+    "discount",
     "goodbye",
     "greet",
     "help",
     "how_are_you",
     "like",
+    "lost",
     "mood_happy",
     "mood_sad",
     "name_user",
+    "order_food",
     "praise",
     "self_intro",
+    "size_color",
     "small_talk",
     "thanks",
     "time",
+    "want_buy",
     "weather",
     "who_are_you",
     "yes_no"
   ],
-  "note": "测试问法按 1/5 抽样留出，与训练问法无重叠；意图聚合引擎零训练参数。"
+  "note": "zero-overlap 档：测试问法与训练问法字面不重叠（「再见」这类唯一说法被抽走），哈希纹理无从关联，只能反映真实下限；同义改写档更接近实际使用（用户换说法但带关键词）。意图聚合引擎零训练参数。"
 }

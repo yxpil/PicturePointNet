@@ -26,6 +26,7 @@ def font(sz):
 def main():
     data = json.loads((ROOT / "data" / "daily_chat.json").read_text(encoding="utf-8"))
     tr, te = data["train"], data["test"]
+    para = data.get("test_paraphrase", [])
 
     # 三种引擎对比
     results = {}
@@ -38,6 +39,13 @@ def main():
         base.retrieve(p["q"], topk=1)))
     results["statistical(逐条索引)"] = ok2 / len(te)
 
+    # 同义改写档：用户换了说法但带关键词，是检索式系统最该被考核的场景
+    para_acc = None
+    if para:
+        okp = sum(1 for p in para if eng.predict_intent(p["q"])[0] == p["intent"])
+        para_acc = okp / len(para)
+        results["daily_chat(同义改写)"] = para_acc
+
     # 混淆矩阵（意图聚合）
     intents = sorted({p["intent"] for p in te})
     conf = np.zeros((len(intents), len(intents)), int)
@@ -48,35 +56,30 @@ def main():
             conf[idx[p["intent"]], idx[pred]] += 1
     hits = int(sum(conf[i, i] for i in range(len(intents))))
 
-    # 混淆图：意图纹理 + 命中数字
-    S, gap, lab = 56, 10, 30
+    # 混淆图：意图纹理 + 命中数字（31 意图，格子相应缩小）
+    S, gap = 34, 4
     N = len(intents)
-    W = gap + N * (S + gap)
-    H = 70 + N * (S + gap) + 40
+    left = 96
+    W = left + N * (S + gap) + gap
+    H = 96 + N * (S + gap) + 40
     im = Image.new("RGB", (W, H), (250, 250, 250))
     d = ImageDraw.Draw(im)
-    d.text((gap, 8), "日常对话意图纹理与混淆矩阵（对角线=命中）", fill=(20, 20, 20), font=font(22))
-    d.text((gap, 38), f"意图聚合命中率 {hits}/{len(te)} = {hits/len(te):.1%}  |  逐条索引 {ok2/len(te):.1%}",
-           fill=(90, 90, 90), font=font(15))
-    codec = HybridCodec(size=24)
-    for j, it in enumerate(intents):
-        # 列头：意图纹理缩略
-        pats = eng._patterns.get(it, [])
-        if pats:
-            t = TextureLayer.from_text(pats[0], codec).to_uint8()
-            thumb = Image.fromarray(t[..., :3], "RGB").resize((S, S))
-            im.paste(thumb, (gap + (j + 1) * (S + gap), 70))
-        d.text((gap + (j + 1) * (S + gap), 70 + S + 2), it[:6], fill=(70, 70, 70), font=font(11))
+    d.text((gap, 8), f"日常对话意图混淆矩阵（{N} 个意图，对角线=命中）", fill=(20, 20, 20), font=font(20))
+    sub = f"意图聚合 {hits}/{len(te)} = {hits/len(te):.1%}  |  逐条索引 {ok2/len(te):.1%}"
+    if para_acc is not None:
+        sub += f"  |  同义改写 {para_acc:.1%}"
+    d.text((gap, 40), sub, fill=(90, 90, 90), font=font(14))
+    d.text((gap, 62), "说明：格子越红=误判越多；字面零重叠的同义词（再见/拜拜）哈希纹理无法关联", fill=(140, 100, 40), font=font(12))
     for i, it in enumerate(intents):
-        y = 70 + i * (S + gap)
-        d.text((gap, y + 16), it[:8], fill=(40, 40, 40), font=font(13))
+        y = 88 + i * (S + gap)
+        d.text((8, y + 8), it[:12], fill=(40, 40, 40), font=font(11))
         for j in range(N):
             v = conf[i, j]
-            x = gap + (j + 1) * (S + gap)
-            col = (60, 140, 60) if (i == j and v) else ((200, 70, 70) if v else (235, 235, 235))
+            x = left + j * (S + gap)
+            col = (60, 140, 60) if (i == j and v) else ((200, 80, 80) if v else (238, 238, 238))
             d.rectangle([x, y, x + S, y + S], fill=col)
             if v:
-                d.text((x + 4, y + 4), str(v), fill=(255, 255, 255), font=font(16))
+                d.text((x + 2, y + 1), str(v), fill=(255, 255, 255), font=font(11))
 
     out = ROOT / "experiments" / "textures" / "daily_chat_matrix.png"
     im.save(out)
@@ -86,7 +89,9 @@ def main():
         "intent_accuracy": {k: round(v, 4) for k, v in results.items()},
         "confusion_diagonal": hits, "confusion_total": len(te),
         "intents": intents,
-        "note": "测试问法按 1/5 抽样留出，与训练问法无重叠；意图聚合引擎零训练参数。",
+        "note": ("zero-overlap 档：测试问法与训练问法字面不重叠（「再见」这类唯一说法被抽走），"
+                 "哈希纹理无从关联，只能反映真实下限；同义改写档更接近实际使用（用户换说法但带关键词）。"
+                 "意图聚合引擎零训练参数。"),
     }
     rp = ROOT / "experiments" / "daily_chat_results.json"
     rp.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
