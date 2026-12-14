@@ -69,6 +69,10 @@ python scripts/chat.py "你好呀" "你是谁" "我是小明"
 
 ![日常对话意图混淆矩阵](experiments/textures/daily_chat_matrix.png)
 
+一句话怎样变成图片再命中意图——六句日常对话的真实纹理链路：
+
+![日常对话纹理链路](experiments/textures/daily_chat_flow.png)
+
 ## 硬件支持与实测
 
 | 后端 | API 类型 | 实测结论 |
