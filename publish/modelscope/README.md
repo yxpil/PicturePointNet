@@ -54,6 +54,21 @@ qa = StatisticalQA(size=24).fit(qa_pairs)   # HANA 问答对
 print(qa.answer("今天天气不错"))
 ```
 
+### 日常对话模型（开箱即聊）
+
+内置主流中文日常对话集：**18 个意图 / 193 种问法 / 68 条回复**——你好、你好呀、你是谁、我是小明、谢谢、再见、我好难过、今天天气怎么样……零训练参数，意图纹理聚合检索：
+
+```bash
+python scripts/chat.py "你好呀" "你是谁" "我是小明"
+# PPN> 你好呀！很高兴见到你~
+# PPN> 我是 PicturePointNet，一个把神经网络画成图片的轻量级对话模型。
+# PPN> 小明你好，欢迎欢迎！有什么想聊的尽管说。
+```
+
+评测（测试问法与训练无重叠）：意图命中 **79.4%**（逐条索引仅 71.3%）。混淆矩阵与意图纹理图见 `experiments/textures/daily_chat_matrix.png`，数据见 `experiments/daily_chat_results.json`。
+
+![日常对话意图混淆矩阵](experiments/textures/daily_chat_matrix.png)
+
 ## 硬件支持与实测
 
 | 后端 | API 类型 | 实测结论 |

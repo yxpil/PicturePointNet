@@ -1,0 +1,37 @@
+{
+  "dataset": {
+    "n_intents": 18,
+    "n_patterns": 193,
+    "n_responses": 68,
+    "n_train": 624,
+    "n_test": 136,
+    "source": "handcrafted daily Chinese conversation"
+  },
+  "intent_accuracy": {
+    "daily_chat(意图聚合)": 0.7941,
+    "statistical(逐条索引)": 0.7132
+  },
+  "confusion_diagonal": 108,
+  "confusion_total": 136,
+  "intents": [
+    "apology",
+    "capability",
+    "goodbye",
+    "greet",
+    "help",
+    "how_are_you",
+    "like",
+    "mood_happy",
+    "mood_sad",
+    "name_user",
+    "praise",
+    "self_intro",
+    "small_talk",
+    "thanks",
+    "time",
+    "weather",
+    "who_are_you",
+    "yes_no"
+  ],
+  "note": "测试问法按 1/5 抽样留出，与训练问法无重叠；意图聚合引擎零训练参数。"
+}

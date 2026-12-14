@@ -67,6 +67,18 @@ pip install onnx onnxruntime                # DirectML -> 老 AMD/N卡/Intel 卡
 
 > 注意：这是概念验证，不是 SOTA。加大数据规模可用 `PPN_CAP=2000 python scripts/benchmark.py`。
 
+## 日常对话模型（开箱即聊）
+
+内置一套主流中文日常用语对话集（`data/daily_chat.json`，18 个意图 / 193 种问法 / 68 条回复：你好、你好呀、你是谁、我是小明、谢谢、再见、我好难过……）。用 `ppn/daily_chat.py` 做意图纹理聚合检索，零训练参数：
+
+```bash
+python scripts/chat.py                          # 交互聊天
+python scripts/chat.py "你好呀" "你是谁" "我是小明"  # 批量试
+python scripts/chat.py --save-textures          # 导出意图纹理图
+```
+
+评测（`scripts/eval_daily_chat.py`，测试问法与训练无重叠）：意图聚合 **79.4%** vs 逐条索引 71.3%，混淆矩阵见 `experiments/textures/daily_chat_matrix.png`。回复从意图库随机选取并做轻量人名个性化（"我是小明"→"小明你好"）。
+
 纹理可视化样例在 `experiments/textures/`（文字与权重矩阵各自对应的 RGBA 图片）。
 
 **神经网络训练出的图片 + 反向传播梯度**（`experiments/textures/training_weights.png`）：读出层权重 `W1 (6912×36)` 拆成 36 个神经元，每个神经元的 6912 个权重摊成一张 `96×72` 图片。四行依次展示训练前随机初始化、训练后、改写量 ΔW、反向传播梯度 dW——训练把分散噪声重排成聚集结构，ΔW 与梯度形态呼应，loss 1.635→0.645。这是"每层网络是一张图、反向传递也能画成图"的直接证据。复现：`scripts/make_training_visual.py`。
