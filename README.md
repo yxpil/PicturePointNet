@@ -4,6 +4,9 @@
 
 一个**概念验证**项目：把文本编码成 RGBA 纹理，把"像素之间的关系"当成神经网络的连接，用统计学与几十年前的图像处理接口做问答。附带两套引擎的对比实验。
 
+- **魔搭社区**：[Yxpilow/PicturePointNet](https://modelscope.cn/models/Yxpilow/PicturePointNet)
+- GitHub：仓库已本地初始化，见 `publish/README.md` 推送（未自动发布）
+
 ## 核心映射
 
 | 图片概念 | 网络概念 | 实现位置 |
