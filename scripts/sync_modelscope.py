@@ -22,7 +22,7 @@ MODEL_ID = "Yxpilow/PicturePointNet"
 
 # 本地不需要镜像到魔搭的路径
 SKIP_PREFIX = (".git/", ".workbuddy/", "publish/", "__pycache__/", ".idea/", "data/external/")
-SKIP_SUFFIX = (".miora", ".pyc", ".onnx")
+SKIP_SUFFIX = (".miora", ".pyc", ".onnx", ".log")
 SKIP_FILES = {"data/sample_1000.json", "data/qa_pairs.json", ".gitignore"}
 
 
