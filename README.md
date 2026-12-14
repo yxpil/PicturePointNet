@@ -7,7 +7,7 @@
 - **魔搭社区**：[Yxpilow/PicturePointNet](https://modelscope.cn/models/Yxpilow/PicturePointNet)
 - **GitHub**：[yxpil/PicturePointNet](https://github.com/yxpil/PicturePointNet)
 
-> 当前版本 **v0.6.0**：纹理问答 + 日常对话（35 意图）+ 图像算子精确算术（外推 100%）+ 门控 MoE + 冻结可视化 + 跳过训练/算错惩罚 + **7 领域多源对话 + 每像素一个小网络/颜色关系**，更新日志见文末。
+> 当前版本 **v0.7.0**：纹理问答 + 日常对话（35 意图）+ 图像算子精确算术（外推 100%）+ 门控 MoE + 冻结可视化 + 跳过训练/算错惩罚 + 7 领域多源对话 + 每像素一个小网络/颜色关系 + **多层 RGBA 图片网络与层间点对点关系解剖**，更新日志见文末。
 
 ## 核心映射
 
@@ -149,6 +149,62 @@ python scripts/chat_multi.py --net "最近总是头晕"    # 用训练好的每�
 ```
 
 诚实结论：复杂度增益来自「每像素各有自己的颜色映射」（82.9% vs 共享权重 40.7%）；颜色关系传播只买到缺像素时的鲁棒性（+2.6pt），换不来干净准确率；颜色关系指纹在零参数路由里只 +0.2pt。
+
+## 多层图片网络：用多层 RGBA 图片搭多层神经网络（v0.7.0）
+
+v0.6.0 是"一张图里住着 256 个像素小网络"；这一版把它叠成真正的多层（`ppn/layered_net.py`）——**每一层本身就是一张 16×16 RGBA 图片**：
+
+```
+第 l 层是一张 (H,W,4) 图 x_l（RGB=特征，A=门控）
+  图内：每个像素 p 拥有自己的 4→4 小网络   a = tanh(W_l[p]·x_l[p] + b_l[p])
+        邻居按颜色相似度传递响应          g = a + γ/4 · Σ_d s_d · shift_d(a)，s_d = cos_rgb(x_l[p], x_l[nb])
+        得到下一张图                      x_{l+1} = 0.5·(tanh(g)+1)   ∈ 0..1，仍是 RGBA 图
+  层间：同位置竖直连接 = 该点的小网络 W_l[p]；任意点对关系 R_l[p,q] = cos_rgb(x_l[p], x_{l+1}[q])
+  读出：logits = Σ_{h,w} x_L[h,w] · W_out + b_out
+```
+
+反向传播纯 numpy 手写 + Adam；深度 2 数值梯度自检最大绝对误差 7.6e-3，小样本过拟合自检 100%（`python -m ppn.layered_net`）。每层受 RGBA 四通道约束（每像素每层 4→4，20 参），深度 L 参数 = L×256×20 + 35。
+
+评测（`scripts/eval_layered_net.py`，同一 7 领域 3500 训练 / 840 测试划分，纯 CPU）：
+
+| 方法 | 层数 | 参数 | 训练 acc | 测试 acc |
+|---|---|---|---|---|
+| 深度 1 · 30ep | 1 | 5,155 | 74.1% | 68.1% |
+| 深度 2 · 30ep | 2 | 10,275 | 69.2% | 64.9% |
+| 深度 3 · 30ep | 3 | 15,395 | 67.3% | 61.8% |
+| 深度 4 · 30ep | 4 | 20,515 | 72.5% | 66.9% |
+| 深度 2 · 关颜色关系（γ=0） | 2 | 10,275 | 67.5% | 62.0% |
+| 深度 3 · 关颜色关系（γ=0） | 3 | 15,395 | 67.4% | 61.4% |
+| 深度 2 · 80ep + lr 1.5e-2 | 2 | 10,275 | 88.7% | 76.4% |
+| **深度 3 · 80ep + lr 1.5e-2** | 3 | 15,395 | 87.9% | **77.4%** |
+| 参照：PixelNet 每像素 4→8 · 30ep | 1 | 10,303 | — | **82.9%** |
+
+诚实结论：
+- **加深不等于更强**：同样 30 epochs，单层 68.1%、2–4 层只有 61.8–66.9%，都低于同参数量的 PixelNet 4→8（82.9%）。每层被 RGBA 压成 4 通道，堆层没买到新特征，反而把优化变难；把每像素小网络加宽（4→8，40 参）比加一层（4→4，20 参）更划算。
+- **深层能学，只是慢**：80 epochs、lr 1.5e-2 后深度 2/3 到 76.4% / 77.4%（训练 88%），仍差 4→8 单层 5.5pt。
+- **颜色关系传播在深网里增益有限**：深度 2 消融 64.9% vs 62.0%（+2.9pt），深度 3 61.8% vs 61.4%（+0.4pt）。
+
+### 多层图片之间点与点关系的解剖（LayerAnatomy）
+
+`LayerAnatomy(net)` 把训练好的多层图片网络拆开看：
+
+- **每层纹理**：x0 输入 → 第 1/2/3 层 RGB 图 + 各层门控 A（第四通道，像素级开关）。
+- **层间点对点关系** `point_relation(x_l, x_{l+1})`：第 l 层 256 个点 × 第 l+1 层 256 个点的 RGB 余弦矩阵（256×256 关系图，对角线 = 同位置上下层）。解剖样本（"运动神经元病，怎么治疗？" → 预测医疗 p=1.00）实测 **L0→L1 同位置 0.21 vs 任意点对 0.21（×0.99）；L1→L2 0.82 vs 0.81（×1.01）；L2→L3 0.79 vs 0.79（×0.99）**。含义：上下层同一个点并不比别的点更像——信息不是靠颜色自相似"复印"过去，而是靠该点自己的 4×4 小网络把颜色改写掉；到深层颜色趋同（余弦 0.8+），关系矩阵退化成"全连接"。
+- **图内邻域亲和** `neighbor_affinity`：4 邻域 RGB 余弦均值，就是颜色关系传播的权重 s_d。
+- **逐层影响图** `influence(x)`：反传给 |∂logit/∂x_l|，看输入每个像素对答案的影响如何逐层扩散。样本上空间扩散熵（0=单点 / 1=全图均匀）0.77（输入）→ 0.83 → 0.92（隐藏层逐层摊开；最后一层因求和池化梯度天然处处相等，恒为 1.00）。
+- **探针像素**：取第 0 层影响最大的点 p，画出它在每层的 W_l[p]（4×4 红正蓝负色块）与它在下一层最相关的 3 个点。样本 p=(0,0)：下一层最相关的是 (15,1) 0.962、(6,2) 0.958、(10,15) 0.957——都不是自己的 4 邻域，点对点关系已被小网络重排。
+
+![多层图片网络与点对点关系解剖](experiments/textures/layered_network.png)
+
+```bash
+python -m ppn.layered_net                        # 多层梯度自检 + 小样本过拟合自检
+python scripts/eval_layered_net.py               # 深度对照 + 消融 + 解剖（约 6 分钟 CPU）
+python scripts/eval_layered_net.py --anatomy-only # 复用模型只重算解剖样本
+python scripts/make_layered_visual.py            # 多层图片网络 / 点对点解剖图
+python scripts/chat_multi.py --layered "我想退货"  # 用 3 层图片网络路由
+```
+
+诚实结论：多层图片网络在"结构"上把每层真的做成了一张 RGBA 图，点对点关系可画、可量、可证伪；但在 16×16 固定四通道的分类任务上，它没有打败"每像素 4→8 的单层宽网络"。目前它更大的价值是解剖视图——同位置/任意点关系、上下层通道绑定、每层门控、影响扩散都能直接看。
 
 ## 四则运算：能不能"学"会算术？
 
@@ -346,6 +402,7 @@ ppn/
   penalty.py        RGB 惩罚纹理（R=预测 / G=真值 / B=误差幅度）
   router.py         门控路由 = 一个小 MoE（ops / mathnet / chat）
   pixel_net.py      像素网络组：每像素 4→8 小网络 + 邻域颜色传播 + 跨图 4×4 关系矩阵 + 零参数检索
+  layered_net.py    多层图片网络：每层一张 RGBA 图（逐像素 4→4 + 邻居颜色关系）+ LayerAnatomy 点对点关系解剖
 scripts/
   prepare_data.py     数据整理
   benchmark.py        对比实验 + 后端基准
@@ -358,12 +415,13 @@ scripts/
   eval_penalty.py     算错惩罚训练：四则对照 + 强度扫描
   build_multi_dialogue.py 整理 7 领域公开对话语料 -> data/multi_dialogue.json
   eval_pixel_net.py   多领域路由：零参数/共享/每像素独立 + 鲁棒性
-  chat_multi.py       多领域对话命令行（零参数路由 / --net）
+  eval_layered_net.py 多层图片网络：深度 1-4 对照 + 颜色关系消融 + 点对点解剖
+  chat_multi.py       多领域对话命令行（零参数路由 / --net / --layered）
   make_*_visual.py    权重/梯度/算术/混淆矩阵/MoE/跳过/惩罚/像素网络可视化
   bench_npu*.py       NPU 基准（单发/批量）
   bench_gpu*.py       新老 GPU API 基准
   sync_modelscope.py  幂等同步到魔搭（只传改动文件）
-start.bat              纯英文菜单启动器（21 项，双击即用）
+start.bat              纯英文菜单启动器（23 项，双击即用）
 publish/            ModelScope / GitHub 发布材料
 ```
 
@@ -385,6 +443,9 @@ python scripts/build_multi_dialogue.py # 多源对话语料（需 data/external�
 python scripts/eval_pixel_net.py      # 像素网络领域路由 + 鲁棒性（约 70s）
 python scripts/make_pixelnet_visual.py # 像素网络/颜色关系图
 python scripts/chat_multi.py "我想退货" # 多领域对话
+python -m ppn.layered_net             # 多层图片网络自检（梯度 + 过拟合）
+python scripts/eval_layered_net.py    # 多层图片网络深度对照 + 点对点解剖（约 6 分钟）
+python scripts/make_layered_visual.py # 多层网络/点对点解剖图
 ```
 
 Windows 用户直接双击 `start.bat`，菜单里所有实验都能一键跑。
@@ -394,6 +455,14 @@ Windows 用户直接双击 `start.bat`，菜单里所有实验都能一键跑。
 已发布到 [GitHub](https://github.com/yxpil/PicturePointNet) 与 [魔搭社区](https://modelscope.cn/models/Yxpilow/PicturePointNet)，发布脚本见 `scripts/publish_modelscope.py`、`scripts/upload_now.py`。
 
 ## 更新日志
+
+### v0.7.0 — 2026-12-15
+- **多层图片网络 `ppn/layered_net.py`**：`LayeredPixelNet(depth, size, n_classes)`，每一层是一张 16×16 RGBA 图（RGB=特征，A=门控），图内每像素独立 4→4 小网络 + 邻域颜色关系传播，层输出用 0.5(tanh+1) 保持 0..1；手写反向传播 + Adam，数值梯度自检最大误差 7.6e-3，小样本过拟合 100%。
+- **点对点关系解剖 `LayerAnatomy`**：`layers()` 每层纹理、`point_relation()` 相邻两层 256×256 点对点 RGB 余弦矩阵、`neighbor_affinity()` 邻域亲和、`channel_binding()` 上下层 4×4 通道绑定、`influence()` 逐层影响图 + 扩散熵、`dissect()` 探针像素报告。
+- **评测 `scripts/eval_layered_net.py`**（7 领域 3500/840）：30ep 深度 1/2/3/4 = 68.1% / 64.9% / 61.8% / 66.9%；关颜色关系 深度 2 62.0%、深度 3 61.4%；80ep + lr 1.5e-2 深度 2/3 = 76.4% / 77.4%；参照 PixelNet 4→8 单层 82.9%。结论：固定 RGBA 四通道下堆层不如把每像素小网络加宽，深层能学但更吃优化预算。
+- **解剖发现**：同位置上下层余弦 ≈ 任意点对余弦（×0.99–1.01），层间信息靠该点自己的 W_l[p] 改写颜色而非颜色自相似；深层颜色趋同（0.8+）关系矩阵退化为全连接；影响扩散熵 0.77→0.83→0.92（末层因求和池化恒为 1.0）。
+- 新图 `experiments/textures/layered_network.png`（655 KB），数据 `experiments/layered_net_results.json`，模型 `experiments/layered_net_model.npz`（深度 3，15,395 参数），解剖样本 `experiments/textures/layered_anatomy.npz`。
+- `chat_multi.py --layered` 用多层图片网络路由；`start.bat` 扩到 23 项（新增 22 多层网络对话 / 23 多层网络评测出图，viz_all 扩到 8 步）。
 
 ### v0.6.0 — 2026-12-15
 - **多源对话语料**：新增 `scripts/build_multi_dialogue.py`，整理 ModelScope 上 6 个公开中文对话数据集（养老 ElderWell / 电商客服 / 心理 / 医疗 / 旅游 / 百科）+ 自建日常 = 7 领域 × 500 训练 / 120 测试（3500 / 840 条，`data/multi_dialogue.json`，来源与许可见"多源对话语料"表）。

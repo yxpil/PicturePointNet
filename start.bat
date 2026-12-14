@@ -70,6 +70,8 @@ echo   --- pixel networks (new) -------------------------------------------
 echo    [19] Multi-domain chat        7 dialogue domains, zero-param routing
 echo    [20] Pixel network test       per-pixel micro nets vs zero-param
 echo    [21] Multi-domain chat        routed by trained per-pixel PixelNet
+echo    [22] Layered picture net      chat routed by 3-layer RGBA image net
+echo    [23] Layered net test         depth sweep + point-to-point anatomy
 echo    [0]  Exit
 echo.
 set "CHOICE="
@@ -96,6 +98,8 @@ if "%CHOICE%"=="18" goto open_pages
 if "%CHOICE%"=="19" goto pixel_chat
 if "%CHOICE%"=="20" goto pixel_eval
 if "%CHOICE%"=="21" goto pixel_chat_net
+if "%CHOICE%"=="22" goto layered_chat
+if "%CHOICE%"=="23" goto layered_eval
 if "%CHOICE%"=="0"  goto done
 goto menu
 
@@ -243,20 +247,22 @@ goto menu
 :viz_all
 cls
 echo.
-echo   [1/7] weights and gradients
+echo   [1/8] weights and gradients
 %PY% scripts\make_training_visual.py
-echo   [2/7] arithmetic pictures
+echo   [2/8] arithmetic pictures
 %PY% scripts\make_math_visual.py
-echo   [3/7] chat confusion matrix
+echo   [3/8] chat confusion matrix
 %PY% scripts\make_chat_visual.py
-echo   [4/7] MoE and freezing
+echo   [4/8] MoE and freezing
 %PY% scripts\make_moe_visual.py
-echo   [5/7] skip / few-shot
+echo   [5/8] skip / few-shot
 %PY% scripts\make_skip_visual.py
-echo   [6/7] RGB penalty map
+echo   [6/8] RGB penalty map
 %PY% scripts\make_penalty_visual.py
-echo   [7/7] pixel networks and colour relations
+echo   [7/8] pixel networks and colour relations
 %PY% scripts\make_pixelnet_visual.py
+echo   [8/8] layered picture network and point-to-point anatomy
+%PY% scripts\make_layered_visual.py
 echo.
 echo   All images refreshed in experiments\textures
 start "" "%~dp0experiments\textures"
@@ -374,6 +380,35 @@ echo   (256 independent 4x8 micro networks plus colour relation propagation).
 echo.
 %PY% scripts\chat_multi.py --net
 echo.
+pause
+goto menu
+
+
+rem ===================== layered picture networks =====================
+
+:layered_chat
+cls
+echo.
+echo   Multi-domain chat routed by a layered picture network:
+echo   every layer is one 16x16 RGBA image (RGB = features, A = gate),
+echo   per-pixel 4x4 micro nets, neighbour colour relation propagation.
+echo.
+%PY% scripts\chat_multi.py --layered
+echo.
+pause
+goto menu
+
+:layered_eval
+cls
+echo.
+echo   Deep picture network: depth 1..4 plus ablations (about 6 min on CPU),
+echo   then the layer-by-layer + point-to-point anatomy picture is drawn.
+echo.
+%PY% scripts\eval_layered_net.py
+echo.
+%PY% scripts\make_layered_visual.py
+echo.
+start "" "%~dp0experiments\textures"
 pause
 goto menu
 

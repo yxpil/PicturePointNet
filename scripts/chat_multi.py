@@ -3,6 +3,7 @@
     python scripts/chat_multi.py                       # 交互模式（零参数：颜色关系指纹）
     python scripts/chat_multi.py "最近总是头晕" "我想退货"  # 批量试
     python scripts/chat_multi.py --net                 # 用训练好的每像素小网络路由
+    python scripts/chat_multi.py --layered             # 用训练好的多层图片网络路由（每层一张 RGBA 图）
     python scripts/chat_multi.py --top 3               # 打印 top-3 领域分数
 
 数据：data/multi_dialogue.json（7 领域 × 500 训练 / 120 测试）
@@ -22,18 +23,19 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from ppn.codec import HybridCodec
+from ppn.layered_net import LayeredPixelNet
 from ppn.pixel_net import PixelColorRetriever, PixelNet
 
 DOM_NAME = {"elder": "养老", "ecommerce": "电商客服", "psychology": "心理", "medical": "医疗",
             "travel": "旅游", "encyclopedia": "百科", "daily_chat": "自建日常"}
 
 
-def load(net_path: Path | None):
+def load(net_path: Path | None, cls=PixelNet):
     data = json.loads((ROOT / "data" / "multi_dialogue.json").read_text(encoding="utf-8"))
     ret = PixelColorRetriever(size=16).fit(data)
     net = None
     if net_path and net_path.exists():
-        net = PixelNet.load(net_path)
+        net = cls.load(net_path)
     return ret, net
 
 
@@ -47,7 +49,8 @@ def answer_one(ret: PixelColorRetriever, net: PixelNet | None, q: str, topk: int
         dom = ret.domains[int(order[0])]
         conf = float(probs[order[0]])
         res = ret.reply(q, domain=dom)
-        route = f"{DOM_NAME.get(dom, dom)} {conf:.2f} [PixelNet]"
+        tag = type(net).__name__
+        route = f"{DOM_NAME.get(dom, dom)} {conf:.2f} [{tag}]"
     else:
         dom, score = ranked[0]
         res = ret.reply(q, mode="fusion", domain=dom)
@@ -63,14 +66,24 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("utterances", nargs="*", help="中文句子（不填则交互）")
     ap.add_argument("--net", action="store_true", help="用训练好的像素小网络做领域路由")
+    ap.add_argument("--layered", action="store_true", help="用训练好的多层图片网络做领域路由")
     ap.add_argument("--top", type=int, default=3)
     args = ap.parse_args()
 
-    net_path = ROOT / "experiments" / "pixel_net_model.npz" if args.net else None
-    ret, net = load(net_path)
+    net_path, cls = None, PixelNet
+    if args.layered:
+        net_path, cls = ROOT / "experiments" / "layered_net_model.npz", LayeredPixelNet
+    elif args.net:
+        net_path = ROOT / "experiments" / "pixel_net_model.npz"
+    ret, net = load(net_path, cls)
     ds = ret.stats()
-    print(f"PicturePointNet 多领域对话（{ds['n_domains']} 领域 / {ds['n_train']} 条训练问答）  "
-          f"路由: {'每像素小网络 10,303 参数' if net is not None else '零参数 颜色关系检索'}")
+    if isinstance(net, LayeredPixelNet):
+        route_txt = f"{net.depth} 层图片网络 {net.n_params:,} 参数（每层一张 16×16 RGBA 图）"
+    elif net is not None:
+        route_txt = f"每像素小网络 {net.n_params:,} 参数"
+    else:
+        route_txt = "零参数 颜色关系检索"
+    print(f"PicturePointNet 多领域对话（{ds['n_domains']} 领域 / {ds['n_train']} 条训练问答）  路由: {route_txt}")
     print("输入中文回车，输入 q 退出。\n")
 
     if args.utterances:
