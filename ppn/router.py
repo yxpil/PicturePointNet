@@ -119,6 +119,8 @@ class Router:
         data = json.loads(Path(chat_json or ROOT / "data" / "daily_chat.json")
                           .read_text(encoding="utf-8"))
         self.chat = DailyChat(size=size).fit(data)
+        # 数据集口径（含测试问法），用于横幅展示；chat.stats() 只统计训练侧去重后的问法
+        self.dataset_stats = data.get("stats", {})
         all_pat = [p for pats in self.chat._patterns.values() for p in pats]
         self.gate = ChatAbstain(score_floor=score_floor).fit(all_pat)
         self._log: list[dict] = []
@@ -173,6 +175,7 @@ class Router:
 
     def stats(self) -> dict:
         return {"experts": {"ops": self.ops.stats(), "chat": self.chat.stats()},
+                "dataset": self.dataset_stats,
                 "gate": {"score_floor": self.gate.score_floor,
                          "oov_floor": self.gate.oov_floor}}
 

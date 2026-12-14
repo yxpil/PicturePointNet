@@ -30,10 +30,11 @@ def load_engine(size=24, route=True):
 def banner_of(engine, routed: bool) -> str:
     if routed:
         st = engine.stats()
-        chat = st["experts"]["chat"]
+        ds = st.get("dataset") or {}
         return (f"PicturePointNet 对话（门控 + 2 专家）  "
                 f"ops: 图像算子算术 0 参数·可外推  |  "
-                f"chat: {chat['n_intents']} 个意图 / {chat['n_patterns']} 种问法 / 0 参数")
+                f"chat: {ds.get('n_intents', 0)} 个意图 / {ds.get('n_patterns', 0)} 种问法 / "
+                f"{ds.get('n_responses', 0)} 条回复 / 0 参数")
     st = engine.stats()
     return (f"PicturePointNet 日常对话 [{st['n_intents']} 个意图 / "
             f"{st['n_patterns']} 种问法 / 0 训练参数]")
