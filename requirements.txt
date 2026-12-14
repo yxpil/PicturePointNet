@@ -1,0 +1,12 @@
+# PicturePointNet — 零 CUDA 依赖栈
+# 核心：纯 numpy 即可运行；其余为可选加速后端
+numpy>=1.24
+opencv-python-headless>=4.8        # 老图像处理接口：filter2D / matchTemplate / morphology
+Pillow>=10.0                        # 纹理存盘/可视化
+scipy>=1.10                         # 信号处理：相关卷积、金字塔
+tqdm>=4.65
+
+# 可选后端（按你的硬件挑，全部不依赖 CUDA）
+onnxruntime>=1.17                   # DirectML EP -> 老 AMD/NVIDIA/Intel 显卡通吃
+onnx>=1.15                          # 构建 ONNX 图
+openvino>=2024.0                    # Intel NPU / 核显 / CPU

@@ -1,0 +1,104 @@
+# PicturePointNet
+
+> 每一层神经网络都是一层图片。神经网络无非描述关系——那就用 RGB、明度、透明度和经典图像算子来直接描述它，绕开 CUDA，在 CPU、NPU 和老显卡上跑。
+
+一个**概念验证**项目：把文本编码成 RGBA 纹理，把"像素之间的关系"当成神经网络的连接，用统计学与几十年前的图像处理接口做问答。附带两套引擎的对比实验。
+
+## 核心映射
+
+| 图片概念 | 网络概念 | 实现位置 |
+|---|---|---|
+| 像素 (x,y) | 神经元 | `TextureLayer` |
+| R / G / B | 三个特征通道 / 三路哈希投影 | `codec.py` |
+| 明度 L = luma(R,G,B)×α | 权重幅值 \|w\| | `TextureLayer.luminance` |
+| Alpha 通道 | 连接门控 / 存在概率 | `TextureLayer.alpha` |
+| 像素邻接 | 连接拓扑 | `operators.relation_graph` |
+| 卷积 filter2D | 邻域加权和 | `operators.conv2d` |
+| 模板匹配 matchTemplate | 互相关 / 注意力 | `operators.correlate` |
+| 高斯金字塔 | 多尺度感受野 | `operators.gaussian_pyramid` |
+
+## 为什么能在老硬件跑
+
+- **零 CUDA**：全程 numpy + 可选 OpenCV / OpenVINO / ONNX Runtime(DirectML)，不 import torch。
+- **编码无训练**：文本→纹理是 Count-Min Sketch 式哈希投影，确定性、零参数。
+- **后端可降级**：`get_backend("auto")` 探测 CPU / OpenCV / OpenVINO(NPU) / DirectML(老卡)，失败自动回退，任何机器都能跑。默认优先 CPU——实测小规模检索 CPU 最快；大批量持续推理可显式指定 `get_backend("openvino")` 走 NPU。全程不调用本机 NVIDIA GPU。
+- **可学习部分极小**：混合引擎只有一层薄读出网络（几千参数），纯 numpy 手写反向传播，CPU 上秒级训练。
+
+## 快速开始
+
+```bash
+pip install numpy pillow                    # 最小依赖
+python scripts/prepare_data.py              # HANA 数据 -> 问答对
+python scripts/demo.py                      # 纯统计引擎问答
+python scripts/demo.py --engine hybrid      # 混合引擎
+python scripts/benchmark.py                 # 对比实验 -> experiments/results.json
+```
+
+可选加速（按硬件挑，都不需要 N 卡）：
+
+```bash
+pip install opencv-python-headless scipy    # 经典图像接口
+pip install openvino                        # Intel NPU / 核显
+pip install onnx onnxruntime                # DirectML -> 老 AMD/N卡/Intel 卡
+```
+
+## 数据集
+
+使用 [魔搭 HANA 中文闲聊对话数据集](https://modelscope.cn/datasets/xuanxixue/HANA)（Apache-2.0），本地样例 1000 条对话 / 2000 个问答对。数据作者：玄曦雪。
+
+## 实验结果
+
+见 `experiments/results.json`（HANA 样例，train 800 / test 160，纯 CPU）：
+
+| 指标 | 纯统计（0 参数） | 混合（442k 参数） |
+|---|---|---|
+| 话题命中 @3 | **0.631** | 0.538 |
+| 答案对题度 @3 | **0.364** | 0.293 |
+| 字符 F1 | **0.259** | 0.182 |
+| 平均延迟 | **6.2 ms** | 35.3 ms |
+| 可训练参数 | **0** | 442,497 |
+
+**反直觉但诚实的结论**：零参数统计引擎全面优于 44 万参数的混合引擎。原因是 HANA 是模板化闲聊数据，同一问题对应无数合理回答——可学习的排序目标把唯一"标准答案"当黄金标签反而过拟合，纯纹理相关的统计匹配更鲁棒。
+
+这恰好支持了核心命题：**神经网络无非描述关系，而很多关系用哈希投影 + 图像相关就够了，未必需要反向传播。** 混合引擎并非无用——在有明确唯一答案的任务（分类、精确匹配）上仍有价值；这里的对比只针对开放闲聊。
+
+> 注意：这是概念验证，不是 SOTA。加大数据规模可用 `PPN_CAP=2000 python scripts/benchmark.py`。
+
+纹理可视化样例在 `experiments/textures/`（文字与权重矩阵各自对应的 RGBA 图片）。
+
+### NPU 实测（Intel Core Ultra 5 225F / AI Boost）
+
+OpenVINO 检测到 `CPU / GPU(NVIDIA 5060 Ti) / NPU(Intel AI Boost)`。本项目**只用 NPU 和 CPU，跳过 N 卡**。真实检索负载（800×2304 点积）基准：
+
+| 后端 | 耗时 | 数值误差 |
+|---|---|---|
+| numpy / CPU | **0.11 ms** | 0（基线） |
+| OpenCV / CPU | 4.34 ms | 0 |
+| OpenVINO / NPU | 19.3 ms | 0.256（FP16） |
+
+结论：NPU 可用且数值合理，但单次小检索因调度开销反而慢于 CPU、精度更低。NPU 的价值在批量并发和低功耗持续推理——这已写入 `scripts/bench_npu.py`，可自行复测。
+
+## 项目结构
+
+```
+ppn/
+  codec.py          文本 -> RGBA 纹理（哈希 sketch / n-gram 共现统计）
+  texture.py        纹理化层：像素=神经元，明度=权重，alpha=门控
+  operators.py      关系算子：卷积/相关/金字塔/形态学/反向投影/邻接图
+  backends.py       多后端：numpy/opencv/openvino(NPU,iGPU)/directml
+  qa_statistical.py 纯统计问答（零训练）
+  qa_hybrid.py      混合问答（纹理读出层，手写反向传播）
+scripts/
+  prepare_data.py   数据整理
+  benchmark.py      对比实验 + 后端基准
+  demo.py           交互式问答
+publish/            ModelScope / GitHub 发布脚手架
+```
+
+## 发布
+
+见 `publish/README.md`。代码与模型卡片已备好，**未自动发布**——需要你在有凭证的环境执行。
+
+## License
+
+Apache-2.0
