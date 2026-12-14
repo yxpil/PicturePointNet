@@ -14,7 +14,7 @@ from .operators import (
 )
 from .backends import get_backend, list_backends
 
-__version__ = "0.10.0"
+__version__ = "0.11.0"
 def __getattr__(name):
     """惰性导出：避免 math_ops/router 在包导入时就被拉进来
     （否则 `python -m ppn.math_ops` 会触发 runpy 的重复导入警告）。"""

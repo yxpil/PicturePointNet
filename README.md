@@ -7,7 +7,7 @@
 - **魔搭社区**：[Yxpilow/PicturePointNet](https://modelscope.cn/models/Yxpilow/PicturePointNet)
 - **GitHub**：[yxpil/PicturePointNet](https://github.com/yxpil/PicturePointNet)
 
-> 当前版本 **v0.10.0**：纹理问答 + 日常对话（35 意图）+ 图像算子精确算术（外推 100%）+ 门控 MoE + 冻结可视化 + 跳过训练/算错惩罚 + 7 领域多源对话 + 每像素一个小网络/颜色关系 + 多层 RGBA 图片网络 + 图片层抽象（前馈/池化/读出）+ 卷积 / n-gram 图片层（长训练到 78.8%）+ **稀疏注意力图片网络（注意力就是 N×N 图片，稀疏 = 涂黑其它区域）+ 前沿技术图片词典**，更新日志见文末。
+> 当前版本 **v0.11.0**：纹理问答 + 日常对话（35 意图）+ 图像算子精确算术（外推 100%）+ 门控 MoE + 冻结可视化 + 跳过训练/算错惩罚 + 7 领域多源对话 + 每像素一个小网络/颜色关系 + 多层 RGBA 图片网络 + 图片层抽象（前馈/池化/读出）+ 卷积 / n-gram 图片层（长训练到 78.8%）+ 稀疏注意力图片网络（注意力就是 N×N 图片，稀疏 = 涂黑其它区域）+ 前沿技术图片词典 + **乘法题量堆到 10 万题（外积关系特征，heldout 88.6%，学会建立关系）**，更新日志见文末。
 
 ## 核心映射
 
@@ -487,7 +487,7 @@ python scripts/chat_multi.py --attn "我想退货"  # 用训练好的注意力�
 ### 三个结论
 
 1. **瓶颈是"关系怎么表示"，不是参数量。** 查表基线在训练集内准确率 99%+、heldout 直接归零——它只是背下了答案。同一个读出网络换成位对齐编码就能泛化到新组合。编码方式比模型大小更决定成败，这正是本项目命题的实证。
-2. **乘法差了两倍多，加参数救不回来。** 给乘法补上"数位对关系特征"（把 a 第 i 位与 b 第 j 位的和统计成直方图）后，heldout 从 14.4% 升到 33.7%；但把隐藏层从 96 加到 384，只让训练集冲到 100%，heldout 仍停在 22.6%——纯过拟合。**换成外积 + 对角折叠的算子链后直接 100%**：缺的不是参数，是"跨位耦合"这个关系本身没被画出来。
+2. **乘法差了两倍多，加参数救不回来。** 给乘法补上"数位对关系特征"（把 a 第 i 位与 b 第 j 位的和统计成直方图）后，heldout 从 14.4% 升到 33.7%；但把隐藏层从 96 加到 384，只让训练集冲到 100%，heldout 仍停在 22.6%——纯过拟合。**换成外积 + 对角折叠的算子链后直接 100%**：缺的不是参数，是"跨位耦合"这个关系本身没被画出来。（把题量从两位的 8000 题扩到三位 10 万题、并把外积图摊平进特征，学习模型 heldout 可到 88.6%——见下一节。）
 3. **外推是分水岭。** 学习模型外推全线接近 0；算子链因为是算法本身而非拟合，外推同样精确。**表达能力 ≠ 学习能力**——这两件事经常被混为一谈，这张表就是把它拆开看的证据。
 
 复现：`python scripts/build_math.py && python scripts/eval_math.py`（约 26 秒，纯 CPU）。
@@ -514,9 +514,40 @@ python scripts/chat_multi.py --attn "我想退货"  # 用训练好的注意力�
 | 加法 heldout | 8.6% | 46.2% | 73.7% | **100%** | 100% | 100% |
 | 乘法 heldout | 0.4% | 2.8% | 2.9% | 6.0% | 11.7% | 33.7% |
 
-加法有阈值：800 题 73.7%，2000 题已到顶；乘法给满 8000 题也停在 33.7%。**自主启发 = 编码已覆盖的关系 + 足够样本**：样本量能帮"本来就表示得出"的关系落地，表示不出来的关系加多少样本也白搭。
+加法有阈值：800 题 73.7%，2000 题已到顶；乘法给满 8000 题也停在 33.7%（这是两位空间的上限；扩到三位 10 万题 + 外积关系特征可到 88.6%，见下一节）。**自主启发 = 编码已覆盖的关系 + 足够样本**：样本量能帮"本来就表示得出"的关系落地，表示不出来的关系加多少样本也白搭。
 
 ![跳过训练能否自主启发](experiments/textures/skip_inspire.png)
+
+### 把题量堆到 10 万：乘法学会「建立关系」了吗？（v0.11.0）
+
+两位乘法的所有组合只有 100×100=10000 对，80% 训练集 = 8000 题已经「给满」，所以 heldout 停在 33.7%。要真把题量加到一万、十万，只能把操作数扩到三位（0–999，共 100 万种组合）。`scripts/eval_math_scale.py` 做这个实验：抽 2 千 / 1 万 / 10 万题训练，heldout 固定 4000 道**与训练集严格不相交**的新题。特征两种口径：
+
+- **sum**（235 维）：现有 33.7% 那套 = 64 维数位 one-hot + 9 个数位对的和直方图（0..18，171 维）。
+- **outer**（973 维）：在 sum 上再加 9 个数位对的**外积取值直方图**（a_i·b_j ∈ 0..81，各自 one-hot 82 维，共 738 维）——把 `math_ops` 里那张 3×3 外积图摊平给模型看，9×9 乘法表不必自己背。
+
+三位全域（hidden 96 / batch 128 / lr 3e-3，默认 40 epochs）：
+
+| 训练题量 | sum heldout（训练） | outer heldout（训练） |
+|---|---|---|
+| 2,000 | 0.0%（57.7%） | 0.1%（100%） |
+| 10,000 | 0.2%（6.1%） | 0.4%（23.7%） |
+| 100,000 | 17.0%（18.1%） | 48.5%（52.4%） |
+| 100,000 · outer · 150ep | — | **88.6%**（94.2%，逐位 99.9/99.8/97.2/94.7/96.2/99.5%） |
+| 100,000 · outer · hidden 192 · 40ep | — | 81.0%（90.8%，246,066 参） |
+| 10,000 · outer · 150ep | — | 0.4%（65.0%） |
+
+半区对照（训练与 heldout 都只用 a,b<500，从 25 万对里抽 10 万）：2 千 0.1% / 1 万 1.8% / 10 万 sum 22.5%、**outer 87.2%**；outer 1 万题练 150ep 仍只有 1.7%。换到从未见过的 500–999：整题 0%，但个位 99.9%、十位 97.6% 仍对（高位的乘法表没见过）。
+
+结论：
+
+1. **题量确实能换来「学会」，但存在阈值，落在 1 万到 10 万之间。** 1 万题只会做见过的（150ep 训练 65.0%，heldout 0.4%）；10 万题 heldout 追平训练集，是真的在泛化。
+2. **关系表示决定上限，题量是必要非充分。** 同是 10 万题 40ep，outer 48.5% vs sum 17.0%；outer 150ep 88.6%。但 1 万题 + outer + 150ep 仍是 0.4% —— 题量与关系图缺一不可。
+3. **容量是第二道门槛**：只把 hidden 96→192（40ep），heldout 48.5% → 81.0%。
+4. **「学会关系」= 学到数位间的运算结构，不等于外推新数字**：半区内 87.2%，换没见过的高位 5–9 整题归零、个/十位照对。
+
+![乘法题量实验](experiments/textures/math_scale.png)
+
+诚实记录：初版脚本 `_digits` 用 int8，`100×百位` 溢出（200 变 −56）把三位真值写坏，坏样本又被 `Y<0` 当溢出跳过、整题全对率虚高，首轮结果全部作废；改 int64 后重跑。向量化特征与 `MathCodec.extract(pairwise)` 逐条核对一致，两位 33.7% 锚点复现。
 
 ### 把「算错」画进 RGB：惩罚纹理与算错惩罚训练
 
@@ -643,6 +674,7 @@ scripts/
   build_math.py       批量生成算术题并训练
   eval_math.py        三档 × 三方法评测（查表/算子/学习）
   eval_skip.py        跳过训练：leave-one-op-out + few-shot 曲线
+  eval_math_scale.py  乘法题量实验：2千/1万/10万题 × sum/outer 特征 + 半区/范围外推/容量检验
   eval_penalty.py     算错惩罚训练：四则对照 + 强度扫描
   build_multi_dialogue.py 整理 7 领域公开对话语料 -> data/multi_dialogue.json
   eval_pixel_net.py   多领域路由：零参数/共享/每像素独立 + 鲁棒性
@@ -653,6 +685,7 @@ scripts/
   chat_multi.py       多领域对话命令行（零参数路由 / --net / --layered / --stack / --conv / --attn）
   make_attention_visual.py  稀疏注意力图（mask 图谱 / 架构对照 / 训练后的注意力矩阵与查询区域）
   make_frontier_visual.py   前沿模型技术图片词典（注意力/稀疏/MoE/KV Cache/RoPE/扩散/LoRA…）
+  make_math_scale_visual.py 乘法题量曲线 + 外积关系特征解剖图
   make_*_visual.py    权重/梯度/算术/混淆矩阵/MoE/跳过/惩罚/像素网络可视化
   bench_npu*.py       NPU 基准（单发/批量）
   bench_gpu*.py       新老 GPU API 基准
@@ -672,6 +705,8 @@ python scripts/build_math.py          # 算术训练（约 26s，纯 CPU）
 python scripts/eval_math.py           # 三档 × 三方法评测
 python scripts/eval_skip.py           # 跳过训练能否自主启发（约 1 分钟）
 python scripts/eval_penalty.py        # 算错惩罚训练 + 强度扫描（约 2 分钟）
+python scripts/eval_math_scale.py --long # 乘法题量 2千/1万/10万 + outer 特征 + 长训练（约 12 分钟）
+python scripts/make_math_scale_visual.py # 乘法题量曲线与外积图出图
 python -m ppn.math_ops                # 算子式算术自检（0 失败）
 python scripts/make_training_visual.py # 权重/梯度图片
 python scripts/make_moe_visual.py     # 门控 + 冻结 + 可训练对比图
@@ -705,6 +740,10 @@ Windows 用户直接双击 `start.bat`，菜单里所有实验都能一键跑。
 已发布到 [GitHub](https://github.com/yxpil/PicturePointNet) 与 [魔搭社区](https://modelscope.cn/models/Yxpilow/PicturePointNet)，发布脚本见 `scripts/publish_modelscope.py`、`scripts/upload_now.py`。
 
 ## 更新日志
+
+### v0.11.0 — 2026-12-15
+- **乘法题量实验 `scripts/eval_math_scale.py`**（数据 `experiments/math_scale_results.json`，纯 CPU 约 12 分钟）：两位空间给满 8000 题后，把操作数扩到三位 0–999（100 万对），抽样 2 千 / 1 万 / 10 万题，heldout 4000 道严格不相交；向量化特征（与 `MathCodec.extract(pairwise)` 核对一致）支持 `sum`（235 维）与 `outer`（973 维 = 数位对外积取值直方图 9×82，即 `math_ops` 外积图摊平）。三位全域 40ep：2千 0.0/0.1%、1万 0.2/0.4%、10万 sum 17.0%、outer 48.5%；outer 150ep 10万 **88.6%**（train 94.2%，逐位 99.9/99.8/97.2/94.7/96.2/99.5%）、hidden 192 40ep 81.0%（246,066 参）；10万 outer 逐轮 1.8%→10.7%→…→48.5%→（150ep）88.6%。半区（a,b<500）10万 outer 87.2%；range 500–999 整题 0% 但个位/十位 99.9%/97.6%。结论：题量阈值在 1万~10万之间；关系特征与题量缺一不可（1万+outer+150ep 仍 0.4%）；容量是第二门槛。踩坑：`_digits` 用 int8 在 `100×百位` 溢出写坏真值、坏样本又被 `Y<0` 跳过致全对率虚高，首轮作废，改 int64 重跑；两位 33.7% 锚点复现。
+- 新图 `experiments/textures/math_scale.png`（题量曲线 + 外积图解剖 + 结论），出图脚本 `scripts/make_math_scale_visual.py`。
 
 ### v0.10.0 — 2026-12-15
 - **稀疏注意力图片层 `ppn/sparse_attention.py`**：把注意力看成像素之间的一张 N×N 邻接图（亮 = 有边/在工作，黑 = 被 mask 掉、权重恒 0、不参与加权与回传）。`SparseAttentionPicture`（一层多头，`heads=[{"mask": ...}]` 可异质）支持 `full` / `window(r)` / `dilated(r,d)` / `block(b)` / `global(r)`（窗口 + 8 个角落/边中点全局像素，全局像素自己看全图，Longformer 式）/ `topk(k)`（每行动态选 k 个，其余全黑）；每头共享 4→4 的 `Wq/Wk/Wv`，`A=softmax(QKᵀ/√4)`，`y=0.5(tanh(x+merge)+1)`；可选位置偏置 `P (N,4)`（`pos=True`）。窗口/空洞/块/全局走真正的邻居表稀疏收集（前向 gather，反向 bincount scatter），TopK 先给全 N 个点打分再选 k 个。`AttentionPictureNet`（若干注意力层 + 全图求和读出，手写 backward + Adam，余弦退火/`restore_best`/`save/load`）；`layer_head_attention` / `attention_row_to_pixels` 把训练后的注意力摊回 (N,N) / 16×16 图片。数值梯度自检：静态稀疏 3.0e-3、TopK 8.2e-3、+pos 7.5e-3；64 条小样本 2 层异质 4 头（540 参，密度 5.4%）过拟合 100%。

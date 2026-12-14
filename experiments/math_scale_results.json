@@ -1,0 +1,1534 @@
+{
+  "config": {
+    "hidden": 96,
+    "batch": 128,
+    "lr": 0.003,
+    "epochs": 40,
+    "seed": 0,
+    "n_heldout": 4000,
+    "long_epochs": 150,
+    "modes": {
+      "sum": "base64 + 数位对和直方图 171",
+      "outer": "base64 + 数位对和 171 + 数位对外积取值直方图 9x82=738"
+    }
+  },
+  "runs": [
+    {
+      "name": "mul-2d-8000-sum",
+      "mode": "sum",
+      "n_train": 8000,
+      "in_dim": 235,
+      "hidden": 96,
+      "trainable_params": 43026,
+      "epochs": 40,
+      "batch": 128,
+      "lr": 0.003,
+      "note": "anchor: 现有 33.7% 口径（两位 8000 题，sum 特征）",
+      "train_exact": 0.6884,
+      "heldout_exact": 0.3365,
+      "heldout_digit_acc": [
+        0.998,
+        0.4825,
+        0.6945,
+        0.9715,
+        1.0,
+        1.0
+      ],
+      "digit_acc_train": 0.93,
+      "train_seconds": 1.9,
+      "curve": [
+        {
+          "epoch": 5,
+          "train_digit": 0.7344,
+          "heldout_exact": 0.066
+        },
+        {
+          "epoch": 10,
+          "train_digit": 0.7849,
+          "heldout_exact": 0.1185
+        },
+        {
+          "epoch": 15,
+          "train_digit": 0.8221,
+          "heldout_exact": 0.171
+        },
+        {
+          "epoch": 20,
+          "train_digit": 0.8561,
+          "heldout_exact": 0.211
+        },
+        {
+          "epoch": 25,
+          "train_digit": 0.8828,
+          "heldout_exact": 0.2375
+        },
+        {
+          "epoch": 30,
+          "train_digit": 0.9011,
+          "heldout_exact": 0.2795
+        },
+        {
+          "epoch": 35,
+          "train_digit": 0.9165,
+          "heldout_exact": 0.3045
+        },
+        {
+          "epoch": 40,
+          "train_digit": 0.93,
+          "heldout_exact": 0.3365
+        }
+      ]
+    },
+    {
+      "name": "mul-3d-2k-sum",
+      "mode": "sum",
+      "n_train": 2000,
+      "in_dim": 235,
+      "hidden": 96,
+      "trainable_params": 43026,
+      "epochs": 40,
+      "batch": 128,
+      "lr": 0.003,
+      "note": "三位全域 0..999 随机抽样；heldout 与训练集严格不相交",
+      "train_exact": 0.5765,
+      "heldout_exact": 0.0,
+      "heldout_digit_acc": [
+        0.8283,
+        0.1673,
+        0.1013,
+        0.0978,
+        0.183,
+        0.7725
+      ],
+      "digit_acc_train": 0.8892,
+      "train_seconds": 0.5,
+      "curve": [
+        {
+          "epoch": 5,
+          "train_digit": 0.4125,
+          "heldout_exact": 0.0005
+        },
+        {
+          "epoch": 10,
+          "train_digit": 0.5518,
+          "heldout_exact": 0.0005
+        },
+        {
+          "epoch": 15,
+          "train_digit": 0.6373,
+          "heldout_exact": 0.0003
+        },
+        {
+          "epoch": 20,
+          "train_digit": 0.6985,
+          "heldout_exact": 0.0003
+        },
+        {
+          "epoch": 25,
+          "train_digit": 0.7573,
+          "heldout_exact": 0.0003
+        },
+        {
+          "epoch": 30,
+          "train_digit": 0.8013,
+          "heldout_exact": 0.0005
+        },
+        {
+          "epoch": 35,
+          "train_digit": 0.847,
+          "heldout_exact": 0.0003
+        },
+        {
+          "epoch": 40,
+          "train_digit": 0.8892,
+          "heldout_exact": 0.0
+        }
+      ]
+    },
+    {
+      "name": "mul-3d-2k-outer",
+      "mode": "outer",
+      "n_train": 2000,
+      "in_dim": 973,
+      "hidden": 96,
+      "trainable_params": 113874,
+      "epochs": 40,
+      "batch": 128,
+      "lr": 0.003,
+      "note": "三位全域 0..999 随机抽样；heldout 与训练集严格不相交",
+      "train_exact": 1.0,
+      "heldout_exact": 0.0005,
+      "heldout_digit_acc": [
+        0.9383,
+        0.197,
+        0.108,
+        0.1042,
+        0.205,
+        0.7745
+      ],
+      "digit_acc_train": 1.0,
+      "train_seconds": 1.3,
+      "curve": [
+        {
+          "epoch": 5,
+          "train_digit": 0.5218,
+          "heldout_exact": 0.0005
+        },
+        {
+          "epoch": 10,
+          "train_digit": 0.6733,
+          "heldout_exact": 0.0008
+        },
+        {
+          "epoch": 15,
+          "train_digit": 0.79,
+          "heldout_exact": 0.0005
+        },
+        {
+          "epoch": 20,
+          "train_digit": 0.8835,
+          "heldout_exact": 0.001
+        },
+        {
+          "epoch": 25,
+          "train_digit": 0.9493,
+          "heldout_exact": 0.0005
+        },
+        {
+          "epoch": 30,
+          "train_digit": 0.9882,
+          "heldout_exact": 0.0008
+        },
+        {
+          "epoch": 35,
+          "train_digit": 0.9995,
+          "heldout_exact": 0.0005
+        },
+        {
+          "epoch": 40,
+          "train_digit": 1.0,
+          "heldout_exact": 0.0005
+        }
+      ]
+    },
+    {
+      "name": "mul-3d-10k-sum",
+      "mode": "sum",
+      "n_train": 10000,
+      "in_dim": 235,
+      "hidden": 96,
+      "trainable_params": 43026,
+      "epochs": 40,
+      "batch": 128,
+      "lr": 0.003,
+      "note": "三位全域 0..999 随机抽样；heldout 与训练集严格不相交",
+      "train_exact": 0.0614,
+      "heldout_exact": 0.0022,
+      "heldout_digit_acc": [
+        0.9732,
+        0.3033,
+        0.1075,
+        0.1103,
+        0.3367,
+        0.911
+      ],
+      "digit_acc_train": 0.6503,
+      "train_seconds": 2.2,
+      "curve": [
+        {
+          "epoch": 5,
+          "train_digit": 0.4613,
+          "heldout_exact": 0.001
+        },
+        {
+          "epoch": 10,
+          "train_digit": 0.5153,
+          "heldout_exact": 0.0005
+        },
+        {
+          "epoch": 15,
+          "train_digit": 0.5536,
+          "heldout_exact": 0.0015
+        },
+        {
+          "epoch": 20,
+          "train_digit": 0.582,
+          "heldout_exact": 0.0018
+        },
+        {
+          "epoch": 25,
+          "train_digit": 0.6049,
+          "heldout_exact": 0.0027
+        },
+        {
+          "epoch": 30,
+          "train_digit": 0.623,
+          "heldout_exact": 0.002
+        },
+        {
+          "epoch": 35,
+          "train_digit": 0.6399,
+          "heldout_exact": 0.0022
+        },
+        {
+          "epoch": 40,
+          "train_digit": 0.6503,
+          "heldout_exact": 0.0022
+        }
+      ]
+    },
+    {
+      "name": "mul-3d-10k-outer",
+      "mode": "outer",
+      "n_train": 10000,
+      "in_dim": 973,
+      "hidden": 96,
+      "trainable_params": 113874,
+      "epochs": 40,
+      "batch": 128,
+      "lr": 0.003,
+      "note": "三位全域 0..999 随机抽样；heldout 与训练集严格不相交",
+      "train_exact": 0.2374,
+      "heldout_exact": 0.0045,
+      "heldout_digit_acc": [
+        0.969,
+        0.398,
+        0.1032,
+        0.1042,
+        0.493,
+        0.9097
+      ],
+      "digit_acc_train": 0.786,
+      "train_seconds": 4.7,
+      "curve": [
+        {
+          "epoch": 5,
+          "train_digit": 0.5261,
+          "heldout_exact": 0.0027
+        },
+        {
+          "epoch": 10,
+          "train_digit": 0.6097,
+          "heldout_exact": 0.004
+        },
+        {
+          "epoch": 15,
+          "train_digit": 0.6643,
+          "heldout_exact": 0.002
+        },
+        {
+          "epoch": 20,
+          "train_digit": 0.6996,
+          "heldout_exact": 0.004
+        },
+        {
+          "epoch": 25,
+          "train_digit": 0.7255,
+          "heldout_exact": 0.005
+        },
+        {
+          "epoch": 30,
+          "train_digit": 0.7554,
+          "heldout_exact": 0.0045
+        },
+        {
+          "epoch": 35,
+          "train_digit": 0.7726,
+          "heldout_exact": 0.0032
+        },
+        {
+          "epoch": 40,
+          "train_digit": 0.786,
+          "heldout_exact": 0.0045
+        }
+      ]
+    },
+    {
+      "name": "mul-3d-100k-sum",
+      "mode": "sum",
+      "n_train": 100000,
+      "in_dim": 235,
+      "hidden": 96,
+      "trainable_params": 43026,
+      "epochs": 40,
+      "batch": 128,
+      "lr": 0.003,
+      "note": "三位全域 0..999 随机抽样；heldout 与训练集严格不相交",
+      "train_exact": 0.1808,
+      "heldout_exact": 0.1695,
+      "heldout_digit_acc": [
+        0.999,
+        0.9872,
+        0.6245,
+        0.2625,
+        0.892,
+        0.9908
+      ],
+      "digit_acc_train": 0.7974,
+      "train_seconds": 27.7,
+      "curve": [
+        {
+          "epoch": 5,
+          "train_digit": 0.6026,
+          "heldout_exact": 0.0047
+        },
+        {
+          "epoch": 10,
+          "train_digit": 0.6744,
+          "heldout_exact": 0.0083
+        },
+        {
+          "epoch": 15,
+          "train_digit": 0.6905,
+          "heldout_exact": 0.018
+        },
+        {
+          "epoch": 20,
+          "train_digit": 0.6992,
+          "heldout_exact": 0.0248
+        },
+        {
+          "epoch": 25,
+          "train_digit": 0.7131,
+          "heldout_exact": 0.0398
+        },
+        {
+          "epoch": 30,
+          "train_digit": 0.7449,
+          "heldout_exact": 0.0808
+        },
+        {
+          "epoch": 35,
+          "train_digit": 0.7659,
+          "heldout_exact": 0.1115
+        },
+        {
+          "epoch": 40,
+          "train_digit": 0.7974,
+          "heldout_exact": 0.1695
+        }
+      ]
+    },
+    {
+      "name": "mul-3d-100k-outer",
+      "mode": "outer",
+      "n_train": 100000,
+      "in_dim": 973,
+      "hidden": 96,
+      "trainable_params": 113874,
+      "epochs": 40,
+      "batch": 128,
+      "lr": 0.003,
+      "note": "三位全域 0..999 随机抽样；heldout 与训练集严格不相交",
+      "train_exact": 0.5242,
+      "heldout_exact": 0.4848,
+      "heldout_digit_acc": [
+        0.9998,
+        0.996,
+        0.6002,
+        0.8745,
+        0.945,
+        0.988
+      ],
+      "digit_acc_train": 0.908,
+      "train_seconds": 55.7,
+      "curve": [
+        {
+          "epoch": 5,
+          "train_digit": 0.6849,
+          "heldout_exact": 0.0177
+        },
+        {
+          "epoch": 10,
+          "train_digit": 0.7953,
+          "heldout_exact": 0.107
+        },
+        {
+          "epoch": 15,
+          "train_digit": 0.8273,
+          "heldout_exact": 0.1472
+        },
+        {
+          "epoch": 20,
+          "train_digit": 0.8376,
+          "heldout_exact": 0.1578
+        },
+        {
+          "epoch": 25,
+          "train_digit": 0.8446,
+          "heldout_exact": 0.1797
+        },
+        {
+          "epoch": 30,
+          "train_digit": 0.8494,
+          "heldout_exact": 0.1847
+        },
+        {
+          "epoch": 35,
+          "train_digit": 0.8576,
+          "heldout_exact": 0.2035
+        },
+        {
+          "epoch": 40,
+          "train_digit": 0.908,
+          "heldout_exact": 0.4848
+        }
+      ]
+    },
+    {
+      "name": "mul-half-2k-sum",
+      "mode": "sum",
+      "n_train": 2000,
+      "in_dim": 235,
+      "hidden": 96,
+      "trainable_params": 43026,
+      "epochs": 40,
+      "batch": 128,
+      "lr": 0.003,
+      "note": "半区 a,b<500（heldout 从剩余 15 万组合抽、排除训练集）；range=500..999 高位 5..9 未见",
+      "train_exact": 0.526,
+      "heldout_exact": 0.0008,
+      "heldout_digit_acc": [
+        0.8672,
+        0.1807,
+        0.1055,
+        0.1293,
+        0.4592,
+        0.9593
+      ],
+      "digit_acc_train": 0.8828,
+      "train_seconds": 0.5,
+      "curve": [
+        {
+          "epoch": 5,
+          "train_digit": 0.4473,
+          "heldout_exact": 0.0008
+        },
+        {
+          "epoch": 10,
+          "train_digit": 0.5736,
+          "heldout_exact": 0.0013
+        },
+        {
+          "epoch": 15,
+          "train_digit": 0.6554,
+          "heldout_exact": 0.0018
+        },
+        {
+          "epoch": 20,
+          "train_digit": 0.7123,
+          "heldout_exact": 0.0022
+        },
+        {
+          "epoch": 25,
+          "train_digit": 0.7649,
+          "heldout_exact": 0.0018
+        },
+        {
+          "epoch": 30,
+          "train_digit": 0.8049,
+          "heldout_exact": 0.0008
+        },
+        {
+          "epoch": 35,
+          "train_digit": 0.8483,
+          "heldout_exact": 0.0008
+        },
+        {
+          "epoch": 40,
+          "train_digit": 0.8828,
+          "heldout_exact": 0.0008
+        }
+      ],
+      "range_500_999_exact": 0.0,
+      "range_500_999_digit_acc": [
+        0.849,
+        0.1725,
+        0.0973,
+        0.1017,
+        0.1087,
+        0.0
+      ]
+    },
+    {
+      "name": "mul-half-2k-outer",
+      "mode": "outer",
+      "n_train": 2000,
+      "in_dim": 973,
+      "hidden": 96,
+      "trainable_params": 113874,
+      "epochs": 40,
+      "batch": 128,
+      "lr": 0.003,
+      "note": "半区 a,b<500（heldout 从剩余 15 万组合抽、排除训练集）；range=500..999 高位 5..9 未见",
+      "train_exact": 0.991,
+      "heldout_exact": 0.003,
+      "heldout_digit_acc": [
+        0.948,
+        0.2145,
+        0.1013,
+        0.1395,
+        0.4675,
+        0.9543
+      ],
+      "digit_acc_train": 0.9952,
+      "train_seconds": 1.1,
+      "curve": [
+        {
+          "epoch": 5,
+          "train_digit": 0.5571,
+          "heldout_exact": 0.0045
+        },
+        {
+          "epoch": 10,
+          "train_digit": 0.6863,
+          "heldout_exact": 0.0032
+        },
+        {
+          "epoch": 15,
+          "train_digit": 0.7672,
+          "heldout_exact": 0.0035
+        },
+        {
+          "epoch": 20,
+          "train_digit": 0.8407,
+          "heldout_exact": 0.0032
+        },
+        {
+          "epoch": 25,
+          "train_digit": 0.8977,
+          "heldout_exact": 0.0022
+        },
+        {
+          "epoch": 30,
+          "train_digit": 0.9513,
+          "heldout_exact": 0.003
+        },
+        {
+          "epoch": 35,
+          "train_digit": 0.9833,
+          "heldout_exact": 0.0022
+        },
+        {
+          "epoch": 40,
+          "train_digit": 0.9952,
+          "heldout_exact": 0.003
+        }
+      ],
+      "range_500_999_exact": 0.0,
+      "range_500_999_digit_acc": [
+        0.9605,
+        0.2122,
+        0.1032,
+        0.1022,
+        0.0945,
+        0.0003
+      ]
+    },
+    {
+      "name": "mul-half-10k-sum",
+      "mode": "sum",
+      "n_train": 10000,
+      "in_dim": 235,
+      "hidden": 96,
+      "trainable_params": 43026,
+      "epochs": 40,
+      "batch": 128,
+      "lr": 0.003,
+      "note": "半区 a,b<500（heldout 从剩余 15 万组合抽、排除训练集）；range=500..999 高位 5..9 未见",
+      "train_exact": 0.1002,
+      "heldout_exact": 0.0105,
+      "heldout_digit_acc": [
+        0.9855,
+        0.368,
+        0.1065,
+        0.1935,
+        0.8283,
+        0.9848
+      ],
+      "digit_acc_train": 0.7218,
+      "train_seconds": 2.4,
+      "curve": [
+        {
+          "epoch": 5,
+          "train_digit": 0.5454,
+          "heldout_exact": 0.0035
+        },
+        {
+          "epoch": 10,
+          "train_digit": 0.6099,
+          "heldout_exact": 0.0053
+        },
+        {
+          "epoch": 15,
+          "train_digit": 0.6405,
+          "heldout_exact": 0.0083
+        },
+        {
+          "epoch": 20,
+          "train_digit": 0.6638,
+          "heldout_exact": 0.009
+        },
+        {
+          "epoch": 25,
+          "train_digit": 0.6827,
+          "heldout_exact": 0.0088
+        },
+        {
+          "epoch": 30,
+          "train_digit": 0.6958,
+          "heldout_exact": 0.0105
+        },
+        {
+          "epoch": 35,
+          "train_digit": 0.7101,
+          "heldout_exact": 0.0075
+        },
+        {
+          "epoch": 40,
+          "train_digit": 0.7218,
+          "heldout_exact": 0.0105
+        }
+      ],
+      "range_500_999_exact": 0.0,
+      "range_500_999_digit_acc": [
+        0.9545,
+        0.3538,
+        0.1017,
+        0.097,
+        0.1008,
+        0.0
+      ]
+    },
+    {
+      "name": "mul-half-10k-outer",
+      "mode": "outer",
+      "n_train": 10000,
+      "in_dim": 973,
+      "hidden": 96,
+      "trainable_params": 113874,
+      "epochs": 40,
+      "batch": 128,
+      "lr": 0.003,
+      "note": "半区 a,b<500（heldout 从剩余 15 万组合抽、排除训练集）；range=500..999 高位 5..9 未见",
+      "train_exact": 0.293,
+      "heldout_exact": 0.0177,
+      "heldout_digit_acc": [
+        0.981,
+        0.4517,
+        0.117,
+        0.2948,
+        0.7985,
+        0.9882
+      ],
+      "digit_acc_train": 0.8227,
+      "train_seconds": 4.7,
+      "curve": [
+        {
+          "epoch": 5,
+          "train_digit": 0.5956,
+          "heldout_exact": 0.0077
+        },
+        {
+          "epoch": 10,
+          "train_digit": 0.6654,
+          "heldout_exact": 0.0107
+        },
+        {
+          "epoch": 15,
+          "train_digit": 0.7094,
+          "heldout_exact": 0.0145
+        },
+        {
+          "epoch": 20,
+          "train_digit": 0.7408,
+          "heldout_exact": 0.0125
+        },
+        {
+          "epoch": 25,
+          "train_digit": 0.7672,
+          "heldout_exact": 0.014
+        },
+        {
+          "epoch": 30,
+          "train_digit": 0.7854,
+          "heldout_exact": 0.0173
+        },
+        {
+          "epoch": 35,
+          "train_digit": 0.8061,
+          "heldout_exact": 0.019
+        },
+        {
+          "epoch": 40,
+          "train_digit": 0.8227,
+          "heldout_exact": 0.0177
+        }
+      ],
+      "range_500_999_exact": 0.0,
+      "range_500_999_digit_acc": [
+        0.9782,
+        0.4567,
+        0.1095,
+        0.1037,
+        0.092,
+        0.0
+      ]
+    },
+    {
+      "name": "mul-half-100k-sum",
+      "mode": "sum",
+      "n_train": 100000,
+      "in_dim": 235,
+      "hidden": 96,
+      "trainable_params": 43026,
+      "epochs": 40,
+      "batch": 128,
+      "lr": 0.003,
+      "note": "半区 a,b<500（heldout 从剩余 15 万组合抽、排除训练集）；range=500..999 高位 5..9 未见",
+      "train_exact": 0.2446,
+      "heldout_exact": 0.225,
+      "heldout_digit_acc": [
+        0.9995,
+        0.996,
+        0.2752,
+        0.8882,
+        0.9732,
+        0.9988
+      ],
+      "digit_acc_train": 0.856,
+      "train_seconds": 31.7,
+      "curve": [
+        {
+          "epoch": 5,
+          "train_digit": 0.6904,
+          "heldout_exact": 0.0343
+        },
+        {
+          "epoch": 10,
+          "train_digit": 0.7985,
+          "heldout_exact": 0.0843
+        },
+        {
+          "epoch": 15,
+          "train_digit": 0.8205,
+          "heldout_exact": 0.1022
+        },
+        {
+          "epoch": 20,
+          "train_digit": 0.8314,
+          "heldout_exact": 0.1338
+        },
+        {
+          "epoch": 25,
+          "train_digit": 0.8377,
+          "heldout_exact": 0.1298
+        },
+        {
+          "epoch": 30,
+          "train_digit": 0.8402,
+          "heldout_exact": 0.1462
+        },
+        {
+          "epoch": 35,
+          "train_digit": 0.8447,
+          "heldout_exact": 0.1675
+        },
+        {
+          "epoch": 40,
+          "train_digit": 0.856,
+          "heldout_exact": 0.225
+        }
+      ],
+      "range_500_999_exact": 0.0,
+      "range_500_999_digit_acc": [
+        0.99,
+        0.5375,
+        0.1207,
+        0.1035,
+        0.0953,
+        0.0
+      ]
+    },
+    {
+      "name": "mul-half-100k-outer",
+      "mode": "outer",
+      "n_train": 100000,
+      "in_dim": 973,
+      "hidden": 96,
+      "trainable_params": 113874,
+      "epochs": 40,
+      "batch": 128,
+      "lr": 0.003,
+      "note": "半区 a,b<500（heldout 从剩余 15 万组合抽、排除训练集）；range=500..999 高位 5..9 未见",
+      "train_exact": 0.9072,
+      "heldout_exact": 0.8718,
+      "heldout_digit_acc": [
+        0.9998,
+        0.9945,
+        0.967,
+        0.9275,
+        0.9762,
+        0.9962
+      ],
+      "digit_acc_train": 0.9834,
+      "train_seconds": 58.1,
+      "curve": [
+        {
+          "epoch": 5,
+          "train_digit": 0.7964,
+          "heldout_exact": 0.0695
+        },
+        {
+          "epoch": 10,
+          "train_digit": 0.8257,
+          "heldout_exact": 0.102
+        },
+        {
+          "epoch": 15,
+          "train_digit": 0.8418,
+          "heldout_exact": 0.1578
+        },
+        {
+          "epoch": 20,
+          "train_digit": 0.852,
+          "heldout_exact": 0.218
+        },
+        {
+          "epoch": 25,
+          "train_digit": 0.9067,
+          "heldout_exact": 0.5497
+        },
+        {
+          "epoch": 30,
+          "train_digit": 0.9651,
+          "heldout_exact": 0.781
+        },
+        {
+          "epoch": 35,
+          "train_digit": 0.9767,
+          "heldout_exact": 0.831
+        },
+        {
+          "epoch": 40,
+          "train_digit": 0.9834,
+          "heldout_exact": 0.8718
+        }
+      ],
+      "range_500_999_exact": 0.0,
+      "range_500_999_digit_acc": [
+        0.9985,
+        0.9758,
+        0.105,
+        0.1195,
+        0.1123,
+        0.0
+      ]
+    },
+    {
+      "name": "mul-3d-100k-outer-h192",
+      "mode": "outer",
+      "n_train": 100000,
+      "in_dim": 973,
+      "hidden": 192,
+      "trainable_params": 246066,
+      "epochs": 40,
+      "batch": 128,
+      "lr": 0.003,
+      "note": "容量检验：hidden 96->192，参数约 2 倍",
+      "train_exact": 0.9082,
+      "heldout_exact": 0.81,
+      "heldout_digit_acc": [
+        0.9995,
+        0.9912,
+        0.9798,
+        0.8732,
+        0.9527,
+        0.993
+      ],
+      "digit_acc_train": 0.9834,
+      "train_seconds": 147.1,
+      "curve": [
+        {
+          "epoch": 5,
+          "train_digit": 0.7662,
+          "heldout_exact": 0.098
+        },
+        {
+          "epoch": 10,
+          "train_digit": 0.872,
+          "heldout_exact": 0.3578
+        },
+        {
+          "epoch": 15,
+          "train_digit": 0.9516,
+          "heldout_exact": 0.6835
+        },
+        {
+          "epoch": 20,
+          "train_digit": 0.9682,
+          "heldout_exact": 0.7525
+        },
+        {
+          "epoch": 25,
+          "train_digit": 0.9751,
+          "heldout_exact": 0.757
+        },
+        {
+          "epoch": 30,
+          "train_digit": 0.979,
+          "heldout_exact": 0.7762
+        },
+        {
+          "epoch": 35,
+          "train_digit": 0.9815,
+          "heldout_exact": 0.81
+        },
+        {
+          "epoch": 40,
+          "train_digit": 0.9834,
+          "heldout_exact": 0.81
+        }
+      ]
+    },
+    {
+      "name": "mul-3d-10k-outer-long",
+      "mode": "outer",
+      "n_train": 10000,
+      "in_dim": 973,
+      "hidden": 96,
+      "trainable_params": 113874,
+      "epochs": 150,
+      "batch": 128,
+      "lr": 0.003,
+      "note": "长训练 150 epochs",
+      "train_exact": 0.6496,
+      "heldout_exact": 0.0043,
+      "heldout_digit_acc": [
+        0.942,
+        0.3865,
+        0.1022,
+        0.1187,
+        0.482,
+        0.8802
+      ],
+      "digit_acc_train": 0.9137,
+      "train_seconds": 21.4,
+      "curve": [
+        {
+          "epoch": 5,
+          "train_digit": 0.5261,
+          "heldout_exact": 0.0027
+        },
+        {
+          "epoch": 10,
+          "train_digit": 0.6097,
+          "heldout_exact": 0.004
+        },
+        {
+          "epoch": 15,
+          "train_digit": 0.6643,
+          "heldout_exact": 0.002
+        },
+        {
+          "epoch": 20,
+          "train_digit": 0.6996,
+          "heldout_exact": 0.004
+        },
+        {
+          "epoch": 25,
+          "train_digit": 0.7255,
+          "heldout_exact": 0.005
+        },
+        {
+          "epoch": 30,
+          "train_digit": 0.7554,
+          "heldout_exact": 0.0045
+        },
+        {
+          "epoch": 35,
+          "train_digit": 0.7726,
+          "heldout_exact": 0.0032
+        },
+        {
+          "epoch": 40,
+          "train_digit": 0.786,
+          "heldout_exact": 0.0045
+        },
+        {
+          "epoch": 45,
+          "train_digit": 0.799,
+          "heldout_exact": 0.004
+        },
+        {
+          "epoch": 50,
+          "train_digit": 0.8121,
+          "heldout_exact": 0.004
+        },
+        {
+          "epoch": 55,
+          "train_digit": 0.8223,
+          "heldout_exact": 0.003
+        },
+        {
+          "epoch": 60,
+          "train_digit": 0.8364,
+          "heldout_exact": 0.0037
+        },
+        {
+          "epoch": 65,
+          "train_digit": 0.8403,
+          "heldout_exact": 0.0043
+        },
+        {
+          "epoch": 70,
+          "train_digit": 0.8461,
+          "heldout_exact": 0.0045
+        },
+        {
+          "epoch": 75,
+          "train_digit": 0.8524,
+          "heldout_exact": 0.0037
+        },
+        {
+          "epoch": 80,
+          "train_digit": 0.855,
+          "heldout_exact": 0.0035
+        },
+        {
+          "epoch": 85,
+          "train_digit": 0.8656,
+          "heldout_exact": 0.004
+        },
+        {
+          "epoch": 90,
+          "train_digit": 0.8702,
+          "heldout_exact": 0.0053
+        },
+        {
+          "epoch": 95,
+          "train_digit": 0.8803,
+          "heldout_exact": 0.0043
+        },
+        {
+          "epoch": 100,
+          "train_digit": 0.8831,
+          "heldout_exact": 0.0037
+        },
+        {
+          "epoch": 105,
+          "train_digit": 0.8831,
+          "heldout_exact": 0.003
+        },
+        {
+          "epoch": 110,
+          "train_digit": 0.8934,
+          "heldout_exact": 0.004
+        },
+        {
+          "epoch": 115,
+          "train_digit": 0.8949,
+          "heldout_exact": 0.0037
+        },
+        {
+          "epoch": 120,
+          "train_digit": 0.9034,
+          "heldout_exact": 0.0035
+        },
+        {
+          "epoch": 125,
+          "train_digit": 0.8984,
+          "heldout_exact": 0.0045
+        },
+        {
+          "epoch": 130,
+          "train_digit": 0.9064,
+          "heldout_exact": 0.0045
+        },
+        {
+          "epoch": 135,
+          "train_digit": 0.9029,
+          "heldout_exact": 0.0047
+        },
+        {
+          "epoch": 140,
+          "train_digit": 0.919,
+          "heldout_exact": 0.0047
+        },
+        {
+          "epoch": 145,
+          "train_digit": 0.9104,
+          "heldout_exact": 0.004
+        },
+        {
+          "epoch": 150,
+          "train_digit": 0.9137,
+          "heldout_exact": 0.0043
+        }
+      ]
+    },
+    {
+      "name": "mul-3d-100k-outer-long",
+      "mode": "outer",
+      "n_train": 100000,
+      "in_dim": 973,
+      "hidden": 96,
+      "trainable_params": 113874,
+      "epochs": 150,
+      "batch": 128,
+      "lr": 0.003,
+      "note": "长训练 150 epochs",
+      "train_exact": 0.9424,
+      "heldout_exact": 0.8862,
+      "heldout_digit_acc": [
+        0.9995,
+        0.9982,
+        0.9718,
+        0.9473,
+        0.9615,
+        0.9952
+      ],
+      "digit_acc_train": 0.9899,
+      "train_seconds": 339.2,
+      "curve": [
+        {
+          "epoch": 5,
+          "train_digit": 0.6849,
+          "heldout_exact": 0.0177
+        },
+        {
+          "epoch": 10,
+          "train_digit": 0.7953,
+          "heldout_exact": 0.107
+        },
+        {
+          "epoch": 15,
+          "train_digit": 0.8273,
+          "heldout_exact": 0.1472
+        },
+        {
+          "epoch": 20,
+          "train_digit": 0.8376,
+          "heldout_exact": 0.1578
+        },
+        {
+          "epoch": 25,
+          "train_digit": 0.8446,
+          "heldout_exact": 0.1797
+        },
+        {
+          "epoch": 30,
+          "train_digit": 0.8494,
+          "heldout_exact": 0.1847
+        },
+        {
+          "epoch": 35,
+          "train_digit": 0.8576,
+          "heldout_exact": 0.2035
+        },
+        {
+          "epoch": 40,
+          "train_digit": 0.908,
+          "heldout_exact": 0.4848
+        },
+        {
+          "epoch": 45,
+          "train_digit": 0.949,
+          "heldout_exact": 0.6907
+        },
+        {
+          "epoch": 50,
+          "train_digit": 0.9594,
+          "heldout_exact": 0.7087
+        },
+        {
+          "epoch": 55,
+          "train_digit": 0.9672,
+          "heldout_exact": 0.7718
+        },
+        {
+          "epoch": 60,
+          "train_digit": 0.9723,
+          "heldout_exact": 0.8073
+        },
+        {
+          "epoch": 65,
+          "train_digit": 0.9763,
+          "heldout_exact": 0.8133
+        },
+        {
+          "epoch": 70,
+          "train_digit": 0.9784,
+          "heldout_exact": 0.8133
+        },
+        {
+          "epoch": 75,
+          "train_digit": 0.9798,
+          "heldout_exact": 0.8203
+        },
+        {
+          "epoch": 80,
+          "train_digit": 0.9804,
+          "heldout_exact": 0.8532
+        },
+        {
+          "epoch": 85,
+          "train_digit": 0.9822,
+          "heldout_exact": 0.8572
+        },
+        {
+          "epoch": 90,
+          "train_digit": 0.9839,
+          "heldout_exact": 0.8468
+        },
+        {
+          "epoch": 95,
+          "train_digit": 0.9857,
+          "heldout_exact": 0.8548
+        },
+        {
+          "epoch": 100,
+          "train_digit": 0.9857,
+          "heldout_exact": 0.8778
+        },
+        {
+          "epoch": 105,
+          "train_digit": 0.9861,
+          "heldout_exact": 0.8765
+        },
+        {
+          "epoch": 110,
+          "train_digit": 0.9863,
+          "heldout_exact": 0.874
+        },
+        {
+          "epoch": 115,
+          "train_digit": 0.9878,
+          "heldout_exact": 0.8648
+        },
+        {
+          "epoch": 120,
+          "train_digit": 0.987,
+          "heldout_exact": 0.884
+        },
+        {
+          "epoch": 125,
+          "train_digit": 0.9879,
+          "heldout_exact": 0.8795
+        },
+        {
+          "epoch": 130,
+          "train_digit": 0.9878,
+          "heldout_exact": 0.8848
+        },
+        {
+          "epoch": 135,
+          "train_digit": 0.9883,
+          "heldout_exact": 0.8852
+        },
+        {
+          "epoch": 140,
+          "train_digit": 0.9888,
+          "heldout_exact": 0.8745
+        },
+        {
+          "epoch": 145,
+          "train_digit": 0.9893,
+          "heldout_exact": 0.8982
+        },
+        {
+          "epoch": 150,
+          "train_digit": 0.9899,
+          "heldout_exact": 0.8862
+        }
+      ]
+    },
+    {
+      "name": "mul-half-10k-outer-long",
+      "mode": "outer",
+      "n_train": 10000,
+      "in_dim": 973,
+      "hidden": 96,
+      "trainable_params": 113874,
+      "epochs": 150,
+      "batch": 128,
+      "lr": 0.003,
+      "note": "半区 1 万题长训练 150 epochs",
+      "train_exact": 0.7662,
+      "heldout_exact": 0.0168,
+      "heldout_digit_acc": [
+        0.9513,
+        0.4318,
+        0.1118,
+        0.3715,
+        0.7825,
+        0.9805
+      ],
+      "digit_acc_train": 0.9401,
+      "train_seconds": 21.8,
+      "curve": [
+        {
+          "epoch": 5,
+          "train_digit": 0.5956,
+          "heldout_exact": 0.0077
+        },
+        {
+          "epoch": 10,
+          "train_digit": 0.6654,
+          "heldout_exact": 0.0107
+        },
+        {
+          "epoch": 15,
+          "train_digit": 0.7094,
+          "heldout_exact": 0.0145
+        },
+        {
+          "epoch": 20,
+          "train_digit": 0.7408,
+          "heldout_exact": 0.0125
+        },
+        {
+          "epoch": 25,
+          "train_digit": 0.7672,
+          "heldout_exact": 0.014
+        },
+        {
+          "epoch": 30,
+          "train_digit": 0.7854,
+          "heldout_exact": 0.0173
+        },
+        {
+          "epoch": 35,
+          "train_digit": 0.8061,
+          "heldout_exact": 0.019
+        },
+        {
+          "epoch": 40,
+          "train_digit": 0.8227,
+          "heldout_exact": 0.0177
+        },
+        {
+          "epoch": 45,
+          "train_digit": 0.8367,
+          "heldout_exact": 0.0213
+        },
+        {
+          "epoch": 50,
+          "train_digit": 0.8466,
+          "heldout_exact": 0.0222
+        },
+        {
+          "epoch": 55,
+          "train_digit": 0.8577,
+          "heldout_exact": 0.0215
+        },
+        {
+          "epoch": 60,
+          "train_digit": 0.8629,
+          "heldout_exact": 0.019
+        },
+        {
+          "epoch": 65,
+          "train_digit": 0.8772,
+          "heldout_exact": 0.0213
+        },
+        {
+          "epoch": 70,
+          "train_digit": 0.8821,
+          "heldout_exact": 0.0195
+        },
+        {
+          "epoch": 75,
+          "train_digit": 0.8844,
+          "heldout_exact": 0.0203
+        },
+        {
+          "epoch": 80,
+          "train_digit": 0.8908,
+          "heldout_exact": 0.0203
+        },
+        {
+          "epoch": 85,
+          "train_digit": 0.9008,
+          "heldout_exact": 0.0195
+        },
+        {
+          "epoch": 90,
+          "train_digit": 0.9066,
+          "heldout_exact": 0.0175
+        },
+        {
+          "epoch": 95,
+          "train_digit": 0.9097,
+          "heldout_exact": 0.0182
+        },
+        {
+          "epoch": 100,
+          "train_digit": 0.9151,
+          "heldout_exact": 0.019
+        },
+        {
+          "epoch": 105,
+          "train_digit": 0.9168,
+          "heldout_exact": 0.0173
+        },
+        {
+          "epoch": 110,
+          "train_digit": 0.9172,
+          "heldout_exact": 0.0168
+        },
+        {
+          "epoch": 115,
+          "train_digit": 0.9284,
+          "heldout_exact": 0.0158
+        },
+        {
+          "epoch": 120,
+          "train_digit": 0.923,
+          "heldout_exact": 0.0165
+        },
+        {
+          "epoch": 125,
+          "train_digit": 0.9314,
+          "heldout_exact": 0.018
+        },
+        {
+          "epoch": 130,
+          "train_digit": 0.9274,
+          "heldout_exact": 0.017
+        },
+        {
+          "epoch": 135,
+          "train_digit": 0.9398,
+          "heldout_exact": 0.019
+        },
+        {
+          "epoch": 140,
+          "train_digit": 0.9372,
+          "heldout_exact": 0.0208
+        },
+        {
+          "epoch": 145,
+          "train_digit": 0.9412,
+          "heldout_exact": 0.0192
+        },
+        {
+          "epoch": 150,
+          "train_digit": 0.9401,
+          "heldout_exact": 0.0168
+        }
+      ],
+      "range_500_999_exact": 0.0,
+      "range_500_999_digit_acc": [
+        0.9415,
+        0.4495,
+        0.1042,
+        0.1105,
+        0.095,
+        0.0
+      ]
+    }
+  ],
+  "feature_parity_check": "vectorized == MathCodec.extract(pairwise) on 16 samples (mul)",
+  "total_seconds": 722.8
+}
