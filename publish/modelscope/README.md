@@ -316,6 +316,45 @@ python scripts/make_conv_visual.py            # 卷积/n-gram 图
 python scripts/chat_multi.py --conv "我想退货" # 卷积/n-gram 图片栈路由
 ```
 
+## 稀疏注意力图片网络：把 N×N 邻接图涂黑，其它区域不工作（v0.10.0）
+
+注意力 = 给像素两两之间加边。把 256 个像素两两权重 `A[p,q]` 画成一张 N×N 的图：**亮 = 有边、在工作；黑 = 被 mask 掉、权重恒 0、不参与加权也不参与回传**。稀疏注意力就是把图涂黑（`ppn/sparse_attention.py`）：
+
+| 头类型 | 谁在工作 | 每像素边数 / 密度 | 30ep 测试 acc |
+|---|---|---|---|
+| `attn-full` 全注意力 full（1 头） | 全部 256 像素 | 256 / 100.0% | 46.7% |
+| `attn-win1` 滑动窗口 win1（1 头） | 只看 3×3 邻域 | 8 / 3.2% | 46.3% |
+| `attn-win2` 滑动窗口 win2（1 头） | 只看 5×5 邻域 | 21 / 8.4% | 46.8% |
+| `attn-dil2` 空洞 dil2（1 头） | 9 个点隔 2 像素（受野 5×5） | 8 / 2.9% | 47.3% |
+| `attn-block4` 块稀疏 block4（1 头） | 4×4 块内 16 个邻居，块间不通信 | 16 / 6.2% | 46.3% |
+| `attn-global1` 全局+窗口 glob1（1 头） | 3×3 邻域 + 8 个角落/边中点全局像素 | 24 / 9.3% | 45.0% |
+| `attn-topk8` TopK 动态 k=8（1 头） | 每行现场选 8 个，其余 N−8 个全黑 | 8 / 3.1% | 44.2% |
+| `attn-topk16` TopK 动态 k=16（1 头） | 每行现场选 16 个，其余 N−16 个全黑 | 16 / 6.2% | 44.2% |
+| `attn-mha-full4` 4 头全注意力 | 4 张全亮的注意力图 | 256 / 100.0% | 46.6% |
+| `attn-mha-mixed4` 4 头异质稀疏 | win1 + dil2 + glob1 + topk16 | 14 / 5.4% | 50.4% |
+| `attn-mha-mixed4-2L` 4 头异质稀疏 ×2 层 | 同上叠两层（555 参） | 16 / 6.1% | 46.3% |
+| `attn-win2-2L` 单头 win2 ×2 层 | 两层 5×5 窗口（171 参） | 21 / 8.4% | 46.7% |
+| `attn-mha-mixed4+pos` 4 头异质稀疏 + 位置偏置 P | 同上 + 每像素 4 通道 P（+1,024 参） | 14 / 5.4% | 56.8% |
+| `attn-win2+pos` 单头 win2 + 位置偏置 P | 5×5 窗口 + P（+1,024 参） | 21 / 8.4% | 53.7% |
+
+诚实结论：稀疏注意力 = 把 N×N 注意力图涂黑：滑窗 win1 只亮 3.2% 的边 46.3%，全注意力 46.7%；4 头异质稀疏（平均 5.4% 的边）50.4% 超过 4 头全注意力 46.6%，80ep 54.5% vs 47.0%；TopK 动态稀疏省边但不省时（先打分，49ms vs 全注意力 40ms），静态稀疏 win1 只用 15ms（×2.6）；补上位置偏置 P（每像素位置身份证）：滑窗 53.7%、异质 4 头 56.8%（最佳）——纯内容注意力对像素置换等变，缺的就是「我在哪」。
+
+![稀疏注意力图片网络：mask 图谱 / 架构对照 / 训练后的真实注意力](experiments/textures/attention_network.png)
+
+### 前沿技术的图片词典
+
+能用图片解释的，就用图片解释（`experiments/textures/frontier_map.png`）：注意力 / 稀疏注意力（窗口·空洞·块·全局）/ TopK 动态稀疏 / 多头 = 几张 RGBA 注意力图 / 池化 = token 合并；MoE（只激活 top-k 专家图，其它专家该处 A=0）/ KV Cache（旧 K/V 图冻结）/ RoPE（位置 = 颜色身份证）/ 残差（叠印）/ LayerNorm / 扩散（噪声→干净）/ LoRA（冻大图 + 低秩薄片）/ 量化剪枝（A 门控变 0/1）用图片作类比。
+
+![前沿模型技术图片词典](experiments/textures/frontier_map.png)
+
+```bash
+python -m ppn.sparse_attention                 # 梯度 + 过拟合自检
+python scripts/eval_attention.py --jobs 8      # 12 配置 30ep + 2 个 80ep 长训练
+python scripts/make_attention_visual.py        # 稀疏注意力图
+python scripts/make_frontier_visual.py         # 前沿技术图片词典
+python scripts/chat_multi.py --attn "我想退货" # 稀疏注意力图片网络路由
+```
+
 ## 门控与 MoE：`1+2=？` 为什么会被答成安慰
 
 关掉门控时的真实输出（`python scripts/chat.py --no-route "1+2=？"`）：
@@ -397,13 +436,18 @@ MoE 不是玄学：它只是「这次用哪几张图」，冻结就是「这几�
 ## 项目结构
 
 ```
-ppn/       编码器/纹理层/关系算子/四后端/四套引擎（统计/混合/对话/算术）+ 算子算术 + 门控 MoE + 惩罚纹理 + 像素网络(pixel_net.py) + 多层图片网络(layered_net.py) + 图片层抽象(picture_layers.py) + 卷积/n-gram(conv_net.py) + 多通道卷积图片网(conv_cnn.py)
+ppn/       编码器/纹理层/关系算子/四后端/四套引擎（统计/混合/对话/算术）+ 算子算术 + 门控 MoE + 惩罚纹理 + 像素网络(pixel_net.py) + 多层图片网络(layered_net.py) + 图片层抽象(picture_layers.py) + 卷积/n-gram(conv_net.py) + 多通道卷积图片网(conv_cnn.py) + 稀疏注意力图片网络(sparse_attention.py)
 scripts/   数据准备/多源语料/对比实验/NPU与GPU基准/对话与算术/像素网络/可视化/上传脚本
 experiments/  纹理图片 + 全部实验 JSON 数据
 publish/   GitHub 与 ModelScope 发布材料
 ```
 
 ## 更新日志
+
+### v0.10.0 — 2026-12-15
+- **稀疏注意力图片网络 `ppn/sparse_attention.py`**：注意力 = 像素间 N×N 邻接图（亮=工作，黑=mask 权重 0）；`SparseAttentionPicture` 支持 full / window / dilated / block / global / topk 稀疏头、异质多头、可选位置偏置 P；窗口/空洞/块/全局走真稀疏收集，TopK 先全打分再选 k 个；`AttentionPictureNet` 手写 backward + Adam。梯度自检 3.0e-3 / 8.2e-3 / 7.5e-3，小样本过拟合 100%。
+- 实测（7 领域 3500/840，16×16）：单头 full 46.7%、win1 46.3%、win2 46.8%、dil2 47.3%、block4 46.3%、global1 45.0%、topk8/16 44.2%；4 头 full 46.6% vs 异质稀疏 50.4%（密度 5.4%），80ep 47.0% vs 54.5%；+位置偏置 P：win2 53.7%、异质 4 头 56.8%（最佳，1,319 参）。单步（batch 32）full 40ms / win1 15ms / topk8 49ms。仍低于 PixelNet 82.9%，换来的是每头 N×N 注意力图直接可解释。
+- 新图 `attention_network.png`（mask 图谱 / 架构对照 / 训练后真实注意力）、`frontier_map.png`（17 项前沿技术图片词典）；`chat_multi.py --attn`；`start.bat` 扩到 29 项；版本 0.10.0。
 
 ### v0.9.0 — 2026-12-15
 - **卷积 / n-gram 单图片层 `ppn/conv_net.py`**：`PatchConv2d`（共享 k×k 4→4 卷积核 + stride 改尺寸 + 可选位置偏置 P / 邻居颜色关系）与 `LocalPatch2d`（位置专属 k×k×4→4 n-gram 卷积核，支持 hidden / stride）。数值梯度最大误差 6.3e-4，小样本过拟合 100%。

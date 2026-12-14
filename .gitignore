@@ -15,3 +15,6 @@ publish/dist/
 
 # WorkBuddy 预览面板缓存
 *.miora
+
+# WorkBuddy local scratch
+.workbuddy/

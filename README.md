@@ -7,7 +7,7 @@
 - **魔搭社区**：[Yxpilow/PicturePointNet](https://modelscope.cn/models/Yxpilow/PicturePointNet)
 - **GitHub**：[yxpil/PicturePointNet](https://github.com/yxpil/PicturePointNet)
 
-> 当前版本 **v0.9.0**：纹理问答 + 日常对话（35 意图）+ 图像算子精确算术（外推 100%）+ 门控 MoE + 冻结可视化 + 跳过训练/算错惩罚 + 7 领域多源对话 + 每像素一个小网络/颜色关系 + 多层 RGBA 图片网络 + 图片层抽象（前馈/池化/读出）+ **卷积 / n-gram 图片层（共享核+位置偏置、位置专属 n-gram、多通道卷积图片网、逐层不同尺寸、长训练到 78.8%）**，更新日志见文末。
+> 当前版本 **v0.10.0**：纹理问答 + 日常对话（35 意图）+ 图像算子精确算术（外推 100%）+ 门控 MoE + 冻结可视化 + 跳过训练/算错惩罚 + 7 领域多源对话 + 每像素一个小网络/颜色关系 + 多层 RGBA 图片网络 + 图片层抽象（前馈/池化/读出）+ 卷积 / n-gram 图片层（长训练到 78.8%）+ **稀疏注意力图片网络（注意力就是 N×N 图片，稀疏 = 涂黑其它区域）+ 前沿技术图片词典**，更新日志见文末。
 
 ## 核心映射
 
@@ -332,6 +332,107 @@ python scripts/make_conv_visual.py            # 卷积/ngram 图（层卡片/架
 python scripts/chat_multi.py --conv "我想退货" # 用训练好的 n-gram 图片栈路由
 ```
 
+## 稀疏注意力图片网络：把 N×N 邻接图涂黑，其它区域不工作（v0.10.0）
+
+用户的问题：**能不能勉强解释稀疏注意力——它关注某个区域时，其它区域不工作？** 能，而且在这个项目里它一点都不玄：
+
+    一层 = 一张 RGBA 图 → 另一张 RGBA 图；注意力 = 给像素两两之间加边。
+
+把 N 个像素（16×16 = 256）两两之间的注意力权重 `A[p,q]` 画成一张 N×N 的图：**亮 = 这对像素有边、在工作；黑 = 被 mask 掉、权重恒为 0、不参与加权也不参与回传**。稀疏注意力就是把这张图涂黑：
+
+| 头类型 | mask：谁在工作 | 每像素边数 / 密度 | 30ep 测试 acc |
+|---|---|---|---|
+| `attn-full` 全注意力 full（1 头） | 全部 256 像素 | 256 / 100.0% | 46.7% |
+| `attn-win1` 滑动窗口 win1（1 头） | 只看 3×3 邻域 | 8 / 3.2% | 46.3% |
+| `attn-win2` 滑动窗口 win2（1 头） | 只看 5×5 邻域 | 21 / 8.4% | 46.8% |
+| `attn-dil2` 空洞 dil2（1 头） | 9 个点隔 2 像素（受野 5×5） | 8 / 2.9% | 47.3% |
+| `attn-block4` 块稀疏 block4（1 头） | 4×4 块内 16 个邻居，块间不通信 | 16 / 6.2% | 46.3% |
+| `attn-global1` 全局+窗口 glob1（1 头） | 3×3 邻域 + 8 个角落/边中点全局像素 | 24 / 9.3% | 45.0% |
+| `attn-topk8` TopK 动态 k=8（1 头） | 每行现场选 8 个，其余 N−8 个全黑 | 8 / 3.1% | 44.2% |
+| `attn-topk16` TopK 动态 k=16（1 头） | 每行现场选 16 个，其余 N−16 个全黑 | 16 / 6.2% | 44.2% |
+| `attn-mha-full4` 4 头全注意力 | 4 张全亮的注意力图 | 256 / 100.0% | 46.6% |
+| `attn-mha-mixed4` 4 头异质稀疏 | win1 + dil2 + glob1 + topk16 | 14 / 5.4% | 50.4% |
+| `attn-mha-mixed4-2L` 4 头异质稀疏 ×2 层 | 同上叠两层（555 参） | 16 / 6.1% | 46.3% |
+| `attn-win2-2L` 单头 win2 ×2 层 | 两层 5×5 窗口（171 参） | 21 / 8.4% | 46.7% |
+| `attn-mha-mixed4+pos` 4 头异质稀疏 + 位置偏置 P | 同上 + 每像素 4 通道 P（+1,024 参） | 14 / 5.4% | 56.8% |
+| `attn-win2+pos` 单头 win2 + 位置偏置 P | 5×5 窗口 + P（+1,024 参） | 21 / 8.4% | 53.7% |
+
+实现（`ppn/sparse_attention.py`）：
+
+- `SparseAttentionPicture`（一层多头稀疏注意力）：每头一套共享 4→4 的 `Wq/Wk/Wv`，`A = softmax(QKᵀ/√4)`（带 mask 的项为 −∞ → 权重 0），`AV` 加残差与 `Wo` 叠回**一张** RGBA 图：`y = 0.5(tanh(x + merge)+1)`，尺寸不变。
+- 窗口 / 空洞 / 块 / 全局走**真正的稀疏收集**：邻居表只 gather 被选中的 M 条边（前向反向都省算力，反向用 bincount scatter）；`TopK` 必须先给所有 N 个点打分再选 k 个（打分成本省不掉，实测更慢）；`global` = 普通查询看「窗口 + 8 个角落/边中点全局像素」，全局像素自己看全图（Longformer 式）。
+- 多头 = 一层里同时算几张 RGBA 注意力图（`heads=[{...}, {...}]` 可异质稀疏），再叠回一张图。
+- `AttentionPictureNet(blocks, size=16, n_classes=7)`：若干注意力层 + 全图求和读出；手写 backward + Adam、余弦退火 `lr_final`、`restore_best`、`save/load`。
+- `layer_head_attention` / `attention_row_to_pixels` 把训练后的注意力摊回 (N,N) / 16×16 图片（可视化/解剖用）。
+- 数值梯度自检（全 / 窗口 / 空洞 / 块 / 全局 / TopK 都真的走一遍）：`python -m ppn.sparse_attention`，静态稀疏最大误差 **3.0e-3**、TopK **8.2e-3**；64 条小样本 2 层异质 4 头（540 参，平均密度 5.4%）过拟合 **100%**。
+
+评测（`scripts/eval_attention.py`，7 领域 3500 训练 / 840 测试，16×16；30ep = batch 32、lr 8e-3 余弦退火到 5e-4；长训练 80ep 同退火；纯 CPU、`--jobs 8` 并行）：
+
+| 配置 | 层顺序 / 头（每层一张 16×16 RGBA 图） | 参数 | 密度（边/查询） | 训练 acc | 测试 acc |
+|---|---|---|---|---|---|
+| `attn-mha-mixed4+pos` | Attn[win1,dil1d2,glob1,tk16]+pos 16×16 → Readout 16×16 | 1,319 | 5.4%（14） | 60.9% | **56.8%** |
+| `attn-mha-mixed4_long` | Attn[win1,dil1d2,glob1,tk16] 16×16 → Readout 16×16 | 295 | 5.4%（14） | 56.3% | 54.5% |
+| `attn-win2+pos` | Attn[win2]+pos 16×16 → Readout 16×16 | 1,127 | 8.4%（21） | 56.0% | 53.7% |
+| `attn-mha-mixed4` | Attn[win1,dil1d2,glob1,tk16] 16×16 → Readout 16×16 | 295 | 5.4%（14） | 52.9% | 50.4% |
+| `attn-dil2` | Attn[dil1d2] 16×16 → Readout 16×16 | 103 | 2.9%（8） | 47.2% | 47.3% |
+| `attn-mha-full4_long` | Attn[full,full,full,full] 16×16 → Readout 16×16 | 295 | 100.0%（256） | 48.7% | 47.0% |
+| `attn-win2` | Attn[win2] 16×16 → Readout 16×16 | 103 | 8.4%（21） | 46.9% | 46.8% |
+| `attn-full` | Attn[full] 16×16 → Readout 16×16 | 103 | 100.0%（256） | 48.2% | 46.7% |
+| `attn-win2-2L` | Attn[win2] 16×16 → Attn[win2] 16×16 → Readout 16×16 | 171 | 8.4%（21） | 47.7% | 46.7% |
+| `attn-mha-full4` | Attn[full,full,full,full] 16×16 → Readout 16×16 | 295 | 100.0%（256） | 48.0% | 46.6% |
+| `attn-win1` | Attn[win1] 16×16 → Readout 16×16 | 103 | 3.2%（8） | 47.4% | 46.3% |
+| `attn-block4` | Attn[blk4] 16×16 → Readout 16×16 | 103 | 6.2%（16） | 48.3% | 46.3% |
+| `attn-mha-mixed4-2L` | Attn[win1,dil1d2,glob1,tk16] 16×16 → Attn[win2,blk4,glob1,tk8] 16×16 → Readout 16×16 | 555 | 6.1%（16） | 50.5% | 46.3% |
+| `attn-global1` | Attn[glob1] 16×16 → Readout 16×16 | 103 | 9.3%（24） | 46.8% | 45.0% |
+| `attn-topk8` | Attn[tk8] 16×16 → Readout 16×16 | 103 | 3.1%（8） | 47.9% | 44.2% |
+| `attn-topk16` | Attn[tk16] 16×16 → Readout 16×16 | 103 | 6.2%（16） | 48.3% | 44.2% |
+
+诚实结论：
+
+1. 注意力就是像素之间的一张 N×N 邻接图：单头全注意力（103 参，4→4 的 q/k/v + 叠回，每条查询 256 条边、密度 1.000）30ep 46.7%（训练 48.2%）。每个头只学共享的 4→4 投影，学的是『按颜色内容决定关注谁』，所以容量小但方向对。
+2. 稀疏注意力一：滑动窗口（关注某个区域时其它区域不工作）——win1 每像素只看 3×3 邻域（8/256 条边，密度 3.2%，46.3%）；win2 看 5×5（21 条边，8.4%，46.8%）。相对全注意力 46.7% 差 +0.1pt（win2）——单层只看邻域信息不够，窗口越大越接近全注意力，但边数只占 8.4%。
+3. 稀疏的花样：空洞窗口（每行仍 9 个亮点但隔 2 像素、受野 5×5）47.3%（vs win1 46.3%，边数相同 8）；块稀疏（4×4 块内 16 个邻居、块间不通信，密度 6.2%）46.3%；全局+窗口（窗口 3×3 再加 8 个角落/边中点的全局像素，每像素 24 条边，密度 9.3%，全局像素永远工作）45.0%。——稀疏模式本身就是一种先验：边怎么选，决定这张注意力图能看见什么。
+4. 稀疏注意力二：TopK 动态稀疏（每行现场选得分最高的 k 个，其它 N-k 个全黑、不工作）——k=8 只亮 8.0/256 条边（3.1%）44.2%，k=16（6.2%）44.2%（全注意力 46.7%）。TopK 要先把 256 个分数全打一遍才能选 k 个——省的是聚合边数，打分成本省不掉。单进程实测一步训练（batch 32）：全注意力 40 ms，topk8 49 ms（≈全注意力，没省下来），滑窗 win1 15 ms（×2.6 快），块稀疏 31 ms。真省算力的是窗口/空洞/块这些不用先打分的静态稀疏：不工作的区域连乘法都不做。
+5. 多头 = 一层里同时算多张 RGBA 注意力图：4 头全注意力（4×68+merge 295 参，密度 100.0%）46.6%；异质 4 头稀疏（win1+dil2+global1+topk16，295 参，平均密度 5.4%，平均每像素 14 条边）50.4%（+3.8pt）。不同头看不同区域：一头只看邻域、一头隔点看、一头连全局像素、一头动态选——叠起来还是一张图。
+6. 叠两层：异质稀疏 2 层 46.3%（555 参，训练 50.5%）；纯窗口 win2 两层 46.7%（171 参）——每层只看邻域，两层受野扩到 9×9，但准确率没有涨：只靠内容混合堆层不解问题，缺的是『位置身份』（见加位置偏置那条）。
+7. 多训练（80 epochs，lr 0.008 余弦退火到 0.0005）：attn-mha-full4 47.0%（训练 48.7%，最佳验证 49.4%@71，密度 100.0%）；attn-mha-mixed4 54.5%（训练 56.3%，最佳验证 55.2%@74，密度 5.4%）。
+8. 长训练下稀疏多头 vs 全注意力多头：54.5% vs 47.0%（+7.5pt），前者平均只亮 5.4% 的边。参数一样多、只是 mask 不同：稀疏没有拖后腿，反而因为先验更好/更省边，把多数『不该工作』的点对涂黑成了正则化。
+9. 补上位置偏置 P（每像素自己的 4 通道『位置身份证』，+1,024 参）：异质 4 头稀疏 50.4% → 56.8%（+6.4pt）；单头滑窗 win2 46.8% → 53.7%（+6.9pt）。注意力按内容混合、对像素置换等变，读出又是全图求和——分不清『哪个位置亮』；这和 v0.9 共享卷积丢位置身份是同一个病根。加上 P 就有『我在哪』，它就是 RoPE / 位置编码在图片里的对应物。
+10. 同一 7 领域 3500/840 划分参照：PixelNet 每像素 4→8 82.9%，LayeredPixelNet 深度3 80ep 77.4%，图片栈 maxpool 三级 80ep 76.2%，卷积/ngram 120ep 最强 78.8%；本次最强 attn-mha-mixed4+pos = 56.8%（1319 参，密度 5.4%）。注意力路线的参数只有共享 4→4 投影，容量比逐像素网络小得多，没有超过它们；它换来的是可解释性——每头的 N×N 邻接图直接画出来就是『哪些区域在工作』。稀疏注意力不是玄学：就是把这张图的某些行列涂黑，让那些点对不参与计算。
+
+![稀疏注意力图片网络：mask 图谱 / 架构对照 / 训练后的真实注意力](experiments/textures/attention_network.png)
+
+### 前沿技术的图片词典
+
+能用图片解释的，就用图片解释（`scripts/make_frontier_visual.py` → `experiments/textures/frontier_map.png`）。绿标 = 本仓库真的实现并训练过；金标 = 只用图片作类比：
+
+| 技术 | 在图片上是什么样 | 状态 |
+|---|---|---|
+| 注意力 Attention | N×N 权重图：每行是一个查询像素关注谁，亮 = 权重大 | 可训练（v0.10） |
+| 稀疏注意力（窗口/空洞/块/全局） | 把 N×N 图涂黑：不工作的边权重恒 0，只算亮着的边 | 可训练（v0.10） |
+| TopK 动态稀疏（路由） | 每行现场选分最高的 k 个亮点，其余全黑；由内容决定 | 可训练（v0.10） |
+| 多头注意力 MHA | 一层里几张 RGBA 注意力图（各看各的区域），叠回一张 | 可训练（v0.10） |
+| Token 合并 / 池化（ToMe、AvgPool） | 2×2 块取平均 = 4 个 token 合成 1 个，图缩小一半 | 可训练（v0.8） |
+| MoE 混合专家 | 每个像素一张 4 色门控，只激活 top-k 专家图；其它专家该处 A=0 | 图片类比（v0.5 有冻结实验） |
+| KV Cache | 前缀的 K/V 图冻结不动，新查询只读不重算 | 图片类比 |
+| RoPE 旋转位置编码 | 每个像素位置一个旋转相位：色相随坐标转成「位置身份证」 | 图片类比 |
+| 残差连接 Residual | 下一层 = 上一层图 + 新特征图（叠印，旧颜色保留） | 图片类比 |
+| LayerNorm | 逐像素把 4 通道拉回均值 0 方差 1（颜色对比被压平） | 图片类比 |
+| 扩散模型 Diffusion | 左噪声遮住 → 中去噪一半 → 右干净纹理 | 图片类比 |
+| LoRA 低秩适配 | 冻结的灰底大图 + 只训练一张低秩条纹薄片 | 图片类比 |
+| 量化 / 剪枝 | A 门控从 0..1 变 0/1 硬门；暗像素被剪掉 | 图片类比 |
+
+![前沿模型技术图片词典](experiments/textures/frontier_map.png)
+
+```bash
+python -m ppn.sparse_attention                  # 梯度自检 + 小样本过拟合
+python scripts/eval_attention.py --jobs 8       # 12 配置 30ep + 2 个 80ep 长训练（并行）
+python scripts/eval_attention.py --reconclude   # 只重算结论
+python scripts/make_attention_visual.py         # 稀疏注意力图（mask 图谱/对照/真实注意力）
+python scripts/make_frontier_visual.py          # 前沿技术图片词典
+python scripts/chat_multi.py --attn "我想退货"  # 用训练好的注意力图片网络路由
+```
+
 ## 四则运算：能不能"学"会算术？
 
 用代码批量生成 2.3 万道题（`scripts/build_math.py`），四则运算各自三档划分：
@@ -532,6 +633,7 @@ ppn/
   picture_layers.py 图片层抽象：前馈 / 共享前馈 / 颜色关系 / 平均·最大池化 / 读出 + PictureStack（换层 = 换一张图）
   conv_net.py       卷积 / n-gram 单图片层：PatchConv2d（共享核 + 位置偏置）、LocalPatch2d（位置专属 n-gram）
   conv_cnn.py       多通道卷积图片网络：MultiPatchConv2d（Cin→Cout，每 4 通道一张 RGBA 图）+ ConvPictureNet
+  sparse_attention.py 稀疏注意力图片层：SparseAttentionPicture（多头、窗口/空洞/块/全局/TopK mask）+ AttentionPictureNet
 scripts/
   prepare_data.py     数据整理
   benchmark.py        对比实验 + 后端基准
@@ -547,12 +649,15 @@ scripts/
   eval_layered_net.py 多层图片网络：深度 1-4 对照 + 颜色关系消融 + 点对点解剖
   eval_picture_layers.py 图片层抽象：前馈/共享/颜色关系/平均·最大池化 对照 + 池化解剖
   eval_conv_net.py    卷积 / n-gram / 多通道卷积网：k、stride、位置偏置、尺寸变化、120ep 长训练
-  chat_multi.py       多领域对话命令行（零参数路由 / --net / --layered / --stack / --conv）
+  eval_attention.py   稀疏注意力图片网络：全/窗口/空洞/块/全局/TopK/多头/两层 + 80ep 长训练（--jobs 并行）
+  chat_multi.py       多领域对话命令行（零参数路由 / --net / --layered / --stack / --conv / --attn）
+  make_attention_visual.py  稀疏注意力图（mask 图谱 / 架构对照 / 训练后的注意力矩阵与查询区域）
+  make_frontier_visual.py   前沿模型技术图片词典（注意力/稀疏/MoE/KV Cache/RoPE/扩散/LoRA…）
   make_*_visual.py    权重/梯度/算术/混淆矩阵/MoE/跳过/惩罚/像素网络可视化
   bench_npu*.py       NPU 基准（单发/批量）
   bench_gpu*.py       新老 GPU API 基准
   sync_modelscope.py  幂等同步到魔搭（只传改动文件）
-start.bat              纯英文菜单启动器（27 项，双击即用）
+start.bat              纯英文菜单启动器（29 项，双击即用）
 publish/            ModelScope / GitHub 发布材料
 ```
 
@@ -586,6 +691,11 @@ python -m ppn.conv_cnn                # 多通道卷积图片网梯度 + 过拟�
 python scripts/eval_conv_net.py       # 卷积/n-gram/多通道卷积对照 + 120ep 长训练（约 12 分钟）
 python scripts/make_conv_visual.py    # 卷积/n-gram 图（层卡片/架构表/摊开链/核解剖）
 python scripts/chat_multi.py --conv "我想退货" # 用卷积/n-gram 图片栈路由
+python -m ppn.sparse_attention        # 稀疏注意力层梯度 + 过拟合自检
+python scripts/eval_attention.py --jobs 8 # 12 配置 30ep + 2 个 80ep 长训练（并行，约 25 分钟）
+python scripts/make_attention_visual.py   # 稀疏注意力图（mask 图谱/对照/真实注意力）
+python scripts/make_frontier_visual.py    # 前沿模型技术图片词典
+python scripts/chat_multi.py --attn "我想退货" # 用稀疏注意力图片网络路由
 ```
 
 Windows 用户直接双击 `start.bat`，菜单里所有实验都能一键跑。
@@ -595,6 +705,13 @@ Windows 用户直接双击 `start.bat`，菜单里所有实验都能一键跑。
 已发布到 [GitHub](https://github.com/yxpil/PicturePointNet) 与 [魔搭社区](https://modelscope.cn/models/Yxpilow/PicturePointNet)，发布脚本见 `scripts/publish_modelscope.py`、`scripts/upload_now.py`。
 
 ## 更新日志
+
+### v0.10.0 — 2026-12-15
+- **稀疏注意力图片层 `ppn/sparse_attention.py`**：把注意力看成像素之间的一张 N×N 邻接图（亮 = 有边/在工作，黑 = 被 mask 掉、权重恒 0、不参与加权与回传）。`SparseAttentionPicture`（一层多头，`heads=[{"mask": ...}]` 可异质）支持 `full` / `window(r)` / `dilated(r,d)` / `block(b)` / `global(r)`（窗口 + 8 个角落/边中点全局像素，全局像素自己看全图，Longformer 式）/ `topk(k)`（每行动态选 k 个，其余全黑）；每头共享 4→4 的 `Wq/Wk/Wv`，`A=softmax(QKᵀ/√4)`，`y=0.5(tanh(x+merge)+1)`；可选位置偏置 `P (N,4)`（`pos=True`）。窗口/空洞/块/全局走真正的邻居表稀疏收集（前向 gather，反向 bincount scatter），TopK 先给全 N 个点打分再选 k 个。`AttentionPictureNet`（若干注意力层 + 全图求和读出，手写 backward + Adam，余弦退火/`restore_best`/`save/load`）；`layer_head_attention` / `attention_row_to_pixels` 把训练后的注意力摊回 (N,N) / 16×16 图片。数值梯度自检：静态稀疏 3.0e-3、TopK 8.2e-3、+pos 7.5e-3；64 条小样本 2 层异质 4 头（540 参，密度 5.4%）过拟合 100%。
+- **评测 `scripts/eval_attention.py`（+ `scripts/eval_attention_pos.py`）**（7 领域 3500/840，16×16，batch 32，30ep lr 8e-3 余弦退火到 5e-4；80ep 长训练；`--jobs` 并行、`--bench` 单步基准）：单头 30ep：full 46.7%、win1 46.3%、win2 46.8%、dil2 47.3%、block4 46.3%、global1 45.0%、topk8/topk16 44.2%；4 头：全注意力 46.6% vs 异质稀疏 50.4%（密度 5.4%，+3.8pt），80ep：47.0% vs 54.5%（+7.5pt）；2 层：异质 46.3%、纯窗口 46.7%；加位置偏置 P：win2 46.8→53.7%（+6.9pt）、异质 4 头 50.4→56.8%（+6.4pt，1,319 参，最终最佳）。单步耗时（batch 32）：全注意力 40ms、topk8 49ms（先全打分，省不掉）、滑窗 win1 15ms（×2.6）、块稀疏 31ms。结论：稀疏本身不掉点、反而更好（5.4% 的边 → 更高准确率），真省算力靠不用打分的静态稀疏；纯内容注意力对像素置换等变、缺「位置身份」，加 P 才涨（与 v0.9 共享卷积丢位置身份同一病根）；仍低于 PixelNet 逐像素 4→8 的 82.9%（容量只有共享 4→4 投影），换来的是每头 N×N 注意力图可直接画：关注哪个区域、哪些点不工作一目了然。
+- **前沿技术图片词典 `scripts/make_frontier_visual.py` → `experiments/textures/frontier_map.png`**：17 张卡片（一张 RGBA 图 / 注意力 / 稀疏注意力 / 空洞 / 块稀疏 / 全局+窗口 / TopK 动态 / 多头 / MoE / KV Cache / RoPE / 残差 / LayerNorm / 扩散 / LoRA / Token 合并池化 / 量化剪枝），绿色 = 本仓库真训练过（v0.8 / v0.10），金色 = 图片类比。
+- 新图 `experiments/textures/attention_network.png`（mask 图谱 + 架构对照 + 训练后每头真实注意力矩阵与查询像素关注区域 + 结论），数据 `experiments/attention_net_results.json`，模型 `experiments/attention_stack_model.npz`（attn-mha-mixed4+pos，1,319 参，密度 5.4%），样本 `experiments/textures/attention_net_sample.npz`。
+- `chat_multi.py --attn` 用稀疏注意力图片网络路由；`start.bat` 扩到 29 项（28 注意力对话 / 29 评测出图，viz_all 扩到 11 步）；`ppn` 导出 `SparseAttentionPicture` / `AttentionPictureNet` / `attention_mask_matrix` / `mask_density` / `layer_head_attention` 等，版本 0.10.0。
 
 ### v0.9.0 — 2026-12-15
 - **卷积 / n-gram 单图片层 `ppn/conv_net.py`**：`PatchConv2d`（共享 k×k 4→4 卷积核 + stride 改尺寸 + 可选位置偏置 P + 可选邻居颜色关系）与 `LocalPatch2d`（位置专属 k×k×4→4 n-gram 卷积核，可选 hidden 隐藏层与 stride/线性输出）。均继承 `PictureLayer`，可直接放进 `PictureStack`。数值梯度自检 5 种设置最大误差 6.3e-4，小样本过拟合 100%。

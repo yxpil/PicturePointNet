@@ -6,6 +6,7 @@
     python scripts/chat_multi.py --layered             # 用训练好的多层图片网络路由（每层一张 RGBA 图）
     python scripts/chat_multi.py --stack               # 用图片层抽象栈（前馈 + 池化 + 前馈）路由
     python scripts/chat_multi.py --conv                # 用卷积 / n-gram 图片网络路由（v0.9）
+    python scripts/chat_multi.py --attn                # 用稀疏注意力图片网络路由（v0.10）
     python scripts/chat_multi.py --top 3               # 打印 top-3 领域分数
 
 数据：data/multi_dialogue.json（7 领域 × 500 训练 / 120 测试）
@@ -29,6 +30,7 @@ from ppn.conv_cnn import ConvPictureNet
 from ppn.layered_net import LayeredPixelNet
 from ppn.picture_layers import PictureStack
 from ppn.pixel_net import PixelColorRetriever, PixelNet
+from ppn.sparse_attention import AttentionPictureNet
 
 DOM_NAME = {"elder": "养老", "ecommerce": "电商客服", "psychology": "心理", "medical": "医疗",
             "travel": "旅游", "encyclopedia": "百科", "daily_chat": "自建日常"}
@@ -78,11 +80,14 @@ def main() -> None:
     ap.add_argument("--layered", action="store_true", help="用训练好的多层图片网络做领域路由")
     ap.add_argument("--stack", action="store_true", help="用图片层抽象栈（前馈+池化）做领域路由")
     ap.add_argument("--conv", action="store_true", help="用卷积/ n-gram 图片网络做领域路由")
+    ap.add_argument("--attn", action="store_true", help="用稀疏注意力图片网络做领域路由")
     ap.add_argument("--top", type=int, default=3)
     args = ap.parse_args()
 
     net_path, cls = None, PixelNet
-    if args.conv:
+    if args.attn:
+        net_path, cls = ROOT / "experiments" / "attention_stack_model.npz", AttentionPictureNet
+    elif args.conv:
         net_path, cls = ROOT / "experiments" / "conv_stack_model.npz", "auto"
     elif args.stack:
         net_path, cls = ROOT / "experiments" / "picture_stack_model.npz", PictureStack
@@ -102,6 +107,10 @@ def main() -> None:
             route_txt = f"图片层栈 {len(net.layers)} 层 {net.n_params:,} 参数（前馈 + 池化，每层一张图）"
     elif isinstance(net, ConvPictureNet):
         route_txt = f"多通道卷积图片网络 {len(net.layers)} 层 {net.n_params:,} 参数（{net.describe()}）"
+    elif isinstance(net, AttentionPictureNet):
+        nh = sum(len(l.heads) for l in net.layers)
+        route_txt = (f"稀疏注意力图片网络 {len(net.layers)} 层 {nh} 个头 {net.n_params} 参数"
+                     f"（{net.describe()}）")
     elif net is not None:
         route_txt = f"每像素小网络 {net.n_params:,} 参数"
     else:

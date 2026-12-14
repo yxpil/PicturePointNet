@@ -14,7 +14,7 @@ from .operators import (
 )
 from .backends import get_backend, list_backends
 
-__version__ = "0.9.0"
+__version__ = "0.10.0"
 def __getattr__(name):
     """惰性导出：避免 math_ops/router 在包导入时就被拉进来
     （否则 `python -m ppn.math_ops` 会触发 runpy 的重复导入警告）。"""
@@ -44,6 +44,11 @@ def __getattr__(name):
     if name in ("MultiPatchConv2d", "ConvPictureNet"):
         from . import conv_cnn
         return getattr(conv_cnn, name)
+    if name in ("SparseAttentionPicture", "AttentionPictureNet", "attention_mask_matrix",
+                "neighbour_table", "mask_density", "layer_head_attention",
+                "attention_row_to_pixels"):
+        from . import sparse_attention
+        return getattr(sparse_attention, name)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
@@ -57,4 +62,6 @@ __all__ = [
     "PictureLayer", "PixelFeedForward", "SharedFeedForward", "ColorRelationLayer",
     "AvgPool2d", "MaxPool2d", "PictureStack", "make_layer",
     "PatchConv2d", "LocalPatch2d", "MultiPatchConv2d", "ConvPictureNet",
+    "SparseAttentionPicture", "AttentionPictureNet", "attention_mask_matrix",
+    "neighbour_table", "mask_density", "layer_head_attention", "attention_row_to_pixels",
 ]

@@ -1,0 +1,3233 @@
+{
+  "n_domains": 7,
+  "n_train": 3500,
+  "n_test": 840,
+  "size": 16,
+  "batch": 32,
+  "lr": 0.008,
+  "seed": 0,
+  "methods": {
+    "attn-full": {
+      "spec": "attn-full",
+      "family": "attention_picture_net",
+      "describe": "Attn[full] 16×16 → Readout 16×16",
+      "blocks": [
+        [
+          {
+            "mask": "full"
+          }
+        ]
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": 0.0005,
+      "restore_best": false,
+      "batch": 32,
+      "n_layers": 1,
+      "n_heads": 1,
+      "n_params": 103,
+      "layer_params": 68,
+      "density": 1.0,
+      "edges_avg": 256.0,
+      "head_tags": [
+        [
+          "full"
+        ]
+      ],
+      "acc": 0.4667,
+      "train_acc": 0.482,
+      "seconds": 496.93,
+      "loss_first": 7.9091,
+      "loss_last": 1.3051,
+      "val_history": [
+        0.194,
+        0.2964,
+        0.3214,
+        0.3238,
+        0.3143,
+        0.3929,
+        0.3619,
+        0.4071,
+        0.4048,
+        0.4488,
+        0.4167,
+        0.4131,
+        0.4012,
+        0.4393,
+        0.4512,
+        0.4179,
+        0.4226,
+        0.4821,
+        0.4798,
+        0.4107,
+        0.4452,
+        0.3917,
+        0.4131,
+        0.4714,
+        0.4429,
+        0.45,
+        0.4583,
+        0.4488,
+        0.4798,
+        0.4667
+      ],
+      "val_best": 0.4821,
+      "val_best_epoch": 18,
+      "arch": [
+        {
+          "kind": "attn",
+          "name": "SparseAttentionPicture",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.0,
+          "n_params": 68,
+          "heads": [
+            "full"
+          ],
+          "density": 1.0,
+          "head_edges": [
+            256.0
+          ],
+          "index": 0,
+          "in_size": 16
+        },
+        {
+          "index": 1,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 16,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.75,
+        "ecommerce": 0.2667,
+        "psychology": 0.5833,
+        "medical": 0.325,
+        "travel": 0.0,
+        "encyclopedia": 0.4417,
+        "daily_chat": 0.9
+      },
+      "confusion": [
+        [
+          90,
+          2,
+          8,
+          5,
+          0,
+          14,
+          1
+        ],
+        [
+          1,
+          32,
+          12,
+          22,
+          0,
+          20,
+          33
+        ],
+        [
+          4,
+          3,
+          70,
+          12,
+          1,
+          30,
+          0
+        ],
+        [
+          0,
+          28,
+          4,
+          39,
+          0,
+          47,
+          2
+        ],
+        [
+          7,
+          4,
+          55,
+          16,
+          0,
+          37,
+          1
+        ],
+        [
+          2,
+          8,
+          41,
+          13,
+          2,
+          53,
+          1
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0,
+          0,
+          108
+        ]
+      ]
+    },
+    "attn-win1": {
+      "spec": "attn-win1",
+      "family": "attention_picture_net",
+      "describe": "Attn[win1] 16×16 → Readout 16×16",
+      "blocks": [
+        [
+          {
+            "mask": "window",
+            "radius": 1
+          }
+        ]
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": 0.0005,
+      "restore_best": false,
+      "batch": 32,
+      "n_layers": 1,
+      "n_heads": 1,
+      "n_params": 103,
+      "layer_params": 68,
+      "density": 0.0323,
+      "edges_avg": 8.27,
+      "head_tags": [
+        [
+          "win1"
+        ]
+      ],
+      "acc": 0.4631,
+      "train_acc": 0.4743,
+      "seconds": 99.84,
+      "loss_first": 7.9072,
+      "loss_last": 1.3132,
+      "val_history": [
+        0.1952,
+        0.294,
+        0.3333,
+        0.3119,
+        0.2976,
+        0.3667,
+        0.3929,
+        0.4024,
+        0.4024,
+        0.4452,
+        0.4107,
+        0.4012,
+        0.3952,
+        0.4405,
+        0.4452,
+        0.4143,
+        0.4107,
+        0.4679,
+        0.4607,
+        0.4083,
+        0.4345,
+        0.3845,
+        0.4048,
+        0.4643,
+        0.4333,
+        0.45,
+        0.4476,
+        0.444,
+        0.4643,
+        0.4631
+      ],
+      "val_best": 0.4679,
+      "val_best_epoch": 18,
+      "arch": [
+        {
+          "kind": "attn",
+          "name": "SparseAttentionPicture",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.0,
+          "n_params": 68,
+          "heads": [
+            "win1"
+          ],
+          "density": 0.0323,
+          "head_edges": [
+            8.3
+          ],
+          "index": 0,
+          "in_size": 16
+        },
+        {
+          "index": 1,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 16,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.75,
+        "ecommerce": 0.2417,
+        "psychology": 0.5667,
+        "medical": 0.3,
+        "travel": 0.0083,
+        "encyclopedia": 0.4417,
+        "daily_chat": 0.9333
+      },
+      "confusion": [
+        [
+          90,
+          2,
+          8,
+          5,
+          0,
+          14,
+          1
+        ],
+        [
+          1,
+          29,
+          11,
+          22,
+          0,
+          21,
+          36
+        ],
+        [
+          4,
+          1,
+          68,
+          14,
+          1,
+          32,
+          0
+        ],
+        [
+          0,
+          30,
+          4,
+          36,
+          0,
+          49,
+          1
+        ],
+        [
+          5,
+          7,
+          58,
+          11,
+          1,
+          37,
+          1
+        ],
+        [
+          2,
+          8,
+          41,
+          13,
+          2,
+          53,
+          1
+        ],
+        [
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          112
+        ]
+      ]
+    },
+    "attn-win2": {
+      "spec": "attn-win2",
+      "family": "attention_picture_net",
+      "describe": "Attn[win2] 16×16 → Readout 16×16",
+      "blocks": [
+        [
+          {
+            "mask": "window",
+            "radius": 2
+          }
+        ]
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": 0.0005,
+      "restore_best": false,
+      "batch": 32,
+      "n_layers": 1,
+      "n_heads": 1,
+      "n_params": 103,
+      "layer_params": 68,
+      "density": 0.0836,
+      "edges_avg": 21.39,
+      "head_tags": [
+        [
+          "win2"
+        ]
+      ],
+      "acc": 0.4679,
+      "train_acc": 0.4691,
+      "seconds": 341.41,
+      "loss_first": 7.9059,
+      "loss_last": 1.3104,
+      "val_history": [
+        0.194,
+        0.2869,
+        0.3202,
+        0.3155,
+        0.3012,
+        0.3679,
+        0.3869,
+        0.406,
+        0.4083,
+        0.4476,
+        0.4083,
+        0.4048,
+        0.3976,
+        0.4381,
+        0.4452,
+        0.4143,
+        0.4131,
+        0.4762,
+        0.4595,
+        0.4083,
+        0.4405,
+        0.3857,
+        0.4083,
+        0.4643,
+        0.4298,
+        0.4464,
+        0.4488,
+        0.444,
+        0.4667,
+        0.4679
+      ],
+      "val_best": 0.4762,
+      "val_best_epoch": 18,
+      "arch": [
+        {
+          "kind": "attn",
+          "name": "SparseAttentionPicture",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.0,
+          "n_params": 68,
+          "heads": [
+            "win2"
+          ],
+          "density": 0.0836,
+          "head_edges": [
+            21.4
+          ],
+          "index": 0,
+          "in_size": 16
+        },
+        {
+          "index": 1,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 16,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.75,
+        "ecommerce": 0.2667,
+        "psychology": 0.5833,
+        "medical": 0.2833,
+        "travel": 0.0083,
+        "encyclopedia": 0.45,
+        "daily_chat": 0.9333
+      },
+      "confusion": [
+        [
+          90,
+          2,
+          8,
+          5,
+          0,
+          14,
+          1
+        ],
+        [
+          1,
+          32,
+          11,
+          17,
+          1,
+          21,
+          37
+        ],
+        [
+          3,
+          0,
+          70,
+          14,
+          1,
+          32,
+          0
+        ],
+        [
+          0,
+          32,
+          5,
+          34,
+          0,
+          48,
+          1
+        ],
+        [
+          6,
+          6,
+          57,
+          12,
+          1,
+          37,
+          1
+        ],
+        [
+          2,
+          8,
+          43,
+          11,
+          1,
+          54,
+          1
+        ],
+        [
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          112
+        ]
+      ]
+    },
+    "attn-dil2": {
+      "spec": "attn-dil2",
+      "family": "attention_picture_net",
+      "describe": "Attn[dil1d2] 16×16 → Readout 16×16",
+      "blocks": [
+        [
+          {
+            "mask": "dilated",
+            "radius": 1,
+            "dilation": 2
+          }
+        ]
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": 0.0005,
+      "restore_best": false,
+      "batch": 32,
+      "n_layers": 1,
+      "n_heads": 1,
+      "n_params": 103,
+      "layer_params": 68,
+      "density": 0.0295,
+      "edges_avg": 7.56,
+      "head_tags": [
+        [
+          "dil1d2"
+        ]
+      ],
+      "acc": 0.4726,
+      "train_acc": 0.472,
+      "seconds": 99.68,
+      "loss_first": 7.8999,
+      "loss_last": 1.3046,
+      "val_history": [
+        0.1905,
+        0.2881,
+        0.3226,
+        0.3179,
+        0.2988,
+        0.3857,
+        0.3917,
+        0.4083,
+        0.3988,
+        0.4536,
+        0.4083,
+        0.4119,
+        0.3976,
+        0.4369,
+        0.4476,
+        0.4167,
+        0.4226,
+        0.4786,
+        0.469,
+        0.4095,
+        0.444,
+        0.3905,
+        0.4036,
+        0.469,
+        0.4417,
+        0.4536,
+        0.4524,
+        0.45,
+        0.4774,
+        0.4726
+      ],
+      "val_best": 0.4786,
+      "val_best_epoch": 18,
+      "arch": [
+        {
+          "kind": "attn",
+          "name": "SparseAttentionPicture",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.0,
+          "n_params": 68,
+          "heads": [
+            "dil1d2"
+          ],
+          "density": 0.0295,
+          "head_edges": [
+            7.6
+          ],
+          "index": 0,
+          "in_size": 16
+        },
+        {
+          "index": 1,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 16,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.75,
+        "ecommerce": 0.2583,
+        "psychology": 0.6,
+        "medical": 0.3083,
+        "travel": 0.0167,
+        "encyclopedia": 0.425,
+        "daily_chat": 0.95
+      },
+      "confusion": [
+        [
+          90,
+          1,
+          7,
+          6,
+          1,
+          14,
+          1
+        ],
+        [
+          1,
+          31,
+          12,
+          18,
+          1,
+          20,
+          37
+        ],
+        [
+          3,
+          3,
+          72,
+          11,
+          1,
+          30,
+          0
+        ],
+        [
+          0,
+          30,
+          5,
+          37,
+          0,
+          47,
+          1
+        ],
+        [
+          6,
+          6,
+          56,
+          13,
+          2,
+          36,
+          1
+        ],
+        [
+          2,
+          10,
+          45,
+          10,
+          1,
+          51,
+          1
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          114
+        ]
+      ]
+    },
+    "attn-block4": {
+      "spec": "attn-block4",
+      "family": "attention_picture_net",
+      "describe": "Attn[blk4] 16×16 → Readout 16×16",
+      "blocks": [
+        [
+          {
+            "mask": "block",
+            "block": 4
+          }
+        ]
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": 0.0005,
+      "restore_best": false,
+      "batch": 32,
+      "n_layers": 1,
+      "n_heads": 1,
+      "n_params": 103,
+      "layer_params": 68,
+      "density": 0.0625,
+      "edges_avg": 16.0,
+      "head_tags": [
+        [
+          "blk4"
+        ]
+      ],
+      "acc": 0.4631,
+      "train_acc": 0.4834,
+      "seconds": 215.57,
+      "loss_first": 7.9071,
+      "loss_last": 1.3057,
+      "val_history": [
+        0.1917,
+        0.294,
+        0.3214,
+        0.3238,
+        0.3071,
+        0.3869,
+        0.3619,
+        0.4083,
+        0.4036,
+        0.45,
+        0.4167,
+        0.4143,
+        0.3964,
+        0.4381,
+        0.45,
+        0.4167,
+        0.4238,
+        0.481,
+        0.4774,
+        0.4107,
+        0.4417,
+        0.3917,
+        0.4167,
+        0.4679,
+        0.4417,
+        0.45,
+        0.4595,
+        0.4476,
+        0.4738,
+        0.4631
+      ],
+      "val_best": 0.481,
+      "val_best_epoch": 18,
+      "arch": [
+        {
+          "kind": "attn",
+          "name": "SparseAttentionPicture",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.0,
+          "n_params": 68,
+          "heads": [
+            "blk4"
+          ],
+          "density": 0.0625,
+          "head_edges": [
+            16.0
+          ],
+          "index": 0,
+          "in_size": 16
+        },
+        {
+          "index": 1,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 16,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.75,
+        "ecommerce": 0.2667,
+        "psychology": 0.5667,
+        "medical": 0.3417,
+        "travel": 0.0,
+        "encyclopedia": 0.4167,
+        "daily_chat": 0.9
+      },
+      "confusion": [
+        [
+          90,
+          2,
+          8,
+          5,
+          0,
+          14,
+          1
+        ],
+        [
+          1,
+          32,
+          11,
+          23,
+          0,
+          20,
+          33
+        ],
+        [
+          5,
+          3,
+          68,
+          12,
+          1,
+          31,
+          0
+        ],
+        [
+          0,
+          27,
+          5,
+          41,
+          0,
+          45,
+          2
+        ],
+        [
+          7,
+          4,
+          56,
+          17,
+          0,
+          35,
+          1
+        ],
+        [
+          2,
+          8,
+          43,
+          14,
+          2,
+          50,
+          1
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0,
+          0,
+          108
+        ]
+      ]
+    },
+    "attn-global1": {
+      "spec": "attn-global1",
+      "family": "attention_picture_net",
+      "describe": "Attn[glob1] 16×16 → Readout 16×16",
+      "blocks": [
+        [
+          {
+            "mask": "global",
+            "radius": 1
+          }
+        ]
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": 0.0005,
+      "restore_best": false,
+      "batch": 32,
+      "n_layers": 1,
+      "n_heads": 1,
+      "n_params": 103,
+      "layer_params": 68,
+      "density": 0.0927,
+      "edges_avg": 23.73,
+      "head_tags": [
+        [
+          "glob1"
+        ]
+      ],
+      "acc": 0.45,
+      "train_acc": 0.4683,
+      "seconds": 241.74,
+      "loss_first": 7.9473,
+      "loss_last": 1.3856,
+      "val_history": [
+        0.2036,
+        0.256,
+        0.2976,
+        0.2369,
+        0.275,
+        0.319,
+        0.356,
+        0.35,
+        0.3798,
+        0.4238,
+        0.3667,
+        0.3643,
+        0.3393,
+        0.3536,
+        0.4,
+        0.375,
+        0.4155,
+        0.4167,
+        0.4012,
+        0.3702,
+        0.3798,
+        0.3798,
+        0.4214,
+        0.4464,
+        0.406,
+        0.4536,
+        0.4107,
+        0.4488,
+        0.4381,
+        0.45
+      ],
+      "val_best": 0.4536,
+      "val_best_epoch": 26,
+      "arch": [
+        {
+          "kind": "attn",
+          "name": "SparseAttentionPicture",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.0,
+          "n_params": 68,
+          "heads": [
+            "glob1"
+          ],
+          "density": 0.0927,
+          "head_edges": [
+            23.7
+          ],
+          "index": 0,
+          "in_size": 16
+        },
+        {
+          "index": 1,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 16,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.75,
+        "ecommerce": 0.175,
+        "psychology": 0.6,
+        "medical": 0.3583,
+        "travel": 0.1417,
+        "encyclopedia": 0.3417,
+        "daily_chat": 0.7833
+      },
+      "confusion": [
+        [
+          90,
+          5,
+          6,
+          4,
+          1,
+          13,
+          1
+        ],
+        [
+          1,
+          21,
+          12,
+          29,
+          2,
+          18,
+          37
+        ],
+        [
+          5,
+          12,
+          72,
+          1,
+          5,
+          22,
+          3
+        ],
+        [
+          0,
+          21,
+          12,
+          43,
+          0,
+          36,
+          8
+        ],
+        [
+          9,
+          9,
+          22,
+          17,
+          17,
+          45,
+          1
+        ],
+        [
+          3,
+          11,
+          39,
+          17,
+          7,
+          41,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          26,
+          0,
+          0,
+          94
+        ]
+      ]
+    },
+    "attn-topk8": {
+      "spec": "attn-topk8",
+      "family": "attention_picture_net",
+      "describe": "Attn[tk8] 16×16 → Readout 16×16",
+      "blocks": [
+        [
+          {
+            "mask": "topk",
+            "keep": 8
+          }
+        ]
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": 0.0005,
+      "restore_best": false,
+      "batch": 32,
+      "n_layers": 1,
+      "n_heads": 1,
+      "n_params": 103,
+      "layer_params": 68,
+      "density": 0.0312,
+      "edges_avg": 8.0,
+      "head_tags": [
+        [
+          "tk8"
+        ]
+      ],
+      "acc": 0.4417,
+      "train_acc": 0.4789,
+      "seconds": 452.33,
+      "loss_first": 7.5412,
+      "loss_last": 1.3152,
+      "val_history": [
+        0.2464,
+        0.344,
+        0.3917,
+        0.3595,
+        0.3429,
+        0.369,
+        0.3452,
+        0.431,
+        0.3643,
+        0.4214,
+        0.3821,
+        0.4,
+        0.3321,
+        0.3905,
+        0.4214,
+        0.3964,
+        0.4024,
+        0.4286,
+        0.4167,
+        0.3845,
+        0.4274,
+        0.3571,
+        0.4095,
+        0.4369,
+        0.4357,
+        0.4155,
+        0.4262,
+        0.4488,
+        0.4357,
+        0.4417
+      ],
+      "val_best": 0.4488,
+      "val_best_epoch": 28,
+      "arch": [
+        {
+          "kind": "attn",
+          "name": "SparseAttentionPicture",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.0,
+          "n_params": 68,
+          "heads": [
+            "tk8"
+          ],
+          "density": 0.0312,
+          "head_edges": [
+            8.0
+          ],
+          "index": 0,
+          "in_size": 16
+        },
+        {
+          "index": 1,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 16,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.75,
+        "ecommerce": 0.1583,
+        "psychology": 0.5167,
+        "medical": 0.3833,
+        "travel": 0.0667,
+        "encyclopedia": 0.4833,
+        "daily_chat": 0.7333
+      },
+      "confusion": [
+        [
+          90,
+          3,
+          4,
+          7,
+          1,
+          15,
+          0
+        ],
+        [
+          1,
+          19,
+          10,
+          28,
+          1,
+          20,
+          41
+        ],
+        [
+          5,
+          11,
+          62,
+          4,
+          4,
+          34,
+          0
+        ],
+        [
+          0,
+          28,
+          6,
+          46,
+          0,
+          37,
+          3
+        ],
+        [
+          11,
+          5,
+          38,
+          12,
+          8,
+          45,
+          1
+        ],
+        [
+          6,
+          8,
+          27,
+          15,
+          5,
+          58,
+          1
+        ],
+        [
+          0,
+          20,
+          0,
+          12,
+          0,
+          0,
+          88
+        ]
+      ]
+    },
+    "attn-topk16": {
+      "spec": "attn-topk16",
+      "family": "attention_picture_net",
+      "describe": "Attn[tk16] 16×16 → Readout 16×16",
+      "blocks": [
+        [
+          {
+            "mask": "topk",
+            "keep": 16
+          }
+        ]
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": 0.0005,
+      "restore_best": false,
+      "batch": 32,
+      "n_layers": 1,
+      "n_heads": 1,
+      "n_params": 103,
+      "layer_params": 68,
+      "density": 0.0625,
+      "edges_avg": 16.0,
+      "head_tags": [
+        [
+          "tk16"
+        ]
+      ],
+      "acc": 0.4417,
+      "train_acc": 0.4826,
+      "seconds": 526.25,
+      "loss_first": 7.6029,
+      "loss_last": 1.3056,
+      "val_history": [
+        0.2488,
+        0.3262,
+        0.3964,
+        0.3893,
+        0.35,
+        0.3821,
+        0.3679,
+        0.4214,
+        0.3857,
+        0.4,
+        0.3869,
+        0.4048,
+        0.344,
+        0.4131,
+        0.4286,
+        0.3881,
+        0.4155,
+        0.4405,
+        0.444,
+        0.3821,
+        0.4131,
+        0.3952,
+        0.3917,
+        0.4452,
+        0.4179,
+        0.4357,
+        0.4321,
+        0.4357,
+        0.4512,
+        0.4417
+      ],
+      "val_best": 0.4512,
+      "val_best_epoch": 29,
+      "arch": [
+        {
+          "kind": "attn",
+          "name": "SparseAttentionPicture",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.0,
+          "n_params": 68,
+          "heads": [
+            "tk16"
+          ],
+          "density": 0.0625,
+          "head_edges": [
+            16.0
+          ],
+          "index": 0,
+          "in_size": 16
+        },
+        {
+          "index": 1,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 16,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.75,
+        "ecommerce": 0.25,
+        "psychology": 0.4667,
+        "medical": 0.3917,
+        "travel": 0.0,
+        "encyclopedia": 0.4833,
+        "daily_chat": 0.75
+      },
+      "confusion": [
+        [
+          90,
+          3,
+          3,
+          7,
+          0,
+          17,
+          0
+        ],
+        [
+          1,
+          30,
+          12,
+          21,
+          0,
+          17,
+          39
+        ],
+        [
+          8,
+          7,
+          56,
+          9,
+          2,
+          38,
+          0
+        ],
+        [
+          0,
+          23,
+          6,
+          47,
+          0,
+          40,
+          4
+        ],
+        [
+          11,
+          9,
+          42,
+          13,
+          0,
+          44,
+          1
+        ],
+        [
+          4,
+          4,
+          33,
+          19,
+          1,
+          58,
+          1
+        ],
+        [
+          0,
+          30,
+          0,
+          0,
+          0,
+          0,
+          90
+        ]
+      ]
+    },
+    "attn-mha-full4": {
+      "spec": "attn-mha-full4",
+      "family": "attention_picture_net",
+      "describe": "Attn[full,full,full,full] 16×16 → Readout 16×16",
+      "blocks": [
+        [
+          {
+            "mask": "full"
+          },
+          {
+            "mask": "full"
+          },
+          {
+            "mask": "full"
+          },
+          {
+            "mask": "full"
+          }
+        ]
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": 0.0005,
+      "restore_best": false,
+      "batch": 32,
+      "n_layers": 1,
+      "n_heads": 4,
+      "n_params": 295,
+      "layer_params": 260,
+      "density": 1.0,
+      "edges_avg": 256.0,
+      "head_tags": [
+        [
+          "full",
+          "full",
+          "full",
+          "full"
+        ]
+      ],
+      "acc": 0.4655,
+      "train_acc": 0.4803,
+      "seconds": 1505.46,
+      "loss_first": 7.4549,
+      "loss_last": 1.2996,
+      "val_history": [
+        0.2286,
+        0.3643,
+        0.45,
+        0.3536,
+        0.3988,
+        0.4083,
+        0.4071,
+        0.4357,
+        0.4,
+        0.4393,
+        0.4167,
+        0.4119,
+        0.3857,
+        0.4464,
+        0.444,
+        0.4286,
+        0.4381,
+        0.4714,
+        0.4774,
+        0.4119,
+        0.4476,
+        0.3952,
+        0.4155,
+        0.4583,
+        0.444,
+        0.4583,
+        0.456,
+        0.4571,
+        0.4738,
+        0.4655
+      ],
+      "val_best": 0.4774,
+      "val_best_epoch": 19,
+      "arch": [
+        {
+          "kind": "attn",
+          "name": "SparseAttentionPicture",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.0,
+          "n_params": 260,
+          "heads": [
+            "full",
+            "full",
+            "full",
+            "full"
+          ],
+          "density": 1.0,
+          "head_edges": [
+            256.0,
+            256.0,
+            256.0,
+            256.0
+          ],
+          "index": 0,
+          "in_size": 16
+        },
+        {
+          "index": 1,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 16,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.75,
+        "ecommerce": 0.2917,
+        "psychology": 0.575,
+        "medical": 0.2917,
+        "travel": 0.0083,
+        "encyclopedia": 0.4417,
+        "daily_chat": 0.9
+      },
+      "confusion": [
+        [
+          90,
+          2,
+          8,
+          5,
+          0,
+          14,
+          1
+        ],
+        [
+          1,
+          35,
+          12,
+          17,
+          1,
+          21,
+          33
+        ],
+        [
+          4,
+          3,
+          69,
+          11,
+          1,
+          32,
+          0
+        ],
+        [
+          0,
+          31,
+          4,
+          35,
+          0,
+          49,
+          1
+        ],
+        [
+          7,
+          4,
+          57,
+          14,
+          1,
+          36,
+          1
+        ],
+        [
+          2,
+          8,
+          42,
+          12,
+          2,
+          53,
+          1
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0,
+          0,
+          108
+        ]
+      ]
+    },
+    "attn-mha-full4_long": {
+      "spec": "attn-mha-full4",
+      "family": "attention_picture_net",
+      "describe": "Attn[full,full,full,full] 16×16 → Readout 16×16",
+      "blocks": [
+        [
+          {
+            "mask": "full"
+          },
+          {
+            "mask": "full"
+          },
+          {
+            "mask": "full"
+          },
+          {
+            "mask": "full"
+          }
+        ]
+      ],
+      "epochs": 80,
+      "lr": 0.008,
+      "lr_final": 0.0005,
+      "restore_best": false,
+      "batch": 32,
+      "n_layers": 1,
+      "n_heads": 4,
+      "n_params": 295,
+      "layer_params": 260,
+      "density": 1.0,
+      "edges_avg": 256.0,
+      "head_tags": [
+        [
+          "full",
+          "full",
+          "full",
+          "full"
+        ]
+      ],
+      "acc": 0.4702,
+      "train_acc": 0.4866,
+      "seconds": 2610.8,
+      "loss_first": 7.4549,
+      "loss_last": 1.2459,
+      "val_history": [
+        0.2286,
+        0.3619,
+        0.456,
+        0.3548,
+        0.4012,
+        0.4107,
+        0.3607,
+        0.4238,
+        0.3988,
+        0.4524,
+        0.4179,
+        0.4238,
+        0.3714,
+        0.4452,
+        0.4238,
+        0.4119,
+        0.4321,
+        0.4595,
+        0.4048,
+        0.3488,
+        0.4036,
+        0.4321,
+        0.4226,
+        0.4202,
+        0.4238,
+        0.4536,
+        0.4381,
+        0.3738,
+        0.4321,
+        0.4238,
+        0.4464,
+        0.375,
+        0.3869,
+        0.4417,
+        0.4405,
+        0.4036,
+        0.4726,
+        0.4012,
+        0.4821,
+        0.4571,
+        0.4333,
+        0.431,
+        0.4548,
+        0.4679,
+        0.4369,
+        0.4679,
+        0.4417,
+        0.4333,
+        0.4274,
+        0.4524,
+        0.4786,
+        0.4429,
+        0.4405,
+        0.4333,
+        0.4917,
+        0.4345,
+        0.4345,
+        0.4881,
+        0.4714,
+        0.4595,
+        0.4857,
+        0.4286,
+        0.4631,
+        0.4762,
+        0.4631,
+        0.4536,
+        0.4893,
+        0.4702,
+        0.469,
+        0.4667,
+        0.494,
+        0.4512,
+        0.4595,
+        0.4881,
+        0.4857,
+        0.456,
+        0.4798,
+        0.4655,
+        0.4893,
+        0.4702
+      ],
+      "val_best": 0.494,
+      "val_best_epoch": 71,
+      "arch": [
+        {
+          "kind": "attn",
+          "name": "SparseAttentionPicture",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.0,
+          "n_params": 260,
+          "heads": [
+            "full",
+            "full",
+            "full",
+            "full"
+          ],
+          "density": 1.0,
+          "head_edges": [
+            256.0,
+            256.0,
+            256.0,
+            256.0
+          ],
+          "index": 0,
+          "in_size": 16
+        },
+        {
+          "index": 1,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 16,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.75,
+        "ecommerce": 0.2417,
+        "psychology": 0.6083,
+        "medical": 0.5083,
+        "travel": 0.1833,
+        "encyclopedia": 0.0333,
+        "daily_chat": 0.9667
+      },
+      "confusion": [
+        [
+          90,
+          2,
+          9,
+          11,
+          6,
+          1,
+          1
+        ],
+        [
+          1,
+          29,
+          18,
+          24,
+          5,
+          6,
+          37
+        ],
+        [
+          3,
+          2,
+          73,
+          21,
+          12,
+          9,
+          0
+        ],
+        [
+          0,
+          25,
+          9,
+          61,
+          9,
+          14,
+          2
+        ],
+        [
+          3,
+          3,
+          58,
+          25,
+          22,
+          8,
+          1
+        ],
+        [
+          2,
+          5,
+          56,
+          26,
+          26,
+          4,
+          1
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          116
+        ]
+      ]
+    },
+    "attn-mha-mixed4": {
+      "spec": "attn-mha-mixed4",
+      "family": "attention_picture_net",
+      "describe": "Attn[win1,dil1d2,glob1,tk16] 16×16 → Readout 16×16",
+      "blocks": [
+        [
+          {
+            "mask": "window",
+            "radius": 1
+          },
+          {
+            "mask": "dilated",
+            "radius": 1,
+            "dilation": 2
+          },
+          {
+            "mask": "global",
+            "radius": 1
+          },
+          {
+            "mask": "topk",
+            "keep": 16
+          }
+        ]
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": 0.0005,
+      "restore_best": false,
+      "batch": 32,
+      "n_layers": 1,
+      "n_heads": 4,
+      "n_params": 295,
+      "layer_params": 260,
+      "density": 0.0543,
+      "edges_avg": 13.89,
+      "head_tags": [
+        [
+          "win1",
+          "dil1d2",
+          "glob1",
+          "tk16"
+        ]
+      ],
+      "acc": 0.5036,
+      "train_acc": 0.5286,
+      "seconds": 899.78,
+      "loss_first": 7.3892,
+      "loss_last": 1.2635,
+      "val_history": [
+        0.2464,
+        0.3333,
+        0.381,
+        0.4071,
+        0.3631,
+        0.3702,
+        0.3833,
+        0.4548,
+        0.4083,
+        0.444,
+        0.4131,
+        0.4155,
+        0.3726,
+        0.4202,
+        0.4583,
+        0.4298,
+        0.4548,
+        0.4583,
+        0.4643,
+        0.4155,
+        0.4702,
+        0.4071,
+        0.4571,
+        0.4988,
+        0.4738,
+        0.4833,
+        0.4702,
+        0.4964,
+        0.5048,
+        0.5036
+      ],
+      "val_best": 0.5048,
+      "val_best_epoch": 29,
+      "arch": [
+        {
+          "kind": "attn",
+          "name": "SparseAttentionPicture",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.0,
+          "n_params": 260,
+          "heads": [
+            "win1",
+            "dil1d2",
+            "glob1",
+            "tk16"
+          ],
+          "density": 0.0543,
+          "head_edges": [
+            8.3,
+            7.6,
+            23.7,
+            16.0
+          ],
+          "index": 0,
+          "in_size": 16
+        },
+        {
+          "index": 1,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 16,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.75,
+        "ecommerce": 0.2917,
+        "psychology": 0.5833,
+        "medical": 0.5,
+        "travel": 0.05,
+        "encyclopedia": 0.475,
+        "daily_chat": 0.875
+      },
+      "confusion": [
+        [
+          90,
+          3,
+          3,
+          9,
+          2,
+          13,
+          0
+        ],
+        [
+          1,
+          35,
+          12,
+          13,
+          1,
+          21,
+          37
+        ],
+        [
+          4,
+          5,
+          70,
+          3,
+          4,
+          34,
+          0
+        ],
+        [
+          0,
+          16,
+          3,
+          60,
+          1,
+          39,
+          1
+        ],
+        [
+          7,
+          6,
+          35,
+          17,
+          6,
+          49,
+          0
+        ],
+        [
+          2,
+          2,
+          34,
+          20,
+          4,
+          57,
+          1
+        ],
+        [
+          0,
+          15,
+          0,
+          0,
+          0,
+          0,
+          105
+        ]
+      ]
+    },
+    "attn-mha-mixed4_long": {
+      "spec": "attn-mha-mixed4",
+      "family": "attention_picture_net",
+      "describe": "Attn[win1,dil1d2,glob1,tk16] 16×16 → Readout 16×16",
+      "blocks": [
+        [
+          {
+            "mask": "window",
+            "radius": 1
+          },
+          {
+            "mask": "dilated",
+            "radius": 1,
+            "dilation": 2
+          },
+          {
+            "mask": "global",
+            "radius": 1
+          },
+          {
+            "mask": "topk",
+            "keep": 16
+          }
+        ]
+      ],
+      "epochs": 80,
+      "lr": 0.008,
+      "lr_final": 0.0005,
+      "restore_best": false,
+      "batch": 32,
+      "n_layers": 1,
+      "n_heads": 4,
+      "n_params": 295,
+      "layer_params": 260,
+      "density": 0.0543,
+      "edges_avg": 13.89,
+      "head_tags": [
+        [
+          "win1",
+          "dil1d2",
+          "glob1",
+          "tk16"
+        ]
+      ],
+      "acc": 0.5452,
+      "train_acc": 0.5634,
+      "seconds": 1804.02,
+      "loss_first": 7.3892,
+      "loss_last": 1.158,
+      "val_history": [
+        0.2464,
+        0.3369,
+        0.3917,
+        0.4107,
+        0.3536,
+        0.375,
+        0.3786,
+        0.4214,
+        0.4155,
+        0.4321,
+        0.419,
+        0.4405,
+        0.3679,
+        0.4369,
+        0.4607,
+        0.406,
+        0.4595,
+        0.4786,
+        0.4238,
+        0.3774,
+        0.4119,
+        0.4357,
+        0.4488,
+        0.4655,
+        0.4369,
+        0.4643,
+        0.45,
+        0.4131,
+        0.4571,
+        0.4524,
+        0.4857,
+        0.4583,
+        0.4179,
+        0.431,
+        0.5107,
+        0.4226,
+        0.506,
+        0.444,
+        0.5083,
+        0.45,
+        0.4798,
+        0.4536,
+        0.4774,
+        0.519,
+        0.5107,
+        0.5238,
+        0.4786,
+        0.45,
+        0.456,
+        0.45,
+        0.5155,
+        0.4702,
+        0.5155,
+        0.4786,
+        0.531,
+        0.4667,
+        0.4964,
+        0.55,
+        0.4988,
+        0.5286,
+        0.5262,
+        0.4655,
+        0.5345,
+        0.5071,
+        0.531,
+        0.5417,
+        0.5429,
+        0.5345,
+        0.5179,
+        0.5333,
+        0.5345,
+        0.4976,
+        0.525,
+        0.5524,
+        0.5417,
+        0.5524,
+        0.5298,
+        0.5381,
+        0.5464,
+        0.5452
+      ],
+      "val_best": 0.5524,
+      "val_best_epoch": 74,
+      "arch": [
+        {
+          "kind": "attn",
+          "name": "SparseAttentionPicture",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.0,
+          "n_params": 260,
+          "heads": [
+            "win1",
+            "dil1d2",
+            "glob1",
+            "tk16"
+          ],
+          "density": 0.0543,
+          "head_edges": [
+            8.3,
+            7.6,
+            23.7,
+            16.0
+          ],
+          "index": 0,
+          "in_size": 16
+        },
+        {
+          "index": 1,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 16,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.75,
+        "ecommerce": 0.3167,
+        "psychology": 0.6667,
+        "medical": 0.575,
+        "travel": 0.5083,
+        "encyclopedia": 0.0667,
+        "daily_chat": 0.9333
+      },
+      "confusion": [
+        [
+          90,
+          2,
+          2,
+          13,
+          11,
+          1,
+          1
+        ],
+        [
+          1,
+          38,
+          15,
+          18,
+          12,
+          2,
+          34
+        ],
+        [
+          2,
+          11,
+          80,
+          5,
+          21,
+          1,
+          0
+        ],
+        [
+          0,
+          20,
+          12,
+          69,
+          10,
+          6,
+          3
+        ],
+        [
+          4,
+          9,
+          21,
+          21,
+          61,
+          3,
+          1
+        ],
+        [
+          2,
+          5,
+          38,
+          27,
+          39,
+          8,
+          1
+        ],
+        [
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          112
+        ]
+      ]
+    },
+    "attn-mha-mixed4-2L": {
+      "spec": "attn-mha-mixed4-2L",
+      "family": "attention_picture_net",
+      "describe": "Attn[win1,dil1d2,glob1,tk16] 16×16 → Attn[win2,blk4,glob1,tk8] 16×16 → Readout 16×16",
+      "blocks": [
+        [
+          {
+            "mask": "window",
+            "radius": 1
+          },
+          {
+            "mask": "dilated",
+            "radius": 1,
+            "dilation": 2
+          },
+          {
+            "mask": "global",
+            "radius": 1
+          },
+          {
+            "mask": "topk",
+            "keep": 16
+          }
+        ],
+        [
+          {
+            "mask": "window",
+            "radius": 2
+          },
+          {
+            "mask": "block",
+            "block": 4
+          },
+          {
+            "mask": "global",
+            "radius": 1
+          },
+          {
+            "mask": "topk",
+            "keep": 8
+          }
+        ]
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": 0.0005,
+      "restore_best": false,
+      "batch": 32,
+      "n_layers": 2,
+      "n_heads": 8,
+      "n_params": 555,
+      "layer_params": 520,
+      "density": 0.0609,
+      "edges_avg": 15.59,
+      "head_tags": [
+        [
+          "win1",
+          "dil1d2",
+          "glob1",
+          "tk16"
+        ],
+        [
+          "win2",
+          "blk4",
+          "glob1",
+          "tk8"
+        ]
+      ],
+      "acc": 0.4631,
+      "train_acc": 0.5051,
+      "seconds": 1582.34,
+      "loss_first": 6.2502,
+      "loss_last": 1.2686,
+      "val_history": [
+        0.0988,
+        0.2262,
+        0.3214,
+        0.3381,
+        0.3274,
+        0.3869,
+        0.3929,
+        0.456,
+        0.4429,
+        0.4119,
+        0.431,
+        0.406,
+        0.4298,
+        0.45,
+        0.4357,
+        0.4512,
+        0.4214,
+        0.4369,
+        0.4262,
+        0.4298,
+        0.481,
+        0.4405,
+        0.4381,
+        0.4667,
+        0.4762,
+        0.4595,
+        0.4798,
+        0.4738,
+        0.4774,
+        0.4631
+      ],
+      "val_best": 0.481,
+      "val_best_epoch": 21,
+      "arch": [
+        {
+          "kind": "attn",
+          "name": "SparseAttentionPicture",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.0,
+          "n_params": 260,
+          "heads": [
+            "win1",
+            "dil1d2",
+            "glob1",
+            "tk16"
+          ],
+          "density": 0.0543,
+          "head_edges": [
+            8.3,
+            7.6,
+            23.7,
+            16.0
+          ],
+          "index": 0,
+          "in_size": 16
+        },
+        {
+          "kind": "attn",
+          "name": "SparseAttentionPicture",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.0,
+          "n_params": 260,
+          "heads": [
+            "win2",
+            "blk4",
+            "glob1",
+            "tk8"
+          ],
+          "density": 0.0675,
+          "head_edges": [
+            21.4,
+            16.0,
+            23.7,
+            8.0
+          ],
+          "index": 1,
+          "in_size": 16
+        },
+        {
+          "index": 2,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 16,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.75,
+        "ecommerce": 0.3833,
+        "psychology": 0.4417,
+        "medical": 0.3083,
+        "travel": 0.0,
+        "encyclopedia": 0.5833,
+        "daily_chat": 0.775
+      },
+      "confusion": [
+        [
+          90,
+          5,
+          3,
+          2,
+          0,
+          20,
+          0
+        ],
+        [
+          1,
+          46,
+          10,
+          11,
+          0,
+          22,
+          30
+        ],
+        [
+          9,
+          7,
+          53,
+          2,
+          0,
+          49,
+          0
+        ],
+        [
+          0,
+          29,
+          2,
+          37,
+          0,
+          52,
+          0
+        ],
+        [
+          9,
+          9,
+          41,
+          9,
+          0,
+          52,
+          0
+        ],
+        [
+          2,
+          7,
+          24,
+          16,
+          0,
+          70,
+          1
+        ],
+        [
+          0,
+          27,
+          0,
+          0,
+          0,
+          0,
+          93
+        ]
+      ]
+    },
+    "attn-win2-2L": {
+      "spec": "attn-win2-2L",
+      "family": "attention_picture_net",
+      "describe": "Attn[win2] 16×16 → Attn[win2] 16×16 → Readout 16×16",
+      "blocks": [
+        [
+          {
+            "mask": "window",
+            "radius": 2
+          }
+        ],
+        [
+          {
+            "mask": "window",
+            "radius": 2
+          }
+        ]
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": 0.0005,
+      "restore_best": false,
+      "batch": 32,
+      "n_layers": 2,
+      "n_heads": 2,
+      "n_params": 171,
+      "layer_params": 136,
+      "density": 0.0836,
+      "edges_avg": 21.39,
+      "head_tags": [
+        [
+          "win2"
+        ],
+        [
+          "win2"
+        ]
+      ],
+      "acc": 0.4667,
+      "train_acc": 0.4774,
+      "seconds": 618.07,
+      "loss_first": 8.0537,
+      "loss_last": 1.3091,
+      "val_history": [
+        0.1595,
+        0.1893,
+        0.1619,
+        0.1976,
+        0.2512,
+        0.325,
+        0.3429,
+        0.3988,
+        0.3988,
+        0.4238,
+        0.3881,
+        0.3845,
+        0.3905,
+        0.4548,
+        0.4321,
+        0.4071,
+        0.4298,
+        0.4381,
+        0.469,
+        0.4131,
+        0.4595,
+        0.3821,
+        0.4167,
+        0.4512,
+        0.4405,
+        0.4607,
+        0.4571,
+        0.4321,
+        0.475,
+        0.4667
+      ],
+      "val_best": 0.475,
+      "val_best_epoch": 29,
+      "arch": [
+        {
+          "kind": "attn",
+          "name": "SparseAttentionPicture",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.0,
+          "n_params": 68,
+          "heads": [
+            "win2"
+          ],
+          "density": 0.0836,
+          "head_edges": [
+            21.4
+          ],
+          "index": 0,
+          "in_size": 16
+        },
+        {
+          "kind": "attn",
+          "name": "SparseAttentionPicture",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.0,
+          "n_params": 68,
+          "heads": [
+            "win2"
+          ],
+          "density": 0.0836,
+          "head_edges": [
+            21.4
+          ],
+          "index": 1,
+          "in_size": 16
+        },
+        {
+          "index": 2,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 16,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.75,
+        "ecommerce": 0.2417,
+        "psychology": 0.5667,
+        "medical": 0.3167,
+        "travel": 0.0083,
+        "encyclopedia": 0.4667,
+        "daily_chat": 0.9167
+      },
+      "confusion": [
+        [
+          90,
+          2,
+          8,
+          5,
+          0,
+          14,
+          1
+        ],
+        [
+          1,
+          29,
+          11,
+          20,
+          0,
+          22,
+          37
+        ],
+        [
+          4,
+          1,
+          68,
+          13,
+          1,
+          33,
+          0
+        ],
+        [
+          0,
+          29,
+          4,
+          38,
+          0,
+          48,
+          1
+        ],
+        [
+          8,
+          5,
+          55,
+          14,
+          1,
+          36,
+          1
+        ],
+        [
+          2,
+          8,
+          41,
+          11,
+          1,
+          56,
+          1
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          110
+        ]
+      ]
+    },
+    "attn-win2+pos": {
+      "spec": "attn-win2+pos",
+      "family": "attention_picture_net",
+      "describe": "Attn[win2]+pos 16×16 → Readout 16×16",
+      "blocks": [
+        {
+          "heads": [
+            {
+              "mask": "window",
+              "radius": 2
+            }
+          ],
+          "pos": true
+        }
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": 0.0005,
+      "restore_best": false,
+      "batch": 32,
+      "n_layers": 1,
+      "n_heads": 1,
+      "n_params": 1127,
+      "layer_params": 1092,
+      "density": 0.0836,
+      "edges_avg": 21.39,
+      "head_tags": [
+        [
+          "win2"
+        ]
+      ],
+      "acc": 0.5369,
+      "train_acc": 0.5597,
+      "seconds": 332.16,
+      "loss_first": 7.6096,
+      "loss_last": 1.2058,
+      "val_history": [
+        0.1929,
+        0.2976,
+        0.3238,
+        0.3036,
+        0.375,
+        0.4155,
+        0.4024,
+        0.4679,
+        0.481,
+        0.4321,
+        0.519,
+        0.4714,
+        0.45,
+        0.4655,
+        0.5012,
+        0.4464,
+        0.544,
+        0.5595,
+        0.4536,
+        0.4512,
+        0.5452,
+        0.4929,
+        0.5071,
+        0.5286,
+        0.544,
+        0.556,
+        0.5155,
+        0.5643,
+        0.5524,
+        0.5369
+      ],
+      "val_best": 0.5643,
+      "val_best_epoch": 28,
+      "arch": [
+        {
+          "kind": "attn",
+          "name": "SparseAttentionPicture",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.0,
+          "n_params": 1092,
+          "heads": [
+            "win2"
+          ],
+          "pos": true,
+          "density": 0.0836,
+          "head_edges": [
+            21.4
+          ],
+          "index": 0,
+          "in_size": 16
+        },
+        {
+          "index": 1,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 16,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.75,
+        "ecommerce": 0.3833,
+        "psychology": 0.7833,
+        "medical": 0.3417,
+        "travel": 0.075,
+        "encyclopedia": 0.575,
+        "daily_chat": 0.85
+      },
+      "confusion": [
+        [
+          90,
+          3,
+          6,
+          1,
+          0,
+          20,
+          0
+        ],
+        [
+          1,
+          46,
+          6,
+          6,
+          1,
+          27,
+          33
+        ],
+        [
+          3,
+          5,
+          94,
+          0,
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          35,
+          2,
+          41,
+          0,
+          42,
+          0
+        ],
+        [
+          3,
+          7,
+          27,
+          17,
+          9,
+          57,
+          0
+        ],
+        [
+          2,
+          10,
+          24,
+          11,
+          3,
+          69,
+          1
+        ],
+        [
+          0,
+          18,
+          0,
+          0,
+          0,
+          0,
+          102
+        ]
+      ]
+    },
+    "attn-mha-mixed4+pos": {
+      "spec": "attn-mha-mixed4+pos",
+      "family": "attention_picture_net",
+      "describe": "Attn[win1,dil1d2,glob1,tk16]+pos 16×16 → Readout 16×16",
+      "blocks": [
+        {
+          "heads": [
+            {
+              "mask": "window",
+              "radius": 1
+            },
+            {
+              "mask": "dilated",
+              "radius": 1,
+              "dilation": 2
+            },
+            {
+              "mask": "global",
+              "radius": 1
+            },
+            {
+              "mask": "topk",
+              "keep": 16
+            }
+          ],
+          "pos": true
+        }
+      ],
+      "epochs": 30,
+      "lr": 0.008,
+      "lr_final": 0.0005,
+      "restore_best": false,
+      "batch": 32,
+      "n_layers": 1,
+      "n_heads": 4,
+      "n_params": 1319,
+      "layer_params": 1284,
+      "density": 0.0543,
+      "edges_avg": 13.89,
+      "head_tags": [
+        [
+          "win1",
+          "dil1d2",
+          "glob1",
+          "tk16"
+        ]
+      ],
+      "acc": 0.5679,
+      "train_acc": 0.6091,
+      "seconds": 753.54,
+      "loss_first": 6.7539,
+      "loss_last": 1.0343,
+      "val_history": [
+        0.1762,
+        0.2976,
+        0.4,
+        0.3976,
+        0.4452,
+        0.4548,
+        0.4452,
+        0.4917,
+        0.5298,
+        0.5238,
+        0.4845,
+        0.5036,
+        0.5167,
+        0.5131,
+        0.5298,
+        0.5274,
+        0.5071,
+        0.5345,
+        0.519,
+        0.5286,
+        0.5726,
+        0.5381,
+        0.569,
+        0.5571,
+        0.5619,
+        0.5512,
+        0.5619,
+        0.5821,
+        0.5762,
+        0.5679
+      ],
+      "val_best": 0.5821,
+      "val_best_epoch": 28,
+      "arch": [
+        {
+          "kind": "attn",
+          "name": "SparseAttentionPicture",
+          "size": 16,
+          "out_size": 16,
+          "gamma": 0.0,
+          "n_params": 1284,
+          "heads": [
+            "win1",
+            "dil1d2",
+            "glob1",
+            "tk16"
+          ],
+          "pos": true,
+          "density": 0.0543,
+          "head_edges": [
+            8.3,
+            7.6,
+            23.7,
+            16.0
+          ],
+          "index": 0,
+          "in_size": 16
+        },
+        {
+          "index": 1,
+          "kind": "readout",
+          "name": "Readout",
+          "in_size": 16,
+          "out_size": 0,
+          "gamma": 0.0,
+          "n_params": 35
+        }
+      ],
+      "per_domain_acc": {
+        "elder": 0.75,
+        "ecommerce": 0.3333,
+        "psychology": 0.7167,
+        "medical": 0.375,
+        "travel": 0.5667,
+        "encyclopedia": 0.5167,
+        "daily_chat": 0.7167
+      },
+      "confusion": [
+        [
+          90,
+          7,
+          7,
+          1,
+          2,
+          13,
+          0
+        ],
+        [
+          1,
+          40,
+          6,
+          22,
+          3,
+          20,
+          28
+        ],
+        [
+          3,
+          6,
+          86,
+          0,
+          2,
+          23,
+          0
+        ],
+        [
+          0,
+          30,
+          5,
+          45,
+          1,
+          37,
+          2
+        ],
+        [
+          2,
+          0,
+          3,
+          24,
+          68,
+          23,
+          0
+        ],
+        [
+          2,
+          8,
+          12,
+          16,
+          19,
+          62,
+          1
+        ],
+        [
+          0,
+          34,
+          0,
+          0,
+          0,
+          0,
+          86
+        ]
+      ]
+    }
+  },
+  "reference": {
+    "pixelnet_per_pixel": 0.8286,
+    "layered_depth3_long": 0.7738,
+    "picture_stack_long": 0.7619,
+    "conv_long": 0.7881
+  },
+  "best_model": {
+    "method": "attn-mha-mixed4+pos",
+    "acc": 0.5679,
+    "family": "AttentionPictureNet",
+    "n_params": 1319,
+    "density": 0.0543,
+    "describe": "Attn[win1,dil1d2,glob1,tk16]+pos 16×16 → Readout 16×16",
+    "arch": [
+      {
+        "kind": "attn",
+        "name": "SparseAttentionPicture",
+        "size": 16,
+        "out_size": 16,
+        "gamma": 0.0,
+        "n_params": 1284,
+        "heads": [
+          "win1",
+          "dil1d2",
+          "glob1",
+          "tk16"
+        ],
+        "pos": true,
+        "density": 0.0543,
+        "head_edges": [
+          8.3,
+          7.6,
+          23.7,
+          16.0
+        ],
+        "index": 0,
+        "in_size": 16
+      },
+      {
+        "index": 1,
+        "kind": "readout",
+        "name": "Readout",
+        "in_size": 16,
+        "out_size": 0,
+        "gamma": 0.0,
+        "n_params": 35
+      }
+    ]
+  },
+  "sample": {
+    "test_index": 479,
+    "query": "治疗癌症有什么方法",
+    "true_domain": "medical",
+    "pred_domain": "medical",
+    "probs": [
+      0.0006,
+      0.1472,
+      0.0067,
+      0.6086,
+      0.0662,
+      0.1681,
+      0.0025
+    ],
+    "stages": [
+      {
+        "index": 0,
+        "shape": [
+          16,
+          16,
+          4
+        ]
+      },
+      {
+        "index": 1,
+        "shape": [
+          16,
+          16,
+          4
+        ]
+      }
+    ],
+    "layers": [
+      {
+        "kind": "attn",
+        "name": "SparseAttentionPicture",
+        "size": 16,
+        "out_size": 16,
+        "gamma": 0.0,
+        "n_params": 1284,
+        "heads": [
+          "win1",
+          "dil1d2",
+          "glob1",
+          "tk16"
+        ],
+        "pos": true,
+        "density": 0.0543,
+        "head_edges": [
+          8.3,
+          7.6,
+          23.7,
+          16.0
+        ],
+        "index": 0,
+        "in_size": 16,
+        "weights": null
+      },
+      {
+        "index": 1,
+        "kind": "readout",
+        "name": "Readout",
+        "in_size": 16,
+        "out_size": 0,
+        "gamma": 0.0,
+        "n_params": 35,
+        "weights": null
+      }
+    ]
+  },
+  "conclusion": [
+    "注意力就是像素之间的一张 N×N 邻接图：单头全注意力（103 参，4→4 的 q/k/v + 叠回，每条查询 256 条边、密度 1.000）30ep 46.7%（训练 48.2%）。每个头只学共享的 4→4 投影，学的是『按颜色内容决定关注谁』，所以容量小但方向对。",
+    "稀疏注意力一：滑动窗口（关注某个区域时其它区域不工作）——win1 每像素只看 3×3 邻域（8/256 条边，密度 3.2%，46.3%）；win2 看 5×5（21 条边，8.4%，46.8%）。相对全注意力 46.7% 差 +0.1pt（win2）——单层只看邻域信息不够，窗口越大越接近全注意力，但边数只占 8.4%。",
+    "稀疏的花样：空洞窗口（每行仍 9 个亮点但隔 2 像素、受野 5×5）47.3%（vs win1 46.3%，边数相同 8）；块稀疏（4×4 块内 16 个邻居、块间不通信，密度 6.2%）46.3%；全局+窗口（窗口 3×3 再加 8 个角落/边中点的全局像素，每像素 24 条边，密度 9.3%，全局像素永远工作）45.0%。——稀疏模式本身就是一种先验：边怎么选，决定这张注意力图能看见什么。",
+    "稀疏注意力二：TopK 动态稀疏（每行现场选得分最高的 k 个，其它 N-k 个全黑、不工作）——k=8 只亮 8.0/256 条边（3.1%）44.2%，k=16（6.2%）44.2%（全注意力 46.7%）。TopK 要先把 256 个分数全打一遍才能选 k 个——省的是聚合边数，打分成本省不掉。单进程实测一步训练（batch 32）：全注意力 40 ms，topk8 49 ms（≈全注意力，没省下来），滑窗 win1 15 ms（×2.6 快），块稀疏 31 ms。真省算力的是窗口/空洞/块这些不用先打分的静态稀疏：不工作的区域连乘法都不做。",
+    "多头 = 一层里同时算多张 RGBA 注意力图：4 头全注意力（4×68+merge 295 参，密度 100.0%）46.6%；异质 4 头稀疏（win1+dil2+global1+topk16，295 参，平均密度 5.4%，平均每像素 14 条边）50.4%（+3.8pt）。不同头看不同区域：一头只看邻域、一头隔点看、一头连全局像素、一头动态选——叠起来还是一张图。",
+    "叠两层：异质稀疏 2 层 46.3%（555 参，训练 50.5%）；纯窗口 win2 两层 46.7%（171 参）——每层只看邻域，两层受野扩到 9×9，但准确率没有涨：只靠内容混合堆层不解问题，缺的是『位置身份』（见加位置偏置那条）。",
+    "多训练（80 epochs，lr 0.008 余弦退火到 0.0005）：attn-mha-full4 47.0%（训练 48.7%，最佳验证 49.4%@71，密度 100.0%）；attn-mha-mixed4 54.5%（训练 56.3%，最佳验证 55.2%@74，密度 5.4%）。",
+    "长训练下稀疏多头 vs 全注意力多头：54.5% vs 47.0%（+7.5pt），前者平均只亮 5.4% 的边。参数一样多、只是 mask 不同：稀疏没有拖后腿，反而因为先验更好/更省边，把多数『不该工作』的点对涂黑成了正则化。",
+    "补上位置偏置 P（每像素自己的 4 通道『位置身份证』，+1,024 参）：异质 4 头稀疏 50.4% → 56.8%（+6.4pt）；单头滑窗 win2 46.8% → 53.7%（+6.9pt）。注意力按内容混合、对像素置换等变，读出又是全图求和——分不清『哪个位置亮』；这和 v0.9 共享卷积丢位置身份是同一个病根。加上 P 就有『我在哪』，它就是 RoPE / 位置编码在图片里的对应物。",
+    "同一 7 领域 3500/840 划分参照：PixelNet 每像素 4→8 82.9%，LayeredPixelNet 深度3 80ep 77.4%，图片栈 maxpool 三级 80ep 76.2%，卷积/ngram 120ep 最强 78.8%；本次最强 attn-mha-mixed4+pos = 56.8%（1319 参，密度 5.4%）。注意力路线的参数只有共享 4→4 投影，容量比逐像素网络小得多，没有超过它们；它换来的是可解释性——每头的 N×N 邻接图直接画出来就是『哪些区域在工作』。稀疏注意力不是玄学：就是把这张图的某些行列涂黑，让那些点对不参与计算。"
+  ],
+  "bench": {
+    "attn-full": {
+      "ms_b32": 39.9,
+      "s_per_epoch": 4.4,
+      "density": 1.0,
+      "edges_avg": 256.0
+    },
+    "attn-win1": {
+      "ms_b32": 15.45,
+      "s_per_epoch": 1.7,
+      "density": 0.0323,
+      "edges_avg": 8.27
+    },
+    "attn-win2": {
+      "ms_b32": 39.24,
+      "s_per_epoch": 4.3,
+      "density": 0.0836,
+      "edges_avg": 21.39
+    },
+    "attn-dil2": {
+      "ms_b32": 14.75,
+      "s_per_epoch": 1.6,
+      "density": 0.0295,
+      "edges_avg": 7.56
+    },
+    "attn-block4": {
+      "ms_b32": 30.91,
+      "s_per_epoch": 3.4,
+      "density": 0.0625,
+      "edges_avg": 16.0
+    },
+    "attn-global1": {
+      "ms_b32": 29.72,
+      "s_per_epoch": 3.3,
+      "density": 0.0927,
+      "edges_avg": 23.73
+    },
+    "attn-topk8": {
+      "ms_b32": 49.34,
+      "s_per_epoch": 5.4,
+      "density": 0.0312,
+      "edges_avg": 8.0
+    },
+    "attn-topk16": {
+      "ms_b32": 54.71,
+      "s_per_epoch": 6.0,
+      "density": 0.0625,
+      "edges_avg": 16.0
+    },
+    "attn-mha-full4": {
+      "ms_b32": 173.91,
+      "s_per_epoch": 19.0,
+      "density": 1.0,
+      "edges_avg": 256.0
+    },
+    "attn-mha-mixed4": {
+      "ms_b32": 110.51,
+      "s_per_epoch": 12.1,
+      "density": 0.0543,
+      "edges_avg": 13.89
+    },
+    "attn-mha-mixed4-2L": {
+      "ms_b32": 256.53,
+      "s_per_epoch": 28.1,
+      "density": 0.0609,
+      "edges_avg": 15.59
+    }
+  }
+}

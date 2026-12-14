@@ -80,6 +80,10 @@ echo.
 echo   --- convolution / n-gram (new) -------------------------------------
 echo    [26] Conv/N-gram chat         routed by conv / n-gram picture net
 echo    [27] Conv/N-gram test         shared conv, n-gram, multi-channel CNN
+echo.
+echo   --- sparse attention / frontier pictures (new) ---------------------
+echo    [28] Attention chat          routed by sparse attention picture net
+echo    [29] Attention test          full / sparse / multi-head + 80ep long
 echo    [0]  Exit
 echo.
 set "CHOICE="
@@ -112,6 +116,8 @@ if "%CHOICE%"=="24" goto stack_chat
 if "%CHOICE%"=="25" goto stack_eval
 if "%CHOICE%"=="26" goto conv_chat
 if "%CHOICE%"=="27" goto conv_eval
+if "%CHOICE%"=="28" goto attn_chat
+if "%CHOICE%"=="29" goto attn_eval
 if "%CHOICE%"=="0"  goto done
 goto menu
 
@@ -259,24 +265,28 @@ goto menu
 :viz_all
 cls
 echo.
-echo   [1/9] weights and gradients
+echo   [1/11] weights and gradients
 %PY% scripts\make_training_visual.py
-echo   [2/9] arithmetic pictures
+echo   [2/11] arithmetic pictures
 %PY% scripts\make_math_visual.py
-echo   [3/9] chat confusion matrix
+echo   [3/11] chat confusion matrix
 %PY% scripts\make_chat_visual.py
-echo   [4/9] MoE and freezing
+echo   [4/11] MoE and freezing
 %PY% scripts\make_moe_visual.py
-echo   [5/9] skip / few-shot
+echo   [5/11] skip / few-shot
 %PY% scripts\make_skip_visual.py
-echo   [6/9] RGB penalty map
+echo   [6/11] RGB penalty map
 %PY% scripts\make_penalty_visual.py
-echo   [7/9] pixel networks and colour relations
+echo   [7/11] pixel networks and colour relations
 %PY% scripts\make_pixelnet_visual.py
-echo   [8/9] layered picture network and point-to-point anatomy
+echo   [8/11] layered picture network and point-to-point anatomy
 %PY% scripts\make_layered_visual.py
-echo   [9/9] convolution / n-gram picture layers
+echo   [9/11] convolution / n-gram picture layers
 %PY% scripts\make_conv_visual.py
+echo   [10/11] sparse attention picture network (mask atlas / learned attention)
+%PY% scripts\make_attention_visual.py
+echo   [11/11] frontier technique picture dictionary
+%PY% scripts\make_frontier_visual.py
 echo.
 echo   All images refreshed in experiments\textures
 start "" "%~dp0experiments\textures"
@@ -484,6 +494,42 @@ echo.
 %PY% scripts\eval_conv_net.py
 echo.
 %PY% scripts\make_conv_visual.py
+echo.
+start "" "%~dp0experiments\textures"
+pause
+goto menu
+
+
+
+rem ===================== sparse attention picture networks =====================
+
+:attn_chat
+cls
+echo.
+echo   Multi-domain chat routed by a sparse attention picture network:
+echo   every head is one RGBA attention picture (who attends to whom, N x N).
+echo   Window / dilated / block / global / top-k masks just black out edges:
+echo   when a pixel attends to one region, other regions do not work.
+echo.
+%PY% scripts\chat_multi.py --attn
+echo.
+pause
+goto menu
+
+:attn_eval
+cls
+echo.
+echo   Sparse attention picture layers on CPU:
+echo   full, sliding window, dilated, block-sparse, global+window, top-k
+echo   dynamic sparsity, multi-head (full vs mixed sparse), two layers and
+echo   80-epoch long runs (about 30 min wall clock with 6 parallel jobs).
+echo   Then the mask atlas / comparison / learned attention maps are drawn,
+echo   plus the frontier technique picture dictionary.
+echo.
+%PY% scripts\eval_attention.py --jobs 6
+echo.
+%PY% scripts\make_attention_visual.py
+%PY% scripts\make_frontier_visual.py
 echo.
 start "" "%~dp0experiments\textures"
 pause
