@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import os
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +52,31 @@ def remote_manifest(api) -> dict[str, int]:
     return {f["Path"]: f.get("Size", -1) for f in files}
 
 
+TEXT_EXT = {".md", ".py", ".json", ".toml", ".txt", ".bat", ".cmd", ".cfg", ".ini", ".yml", ".yaml"}
+
+
+def norm_size(p: Path) -> int:
+    """魔搭按 LF 存储，本机检出可能是 CRLF；文本按去 CR 后的字节数比较，避免误报。
+
+    图片等二进制文件里本来就含 0x0D，必须按原样比较。
+    """
+    data = p.read_bytes()
+    if p.suffix.lower() in TEXT_EXT:
+        return len(data) - data.count(b"\r")
+    return len(data)
+
+
+def upload_payload(p: Path) -> Path:
+    """文本文件若含 CRLF，先写一份 LF 临时副本再上传，保证远端与 norm_size 口径一致。"""
+    if p.suffix.lower() in TEXT_EXT:
+        data = p.read_bytes()
+        if b"\r\n" in data:
+            tmp = Path(tempfile.gettempdir()) / f"ppn_sync_{p.name}"
+            tmp.write_bytes(data.replace(b"\r\n", b"\n"))
+            return tmp
+    return p
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true", help="真正执行上传")
@@ -69,12 +95,12 @@ def main() -> int:
     local = local_manifest()
     remote = remote_manifest(api)
 
-    todo = [r for r, p in local.items() if remote.get(r) != p.stat().st_size]
+    todo = [r for r, p in local.items() if remote.get(r) != norm_size(p)]
     same = len(local) - len(todo)
     print(f"仓库共 {len(local)} 个文件，已一致 {same}，待更新 {len(todo)}")
     for r in todo:
         mark = "+" if r not in remote else "~"
-        print(f"  {mark} {r}  {remote.get(r, '-')} -> {local[r].stat().st_size}")
+        print(f"  {mark} {r}  {remote.get(r, '-')} -> {norm_size(local[r])}")
 
     if not args.apply:
         print("\n未上传。加 --apply 执行。")
@@ -84,7 +110,7 @@ def main() -> int:
     for r in todo:
         try:
             api.upload_file(
-                path_or_fileobj=str(local[r]),
+                path_or_fileobj=str(upload_payload(local[r])),
                 path_in_repo=r,
                 repo_id=MODEL_ID,
                 repo_type="model",
