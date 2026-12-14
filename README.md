@@ -69,6 +69,8 @@ pip install onnx onnxruntime                # DirectML -> 老 AMD/N卡/Intel 卡
 
 纹理可视化样例在 `experiments/textures/`（文字与权重矩阵各自对应的 RGBA 图片）。
 
+**神经网络训练出的图片 + 反向传播梯度**（`experiments/textures/training_weights.png`）：读出层权重 `W1 (6912×36)` 拆成 36 个神经元，每个神经元的 6912 个权重摊成一张 `96×72` 图片。四行依次展示训练前随机初始化、训练后、改写量 ΔW、反向传播梯度 dW——训练把分散噪声重排成聚集结构，ΔW 与梯度形态呼应，loss 1.635→0.645。这是"每层网络是一张图、反向传递也能画成图"的直接证据。复现：`scripts/make_training_visual.py`。
+
 ### NPU 实测（Intel Core Ultra 5 225F / AI Boost）
 
 OpenVINO 检测到 `CPU / GPU(NVIDIA 5060 Ti) / NPU(Intel AI Boost)`。本项目**只用 NPU 和 CPU，跳过 N 卡**。真实检索负载（800×2304 点积）基准：
