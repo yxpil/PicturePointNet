@@ -6,8 +6,8 @@ dist/
 .venv/
 venv/
 *.onnx
-experiments/results.json
-data/*.json
+data/qa_pairs.json
+data/sample_1000.json
 !data/.gitkeep
 publish/dist/
 .DS_Store

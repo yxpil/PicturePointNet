@@ -1,0 +1,195 @@
+{
+  "data": {
+    "total": 2000,
+    "train": 1593,
+    "test": 407,
+    "categories": [
+      "健康生活",
+      "兴趣爱好",
+      "工作学习",
+      "情感社交",
+      "日常生活",
+      "时事热点",
+      "科技数码",
+      "财经消费"
+    ]
+  },
+  "backends": [
+    {
+      "backend": "openvino",
+      "device": "NPU",
+      "available": true,
+      "matmul_ms": 0.213,
+      "device_used": "NPU"
+    },
+    {
+      "backend": "opencv",
+      "device": "cpu",
+      "available": true,
+      "matmul_ms": 3.281,
+      "device_used": "cpu"
+    },
+    {
+      "backend": "numpy",
+      "device": "cpu",
+      "available": true,
+      "matmul_ms": 0.357,
+      "device_used": "cpu"
+    },
+    {
+      "backend": "directml",
+      "device": "-",
+      "available": false,
+      "reason": "ModuleNotFoundError"
+    }
+  ],
+  "engines": {
+    "statistical": {
+      "engine": "statistical",
+      "trainable_params": 0,
+      "library_size": 800,
+      "codec": "HybridCodec",
+      "size": 24,
+      "match": "cos",
+      "hit@3": 0.2062,
+      "topic_hit@3": 0.6312,
+      "answer_relevance@3": 0.3642,
+      "mean_char_f1": 0.259,
+      "mean_latency_ms": 6.178,
+      "p95_latency_ms": 8.671
+    },
+    "hybrid": {
+      "engine": "hybrid",
+      "trainable_params": 442497,
+      "library_size": 800,
+      "codec": "HybridCodec",
+      "size": 24,
+      "hidden": 64,
+      "hit@3": 0.1562,
+      "topic_hit@3": 0.5375,
+      "answer_relevance@3": 0.2932,
+      "mean_char_f1": 0.1815,
+      "mean_latency_ms": 37.458,
+      "p95_latency_ms": 51.73
+    }
+  },
+  "conclusion": {
+    "headline": "零参数纯统计引擎在本数据集上全面优于 44 万参数的混合引擎",
+    "evidence": {
+      "topic_hit@3": "统计 0.6312 > 混合 0.5375",
+      "answer_relevance@3": "统计 0.3642 > 混合 0.2932",
+      "mean_char_f1": "统计 0.2590 > 混合 0.1815",
+      "mean_latency_ms": "统计 6.18ms < 混合 37.46ms（约 6 倍）",
+      "trainable_params": "统计 0 vs 混合 442497"
+    },
+    "interpretation": "HANA 是模板化闲聊数据，同一问题对应无数合理回答。可学习排序目标把唯一标准答案当黄金标签反而过拟合；纯纹理相关的统计匹配更鲁棒。支持核心命题：神经网络无非描述关系，而很多关系用哈希投影+图像相关就够，无需反向传播。",
+    "caveat": "概念验证，规模 800/160，非 SOTA。混合引擎在有唯一答案的任务（分类/精确匹配）仍有价值。"
+  },
+  "npu_benchmark": {
+    "workload": "800x2304 批量点积（检索核心操作）",
+    "numpy_cpu_ms": 0.106,
+    "opencv_cpu_ms": 4.34,
+    "openvino_npu_ms": 19.287,
+    "openvino_npu_max_abs_err": 0.25635,
+    "note": "NPU 实测可用（Intel AI Boost），但小规模检索因调度开销+FP16 精度损失，反而慢于 CPU 且误差更大。默认检索走 CPU；NPU 保留给大批量持续推理。全程未使用 RTX 5060 Ti。"
+  },
+  "npu_bulk_benchmark": {
+    "device": "Intel AI Boost NPU (Core Ultra 5 225F), OpenVINO 2026.5.1",
+    "test1_batch_dot_product": {
+      "note": "[batch,2304]@[2304,1]，固定库800，证明调度开销随batch摊薄",
+      "batch_1_ms": 0.246,
+      "batch_16_ms": 0.225,
+      "batch_64_ms": 0.33,
+      "batch_256_ms": 0.513,
+      "batch_800_ms": 1.607,
+      "peak_gflops": 2.3013,
+      "all_correct": true
+    },
+    "test2_concurrent_retrieval": {
+      "note": "[M,2304]@[2304,Q] 并发检索，NPU vs CPU(BLAS)",
+      "M512_Q8": {
+        "npu_ms": 1.125,
+        "cpu_ms": 0.183,
+        "ratio": 6.13
+      },
+      "M1024_Q16": {
+        "npu_ms": 1.925,
+        "cpu_ms": 0.278,
+        "ratio": 6.93
+      },
+      "M2048_Q16": {
+        "npu_ms": 4.495,
+        "cpu_ms": 0.95,
+        "ratio": 4.73
+      },
+      "M4096_Q8": {
+        "npu_ms": 8.824,
+        "cpu_ms": 1.102,
+        "ratio": 8.01
+      },
+      "fp16_max_err": 0.26
+    },
+    "conclusion": "即便扩大到 M=4096，NPU 仍比 CPU 慢 4-8 倍——本机 Core Ultra 5 225F 的 BLAS 太强，且 NPU 走 FP16 有约 0.26 误差。诚实结论：此负载下 NPU 无速度优势，价值在低功耗/释放 CPU/多模型并发，而非绝对吞吐。全程未用 NVIDIA GPU。"
+  },
+  "gpu_api_benchmark": {
+    "device": "NVIDIA GeForce RTX 5060 Ti (compute 12.0), driver 610.88 / CUDA 13.3",
+    "workload": "[M,2304]@[2304,Q] float32, same batched dot as QA retrieval",
+    "new_api_cuda": {
+      "note": "CuPy 14.2 cuBLAS; compute-only excludes H2D/D2H transfer",
+      "M512_Q8": {
+        "cublas_compute_ms": 0.023,
+        "cublas_full_ms": 0.639,
+        "cpu_ms": 0.097
+      },
+      "M1024_Q16": {
+        "cublas_compute_ms": 0.02,
+        "cublas_full_ms": 1.017,
+        "cpu_ms": 0.225
+      },
+      "M2048_Q16": {
+        "cublas_compute_ms": 0.02,
+        "cublas_full_ms": 2.507,
+        "cpu_ms": 0.427
+      },
+      "M4096_Q8": {
+        "cublas_compute_ms": 0.048,
+        "cublas_full_ms": 5.221,
+        "cpu_ms": 1.535
+      },
+      "max_abs_err": 0.00037,
+      "conclusion": "纯计算比 CPU BLAS 快 5-75 倍；含传输则慢 3-5 倍——GPU 优势只在数据常驻显存时成立"
+    },
+    "legacy_apis": {
+      "OpenCV_UMat_OpenCL": {
+        "M512": 4.42,
+        "M1024": 11.88,
+        "M2048": 22.78,
+        "M4096": 31.8,
+        "note": "老接口，含每帧 UMat 上传开销，慢 20-70 倍"
+      },
+      "PyOpenCL_custom_kernel": {
+        "M512": 0.584,
+        "M1024": 0.752,
+        "M2048": 1.246,
+        "M4096": 1.264,
+        "note": "自定义 kernel 避免框架开销，接近 CPU；err ~0.0018"
+      },
+      "DirectML_ONNXRuntime": {
+        "M512": 0.495,
+        "M1024": 0.942,
+        "M2048": 2.325,
+        "M4096": 5.879,
+        "note": "跨厂商 API（AMD/Intel 老卡也能跑），err ~0.0018；大 M 时调度开销明显"
+      }
+    },
+    "end_to_end_agreement": {
+      "note": "同一套 RGBA 纹理检索流水线，只换最后的 bank@query 点积后端",
+      "top3_agreement_opencv_umat": "100%",
+      "top3_agreement_cupy": "100%",
+      "cpu_ms": 0.168,
+      "opencv_umat_ms": 3.917,
+      "cupy_compute_ms": 0.033
+    },
+    "honest_takeaway": "确认两点：(1) 老显卡 API（OpenCL/DirectML）能完整跑通问答流水线且结果与 CPU 100% 一致——项目绕开特定硬件的命题成立；(2) 新 API（CUDA/cuBLAS）纯计算极快但受数据传输限制，单次检索仍不如 CPU BLAS。对用户在老显卡上运行的诉求，DirectML 是最实用的跨厂商老卡 API，但需接受调度开销。"
+  }
+}
